@@ -72,7 +72,6 @@ const _TrafficChart = React.forwardRef<ReactECharts, React.ComponentPropsWithout
           lineStyle: {
             width: 2,
             color: 'rgba(0, 0, 0, 0)'
-
           },
           data: points.map((p) => p - 15)
         },
@@ -82,21 +81,17 @@ const _TrafficChart = React.forwardRef<ReactECharts, React.ComponentPropsWithout
           symbolSize: 6,
           sampling: 'average',
           itemStyle: {
-
             color: theme.variables.borderColor4,
             borderColor: theme.variables.borderColor4,
             borderWidth: 2
-
           },
           lineStyle: {
-
             width: 2,
             color: theme.variables.borderColor4,
             shadowColor: theme.variables.borderColor4,
             shadowBlur: 1
           },
           areaStyle: {
-
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
               {
                 offset: 0,
@@ -108,7 +103,6 @@ const _TrafficChart = React.forwardRef<ReactECharts, React.ComponentPropsWithout
               }
             ]),
             opacity: 1
-
           },
           data: points
         }

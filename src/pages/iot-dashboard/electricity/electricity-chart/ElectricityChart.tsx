@@ -22,6 +22,8 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
           label: index % 5 === 3 ? `${Math.round(index / 5)}` : '',
           value: p
         })),
+      // Static gauge points for the demo.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
       []
     );
 
@@ -97,17 +99,13 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
           smooth: true,
           symbolSize: 20,
           itemStyle: {
-
             opacity: 0,
 
             color: '#ffffff',
             borderColor: theme.variables.primary,
-            borderWidth: 2,
-
-
+            borderWidth: 2
           },
           lineStyle: {
-
             width: 4,
             type: 'solid',
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -123,10 +121,8 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
             shadowColor: 'rgba(0, 0, 0, 0)',
             shadowBlur: 6,
             shadowOffsetY: 12
-
           },
           areaStyle: {
-
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
               {
                 offset: 0,
@@ -137,7 +133,6 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
                 color: theme.variables.bg2
               }
             ])
-
           },
           data: chartData.map((i) => i.value)
         },
@@ -147,7 +142,6 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
           smooth: true,
           symbol: 'none',
           lineStyle: {
-
             width: 4,
             type: 'solid',
             color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -163,7 +157,6 @@ const _ElectricityChart = React.forwardRef<ReactECharts, React.ComponentPropsWit
             shadowColor: 'rgba(0, 0, 0, 0)',
             shadowBlur: 14,
             opacity: 1
-
           },
           data: chartData.map((i) => i.value)
         }
