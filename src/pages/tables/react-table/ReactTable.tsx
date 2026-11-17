@@ -2,20 +2,31 @@ import { Button, Card, Icon, Input, Select } from '@nebular-react/core';
 import React, { useMemo, useState } from 'react';
 import {
   ColumnDef,
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFns,
   SortingState,
-  useReactTable
+  tableFeatures,
+  useTable
 } from '@tanstack/react-table';
 import personData from './data.json';
 import useStyles from './ReactTable.styles';
 
 type Person = (typeof personData)[number];
 
+const features = tableFeatures({
+  rowSortingFeature,
+  rowPaginationFeature,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortFns
+});
+
 export function ReactTableDemo() {
-  const columns = useMemo<ColumnDef<Person>[]>(
+  const columns = useMemo<ColumnDef<typeof features, Person>[]>(
     () => [
       { header: 'ID', accessorKey: 'id' },
       { header: 'First Name', accessorKey: 'firstName' },
@@ -29,19 +40,15 @@ export function ReactTableDemo() {
   const [sorting, setSorting] = useState<SortingState>([]);
   const { classes, cx } = useStyles();
 
-  // TanStack Table returns non-memoizable functions by design.
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: personData,
     columns,
     state: { sorting },
-    onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel()
+    onSortingChange: setSorting
   });
 
-  const { pageIndex, pageSize } = table.getState().pagination;
+  const { pageIndex, pageSize } = table.state.pagination;
 
   return (
     <Card className={cx(classes.root)}>
@@ -69,7 +76,7 @@ export function ReactTableDemo() {
             <tbody>
               {table.getRowModel().rows.map((row) => (
                 <tr key={row.id}>
-                  {row.getVisibleCells().map((cell) => (
+                  {row.getAllCells().map((cell) => (
                     <td key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>

@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import * as path from 'path';
 import react from '@vitejs/plugin-react';
 
-const nebularCore = path.resolve(__dirname, '../NebularCore/src');
+const nebularCore = path.resolve(import.meta.dirname, '../NebularCore/src');
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -12,23 +12,23 @@ export default defineConfig({
     alias: [
       {
         find: /^react$/,
-        replacement: path.resolve(__dirname, 'node_modules/react')
+        replacement: path.resolve(import.meta.dirname, 'node_modules/react')
       },
       {
         find: /^react\/jsx-runtime$/,
-        replacement: path.resolve(__dirname, 'node_modules/react/jsx-runtime.js')
+        replacement: path.resolve(import.meta.dirname, 'node_modules/react/jsx-runtime.js')
       },
       {
         find: /^react\/jsx-dev-runtime$/,
-        replacement: path.resolve(__dirname, 'node_modules/react/jsx-dev-runtime.js')
+        replacement: path.resolve(import.meta.dirname, 'node_modules/react/jsx-dev-runtime.js')
       },
       {
         find: /^react-dom$/,
-        replacement: path.resolve(__dirname, 'node_modules/react-dom')
+        replacement: path.resolve(import.meta.dirname, 'node_modules/react-dom')
       },
       {
         find: /^react-dom\/client$/,
-        replacement: path.resolve(__dirname, 'node_modules/react-dom/client.js')
+        replacement: path.resolve(import.meta.dirname, 'node_modules/react-dom/client.js')
       },
       {
         find: /^@nebular-react\/core$/,
@@ -50,7 +50,7 @@ export default defineConfig({
   },
   server: {
     fs: {
-      allow: [path.resolve(__dirname, '..')]
+      allow: [path.resolve(import.meta.dirname, '..')]
     }
   },
   build: {

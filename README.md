@@ -5,7 +5,7 @@ Demo application for the [Nebular React](https://github.com/hirol888/nebular-rea
 ## Stack
 
 - React 19
-- Vite 7
+- Vite 8
 - TypeScript 7 (`tsc`) with TypeScript 6 API for ESLint
 - ESLint 9 (flat config, Airbnb Extended)
 - Vitest 5 + Testing Library + axe

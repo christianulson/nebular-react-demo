@@ -9,6 +9,7 @@ const routes = [
   { path: '/modal-overlays/dialog', text: 'Open Dialog' },
   { path: '/extra-components/calendar', text: 'Selected date' },
   { path: '/ui-features/typography', text: 'Used Fonts' },
+  { path: '/ui-features/icons', text: 'Font awesom icons' },
   { path: '/editors/ckeditor', text: 'CKEditor' },
   { path: '/editors/tinymce', text: 'Tiny MCE' }
 ];
