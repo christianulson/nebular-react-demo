@@ -32,7 +32,7 @@ const _Solar = React.forwardRef<ReactECharts, React.ComponentPropsWithoutRef<'di
               label: {
                 //normal: {
                 position: 'center',
-                formatter: '{d}%',
+                formatter: '{d}%'
 
                 // fontSize: '22',
                 // fontFamily: theme.variables.fontSecondary,
@@ -42,7 +42,6 @@ const _Solar = React.forwardRef<ReactECharts, React.ComponentPropsWithoutRef<'di
                 //}
               },
               itemStyle: {
-
                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                   {
                     offset: 0,
@@ -63,14 +62,10 @@ const _Solar = React.forwardRef<ReactECharts, React.ComponentPropsWithoutRef<'di
               value: 100 - value,
               name: ' ',
               label: {
-
                 position: 'inner'
-
               },
               itemStyle: {
-
                 color: theme.variables.bg2
-
               }
             }
           ]
@@ -87,14 +82,11 @@ const _Solar = React.forwardRef<ReactECharts, React.ComponentPropsWithoutRef<'di
               value,
               name: ' ',
               label: {
-
                 position: 'inner',
                 show: false
-
               },
 
               itemStyle: {
-
                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
                   {
                     offset: 0,
@@ -107,22 +99,16 @@ const _Solar = React.forwardRef<ReactECharts, React.ComponentPropsWithoutRef<'di
                 ]),
                 shadowColor: 'rgba(0, 0, 0, 0)',
                 shadowBlur: 7
-
               }
-
             },
             {
               value: 28,
               name: ' ',
               label: {
-
                 position: 'inner'
-
               },
               itemStyle: {
-
                 color: 'none'
-
               }
             }
           ]

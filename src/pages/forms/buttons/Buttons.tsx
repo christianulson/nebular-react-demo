@@ -109,14 +109,23 @@ export function ButtonsDemo() {
           <Card.Header>Action Groups</Card.Header>
           <Card.Body>
             <Actions size="medium">
-              <Action icon={<Icon icon="menu-outline" />} />
-              <Action icon={<Icon icon="search-outline" />} />
-              <Action icon={<Icon icon="email-outline" />} />
-              <Action disabled icon={<Icon icon="bell-outline" />} />
+              <Action aria-label="Menu" title="Menu" icon={<Icon icon="menu-outline" />} />
+              <Action aria-label="Search" title="Search" icon={<Icon icon="search-outline" />} />
+              <Action aria-label="Messages" title="Messages" icon={<Icon icon="email-outline" />} />
+              <Action
+                aria-label="Notifications"
+                title="Notifications"
+                disabled
+                icon={<Icon icon="bell-outline" />}
+              />
               <Action>
                 <User name="Han Solo" />
               </Action>
-              <Action icon={<Icon icon="settings-2-outline" />} />
+              <Action
+                aria-label="Settings"
+                title="Settings"
+                icon={<Icon icon="settings-2-outline" />}
+              />
             </Actions>
           </Card.Body>
         </Card>

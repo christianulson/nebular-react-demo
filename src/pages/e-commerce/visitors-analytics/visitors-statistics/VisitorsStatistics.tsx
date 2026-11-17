@@ -42,7 +42,7 @@ const _VisitorsStatistics = React.forwardRef<ReactECharts, React.ComponentPropsW
               label: {
                 //normal: {
                 position: 'center',
-                formatter: '',
+                formatter: ''
                 //textStyle: {
                 // fontSize: '22',
                 // fontFamily: theme.variables.fontSecondary,
@@ -71,7 +71,7 @@ const _VisitorsStatistics = React.forwardRef<ReactECharts, React.ComponentPropsW
                 shadowOffsetX: 0,
                 shadowOffsetY: 3
                 //}
-              },
+              }
               // hoverAnimation: false
             },
             {
@@ -107,7 +107,7 @@ const _VisitorsStatistics = React.forwardRef<ReactECharts, React.ComponentPropsW
               label: {
                 // normal: {
                 position: 'center',
-                formatter: '',
+                formatter: ''
                 // textStyle: {
                 //   fontSize: '22',
                 //   fontFamily: theme.variables.fontSecondary,
@@ -123,7 +123,7 @@ const _VisitorsStatistics = React.forwardRef<ReactECharts, React.ComponentPropsW
                 // normal: {
                 color: new echarts.graphic.LinearGradient(0, 0, 0, 1)
                 // }
-              },
+              }
               //hoverAnimation: false
             },
             {
@@ -148,7 +148,7 @@ const _VisitorsStatistics = React.forwardRef<ReactECharts, React.ComponentPropsW
                     offset: 1,
                     color: theme.variables.warningLight
                   }
-                ]),
+                ])
                 // shadowColor: 'rgba(0, 0, 0, 0)',
                 // shadowBlur: 0,
                 // shadowOffsetX: '0',

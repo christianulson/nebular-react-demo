@@ -1,0 +1,27 @@
+import { expect, test } from '@playwright/test';
+
+const routes = [
+  { path: '/forms/buttons', text: 'Hero Buttons' },
+  { path: '/forms/form-inputs', text: 'Default Inputs' },
+  { path: '/charts/chartsjs', text: 'Bar Horizontal' },
+  { path: '/charts/echarts', text: 'Area Stack' },
+  { path: '/tables-data/react-table', text: 'TanStack Table' },
+  { path: '/modal-overlays/dialog', text: 'Open Dialog' },
+  { path: '/extra-components/calendar', text: 'Selected date' },
+  { path: '/ui-features/typography', text: 'Used Fonts' },
+  { path: '/editors/ckeditor', text: 'CKEditor' },
+  { path: '/editors/tinymce', text: 'Tiny MCE' }
+];
+
+for (const route of routes) {
+  test(`renders ${route.path}`, async ({ page }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (error) => pageErrors.push(error.message));
+
+    await page.goto(route.path);
+    await expect(page.getByText(route.text, { exact: false }).first()).toBeVisible({
+      timeout: 20000
+    });
+    expect(pageErrors).toEqual([]);
+  });
+}
