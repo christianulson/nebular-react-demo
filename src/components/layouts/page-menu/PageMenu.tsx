@@ -19,6 +19,50 @@ export function PageMenu() {
         icon={<Icon icon="home-outline" />}
         to="/iot-dashboard"
       />
+      <MenuItem id="new-components" title="New Components" group>
+        <MenuItem
+          id="select-advanced"
+          title="Select & Autocomplete"
+          icon={<Icon icon="chevron-down-outline" />}
+          component={Link}
+          to="/components/select"
+        />
+        <MenuItem
+          id="data-grid"
+          title="DataGrid"
+          icon={<Icon icon="grid-outline" />}
+          component={Link}
+          to="/components/data-grid"
+        />
+        <MenuItem
+          id="advanced-forms"
+          title="Advanced Forms"
+          icon={<Icon icon="edit-2-outline" />}
+          component={Link}
+          to="/components/advanced-forms"
+        />
+        <MenuItem
+          id="display-components"
+          title="Display & Feedback"
+          icon={<Icon icon="layers-outline" />}
+          component={Link}
+          to="/components/display"
+        />
+        <MenuItem
+          id="overlay-components"
+          title="Overlays & Editor"
+          icon={<Icon icon="browser-outline" />}
+          component={Link}
+          to="/components/overlays"
+        />
+        <MenuItem
+          id="nebular-charts"
+          title="Nebular Charts"
+          icon={<Icon icon="pie-chart-outline" />}
+          component={Link}
+          to="/components/charts"
+        />
+      </MenuItem>
       <MenuItem id="features" title="Features" group>
         <MenuItem id="layout" title="Layout" icon={<Icon icon="layout-outline" />}>
           <MenuItem id="stepper" title="Stepper" component={Link} to="/layout/stepper" />

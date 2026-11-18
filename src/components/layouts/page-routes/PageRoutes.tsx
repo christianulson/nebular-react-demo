@@ -162,6 +162,36 @@ const TypographyDemo = React.lazy(() =>
     default: module.TypographyDemo
   }))
 );
+const SelectDemo = React.lazy(() =>
+  import('../../../pages/components/select/SelectDemo').then((module) => ({
+    default: module.SelectDemo
+  }))
+);
+const DataGridDemo = React.lazy(() =>
+  import('../../../pages/components/data-grid/DataGridDemo').then((module) => ({
+    default: module.DataGridDemo
+  }))
+);
+const AdvancedFormsDemo = React.lazy(() =>
+  import('../../../pages/components/advanced-forms/AdvancedFormsDemo').then((module) => ({
+    default: module.AdvancedFormsDemo
+  }))
+);
+const DisplayDemo = React.lazy(() =>
+  import('../../../pages/components/display/DisplayDemo').then((module) => ({
+    default: module.DisplayDemo
+  }))
+);
+const OverlaysDemo = React.lazy(() =>
+  import('../../../pages/components/overlays/OverlaysDemo').then((module) => ({
+    default: module.OverlaysDemo
+  }))
+);
+const NebularChartsDemo = React.lazy(() =>
+  import('../../../pages/components/charts/NebularChartsDemo').then((module) => ({
+    default: module.NebularChartsDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -200,6 +230,12 @@ export function PageRoutes() {
         <Route path="/editors/ckeditor" element={<CKEditorDemo />} />
         <Route path="/editors/tinymce" element={<TinyMCEDemo />} />
         <Route path="/tables-data/react-table" element={<ReactTableDemo />} />
+        <Route path="/components/select" element={<SelectDemo />} />
+        <Route path="/components/data-grid" element={<DataGridDemo />} />
+        <Route path="/components/advanced-forms" element={<AdvancedFormsDemo />} />
+        <Route path="/components/display" element={<DisplayDemo />} />
+        <Route path="/components/overlays" element={<OverlaysDemo />} />
+        <Route path="/components/charts" element={<NebularChartsDemo />} />
       </Routes>
     </React.Suspense>
   );

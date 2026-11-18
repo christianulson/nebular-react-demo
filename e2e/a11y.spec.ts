@@ -1,7 +1,14 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['/extra-components/alert', '/ui-features/typography', '/forms/buttons'];
+const pages = [
+  '/extra-components/alert',
+  '/ui-features/typography',
+  '/forms/buttons',
+  '/components/data-grid',
+  '/components/advanced-forms',
+  '/components/display'
+];
 
 for (const path of pages) {
   test(`has no critical accessibility violations on ${path}`, async ({ page }) => {

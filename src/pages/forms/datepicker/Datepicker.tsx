@@ -1,4 +1,11 @@
-import { Card, Datepicker, DatetimePicker, Rangepicker } from '@nebular-react/core';
+import {
+  Card,
+  DateAdapterProvider,
+  Datepicker,
+  DatetimePicker,
+  nativeDateAdapter,
+  Rangepicker
+} from '@nebular-react/core';
 import { useDateFns } from '@nebular-react/hooks';
 import React from 'react';
 import useStyles from './Datepicker.styles';
@@ -65,6 +72,47 @@ export function DatepickerDemo() {
               placeholder="With Time"
               timeListProps={{ singleColumn: true, step: 10 }}
             />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Datepicker Presets</Card.Header>
+          <Card.Body>
+            <Datepicker placeholder="With presets" presets />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Disabled Dates</Card.Header>
+          <Card.Body>
+            <Datepicker
+              placeholder="Sundays disabled"
+              disabledDates={(date: Date) => date.getDay() === 0}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Rangepicker Presets</Card.Header>
+          <Card.Body>
+            <Rangepicker placeholder="Range with presets" presets />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Native Date Adapter</Card.Header>
+          <Card.Body>
+            <DateAdapterProvider adapter={nativeDateAdapter}>
+              <Datepicker placeholder="Native Date values" />
+            </DateAdapterProvider>
           </Card.Body>
         </Card>
       </div>

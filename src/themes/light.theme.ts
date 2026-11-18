@@ -13,6 +13,7 @@ export const LightTheme: CustomTheme = {
     danger: '#c41d4a'
   },
   // Button/alert/tag tokens resolve to the 500 palette.
+  color_basic_600: '#5c6b8a',
   color_primary_500: '#274bdb',
   color_success_500: '#007d6c',
   color_info_500: '#0066cc',

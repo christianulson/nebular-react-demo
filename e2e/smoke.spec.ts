@@ -11,7 +11,13 @@ const routes = [
   { path: '/ui-features/typography', text: 'Used Fonts' },
   { path: '/ui-features/icons', text: 'Font awesom icons' },
   { path: '/editors/ckeditor', text: 'CKEditor' },
-  { path: '/editors/tinymce', text: 'Tiny MCE' }
+  { path: '/editors/tinymce', text: 'Tiny MCE' },
+  { path: '/components/select', text: 'Searchable + clearable' },
+  { path: '/components/data-grid', text: 'DataGrid' },
+  { path: '/components/advanced-forms', text: 'Form controls' },
+  { path: '/components/display', text: 'Breadcrumbs & Divider' },
+  { path: '/components/overlays', text: 'Drawer' },
+  { path: '/components/charts', text: 'Line chart' }
 ];
 
 for (const route of routes) {
