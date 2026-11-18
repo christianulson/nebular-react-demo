@@ -15,6 +15,7 @@ export const LightTheme: CustomTheme = {
   // Button/alert/tag tokens resolve to the 500 palette.
   color_basic_600: '#5c6b8a',
   color_primary_500: '#274bdb',
+  footer_text_highlight_color: 'var(--color-primary-600)',
   color_success_500: '#007d6c',
   color_info_500: '#0066cc',
   color_warning_500: '#8a5200',
