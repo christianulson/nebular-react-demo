@@ -1,13 +1,20 @@
 import {
   Breadcrumbs,
+  Button,
   Card,
   Descriptions,
   Divider,
+  EmptyState,
   LoadingOverlay,
+  PageHeader,
+  Pagination,
+  Popconfirm,
   ScrollArea,
   Scheduler,
+  Skeleton,
   Spoiler,
   Stat,
+  Table,
   Timeline,
   Transfer,
   Tree,
@@ -183,6 +190,60 @@ export function DisplayDemo() {
               titles={['Available', 'Selected']}
               ariaLabel="Permissions"
             />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Page header, pagination and skeleton</Card.Header>
+          <Card.Body>
+            <PageHeader
+              title="Users"
+              description="Manage access and permissions"
+              actions={<Button>New user</Button>}
+            />
+            <Pagination total={10} defaultPage={3} />
+            <Skeleton height={16} width="80%" visible />
+            <Skeleton height={16} width="60%" visible />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Empty state, table and popconfirm</Card.Header>
+          <Card.Body>
+            <EmptyState
+              title="No users"
+              description="Invite someone to get started"
+              action={<Button>Invite user</Button>}
+            />
+            <Table striped withBorder>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Alice</td>
+                  <td>Admin</td>
+                </tr>
+                <tr>
+                  <td>Bob</td>
+                  <td>Viewer</td>
+                </tr>
+              </tbody>
+            </Table>
+            <Popconfirm
+              title="Delete user?"
+              message="This action cannot be undone."
+              onConfirm={() => undefined}
+            >
+              <Button status="danger">Delete</Button>
+            </Popconfirm>
           </Card.Body>
         </Card>
       </div>
