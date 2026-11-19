@@ -17,7 +17,8 @@ const routes = [
   { path: '/components/advanced-forms', text: 'Form controls' },
   { path: '/components/display', text: 'Breadcrumbs & Divider' },
   { path: '/components/overlays', text: 'Drawer' },
-  { path: '/components/charts', text: 'Line chart' }
+  { path: '/components/charts', text: 'Line chart' },
+  { path: '/components/lab', text: 'DashboardGrid' }
 ];
 
 for (const route of routes) {

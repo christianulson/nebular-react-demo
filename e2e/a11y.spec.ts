@@ -7,7 +7,8 @@ const pages = [
   '/forms/buttons',
   '/components/data-grid',
   '/components/advanced-forms',
-  '/components/display'
+  '/components/display',
+  '/components/lab'
 ];
 
 for (const path of pages) {

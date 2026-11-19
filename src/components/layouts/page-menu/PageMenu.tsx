@@ -62,6 +62,13 @@ export function PageMenu() {
           component={Link}
           to="/components/charts"
         />
+        <MenuItem
+          id="components-lab"
+          title="Components Lab"
+          icon={<Icon icon="flask-outline" />}
+          component={Link}
+          to="/components/lab"
+        />
       </MenuItem>
       <MenuItem id="features" title="Features" group>
         <MenuItem id="layout" title="Layout" icon={<Icon icon="layout-outline" />}>

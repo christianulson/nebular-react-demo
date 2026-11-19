@@ -1,4 +1,13 @@
-import { AreaChart, BarChart, Card, DonutChart, LineChart, Sparkline } from '@nebular-react/core';
+import {
+  AreaChart,
+  BarChart,
+  Card,
+  DonutChart,
+  LineChart,
+  PieChart,
+  ScatterChart,
+  Sparkline
+} from '@nebular-react/core';
 import React from 'react';
 
 const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
@@ -52,6 +61,49 @@ export function NebularChartsDemo() {
               ]}
               centerLabel="Total"
               ariaLabel="Traffic sources"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Pie chart</Card.Header>
+          <Card.Body>
+            <PieChart
+              data={[
+                { label: 'Direct', value: 45 },
+                { label: 'Organic', value: 35 },
+                { label: 'Referral', value: 20 }
+              ]}
+              innerRadius={40}
+              ariaLabel="Traffic by source"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Scatter chart</Card.Header>
+          <Card.Body>
+            <ScatterChart
+              series={[
+                {
+                  name: 'Users',
+                  data: [
+                    { x: 1, y: 12 },
+                    { x: 2, y: 18 },
+                    { x: 3, y: 15 },
+                    { x: 4, y: 24 },
+                    { x: 5, y: 21 },
+                    { x: 6, y: 28 }
+                  ]
+                }
+              ]}
+              xLabel="Week"
+              yLabel="Users"
+              ariaLabel="Weekly users scatter"
             />
           </Card.Body>
         </Card>

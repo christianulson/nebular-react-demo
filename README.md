@@ -6,6 +6,10 @@ Demo application for the [Nebular React](https://github.com/hirol888/nebular-rea
 
 - React 19
 - Vite 8
+- React Router 7
+- TanStack Table 9
+- ECharts 6 + Chart.js 4
+- CKEditor 5 (v49) + TinyMCE 8
 - TypeScript 7 (`tsc`) with TypeScript 6 API for ESLint
 - ESLint 9 (flat config, Airbnb Extended)
 - Vitest 5 + Testing Library + axe
@@ -52,3 +56,19 @@ src/
 
 Routes are lazy-loaded in `src/components/layouts/page-routes/PageRoutes.tsx`, so each demo page is
 its own chunk.
+
+## Component showcases
+
+The `New Components` section of the sidebar groups the showcases added for the latest library work:
+
+| Route                        | Contents                                                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/components/select`         | Searchable, clearable, grouped and virtualized Select; Autocomplete                                                                                                      |
+| `/components/data-grid`      | DataGrid with sorting, filters, selection, column tools, CSV export and virtualization                                                                                   |
+| `/components/advanced-forms` | Form controls, masks, currency, PIN, rating, sliders, color picker, file input and dropzone                                                                              |
+| `/components/display`        | Breadcrumbs, Stat, Timeline, Descriptions, ScrollArea, Spoiler, Tree, Transfer, PageHeader, Pagination, Skeleton, EmptyState, Table, Popconfirm, TreeTable and Scheduler |
+| `/components/overlays`       | Drawer, ConfirmDialog, CommandPalette, HoverCard and RichTextEditor                                                                                                      |
+| `/components/charts`         | Line, Area, Bar, Donut, Pie, Scatter and Sparkline charts                                                                                                                |
+| `/components/lab`            | Anchor, Cascader, TreeSelect, DashboardGrid, FilterBuilder, Kanban, NotificationCenter, Tour, Image and QRCode                                                           |
+
+The form demos also cover Datepicker/Rangepicker presets, disabled dates and the native date adapter.

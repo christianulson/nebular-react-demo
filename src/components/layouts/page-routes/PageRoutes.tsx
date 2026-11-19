@@ -192,6 +192,11 @@ const NebularChartsDemo = React.lazy(() =>
     default: module.NebularChartsDemo
   }))
 );
+const ComponentsLabDemo = React.lazy(() =>
+  import('../../../pages/components/lab/ComponentsLabDemo').then((module) => ({
+    default: module.ComponentsLabDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -236,6 +241,7 @@ export function PageRoutes() {
         <Route path="/components/display" element={<DisplayDemo />} />
         <Route path="/components/overlays" element={<OverlaysDemo />} />
         <Route path="/components/charts" element={<NebularChartsDemo />} />
+        <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>
     </React.Suspense>
   );
