@@ -70,11 +70,6 @@ export default defineConfig({
               priority: 30
             },
             {
-              name: 'nebular-vendor',
-              test: /NebularCore[\\/]src[\\/]/,
-              priority: 25
-            },
-            {
               name: 'emotion-vendor',
               test: /node_modules[\\/]@emotion[\\/]/,
               priority: 20

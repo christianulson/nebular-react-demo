@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useMemo } from 'react';
 import * as L from 'leaflet';
 import { MapContainer, ZoomControl } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
 import { useNebularTheme } from '@nebular-react/core';
 import useStyles from './CountryOrderMap.styles';
 import * as cords from './countries.geo.json';

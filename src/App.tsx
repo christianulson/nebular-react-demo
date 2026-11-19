@@ -5,7 +5,6 @@ import * as ionicons from 'ionicons/icons';
 import { OneColumnLayout } from './components/layouts/one-column/OneColumnLayout';
 import { LightTheme } from './themes/light.theme';
 import 'bootstrap/dist/css/bootstrap.css';
-import 'leaflet/dist/leaflet.css';
 import 'nebular-icons/css/nebular-icons.css';
 import '@fortawesome/fontawesome-free/css/all.css';
 import './App.css';
