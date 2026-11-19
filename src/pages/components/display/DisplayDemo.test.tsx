@@ -17,5 +17,8 @@ describe('DisplayDemo', () => {
     expect(screen.getByText('Empty state, table and popconfirm')).toBeInTheDocument();
     expect(screen.getByText('TreeTable')).toBeInTheDocument();
     expect(screen.getByText('Scheduler')).toBeInTheDocument();
+    expect(screen.getByText('AvatarGroup')).toBeInTheDocument();
+    expect(screen.getByText('Tags')).toBeInTheDocument();
+    expect(screen.getByText('Result')).toBeInTheDocument();
   });
 });

@@ -16,6 +16,7 @@ describe('ButtonsDemo', () => {
     expect(screen.getByText('Default Buttons')).toBeInTheDocument();
     expect(screen.getByText('Outline Buttons')).toBeInTheDocument();
     expect(screen.getByText('Ghost Buttons')).toBeInTheDocument();
+    expect(screen.getByText('Button Groups')).toBeInTheDocument();
     expect(screen.getAllByRole('button').length).toBeGreaterThan(10);
   });
 });

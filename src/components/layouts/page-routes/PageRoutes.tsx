@@ -212,6 +212,16 @@ const UtilitiesDemo = React.lazy(() =>
     default: module.UtilitiesDemo
   }))
 );
+const LayoutKitDemo = React.lazy(() =>
+  import('../../../pages/components/layout-kit/LayoutKitDemo').then((module) => ({
+    default: module.LayoutKitDemo
+  }))
+);
+const ContentKitDemo = React.lazy(() =>
+  import('../../../pages/components/content-kit/ContentKitDemo').then((module) => ({
+    default: module.ContentKitDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -259,6 +269,8 @@ export function PageRoutes() {
         <Route path="/components/charts-advanced" element={<AdvancedChartsDemo />} />
         <Route path="/components/data-views" element={<DataViewsDemo />} />
         <Route path="/components/utilities" element={<UtilitiesDemo />} />
+        <Route path="/components/layout-kit" element={<LayoutKitDemo />} />
+        <Route path="/components/content-kit" element={<ContentKitDemo />} />
         <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>
     </React.Suspense>

@@ -12,6 +12,8 @@ const pages = [
   '/components/charts-advanced',
   '/components/data-views',
   '/components/utilities',
+  '/components/layout-kit',
+  '/components/content-kit',
   '/components/lab',
   '/components/select',
   '/components/overlays',

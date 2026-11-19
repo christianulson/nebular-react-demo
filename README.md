@@ -72,6 +72,8 @@ The `New Components` section of the sidebar groups the showcases added for the l
 | `/components/charts-advanced` | Funnel, TreeMap, Waterfall, Bullet, Radar, Gauge, Heatmap, Combo and Stacked bar charts, plus an exportable ChartContainer                                                                        |
 | `/components/data-views`      | GanttChart, PivotTable, DiffViewer, VirtualList and InfiniteScroll                                                                                                                                |
 | `/components/utilities`       | CodeBlock, CopyButton, JsonViewer, Kbd, VisuallyHidden, LoadingBar, Indicator, Barcode, CronInput, DocumentInput, PhoneInput, AppShell, SplitPane, Carousel, Modal, ImageViewer and ErrorBoundary |
+| `/components/layout-kit`      | Container, Flex, Stack, Grid, AspectRatio, Affix, BackTop, FloatButton, Watermark and Typography                                                                                                  |
+| `/components/content-kit`     | Markdown, Mentions, SignaturePad, ImageCropper, AvatarEditor, FileManager, OrgChart, Form and Timepicker                                                                                          |
 | `/components/lab`             | Anchor, Cascader, TreeSelect, DashboardGrid, FilterBuilder, Kanban, NotificationCenter, Tour, Image and QRCode                                                                                    |
 
 The form demos also cover Datepicker/Rangepicker presets, disabled dates and the native date adapter.

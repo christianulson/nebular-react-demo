@@ -84,6 +84,20 @@ export function PageMenu() {
           to="/components/utilities"
         />
         <MenuItem
+          id="layout-kit"
+          title="Layout Kit"
+          icon={<Icon icon="grid-outline" />}
+          component={Link}
+          to="/components/layout-kit"
+        />
+        <MenuItem
+          id="content-kit"
+          title="Content Kit"
+          icon={<Icon icon="image-outline" />}
+          component={Link}
+          to="/components/content-kit"
+        />
+        <MenuItem
           id="components-lab"
           title="Components Lab"
           icon={<Icon icon="flask-outline" />}

@@ -1,4 +1,5 @@
 import {
+  AvatarGroup,
   Breadcrumbs,
   Button,
   Card,
@@ -9,16 +10,19 @@ import {
   PageHeader,
   Pagination,
   Popconfirm,
+  Result,
   ScrollArea,
   Scheduler,
   Skeleton,
   Spoiler,
   Stat,
   Table,
+  Tags,
   Timeline,
   Transfer,
   Tree,
-  TreeTable
+  TreeTable,
+  User
 } from '@nebular-react/core';
 import React, { useState } from 'react';
 
@@ -81,6 +85,7 @@ const schedulerEvents = [
 
 export function DisplayDemo() {
   const [transferValue, setTransferValue] = useState<string[]>(['read']);
+  const [tags, setTags] = useState<string[]>(['React', 'TypeScript', 'Nebular']);
 
   return (
     <div className="row">
@@ -262,6 +267,61 @@ export function DisplayDemo() {
               selectable
               caption="Project files"
             />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>AvatarGroup</Card.Header>
+          <Card.Body>
+            <AvatarGroup max={3} total={6}>
+              {['Alice', 'Bob', 'Carol', 'David', 'Eve', 'Frank'].map((name) => (
+                <User key={name} name={name} size="large" showName={false} showTitle={false} />
+              ))}
+            </AvatarGroup>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Tags</Card.Header>
+          <Card.Body>
+            <Tags
+              tags={tags}
+              withInput
+              aria-label="Tags"
+              onTagRemove={(tag) => setTags((current) => current.filter((item) => item !== tag))}
+              onTagAdd={(tag) => setTags((current) => [...current, tag])}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>Result</Card.Header>
+          <Card.Body>
+            <div className="row">
+              <div className="col-md-4">
+                <Result
+                  status="success"
+                  title="Payment completed"
+                  subTitle="Your order is confirmed"
+                />
+              </div>
+              <div className="col-md-4">
+                <Result status="error" title="Payment failed" subTitle="The card was declined" />
+              </div>
+              <div className="col-md-4">
+                <Result
+                  status="warning"
+                  title="Check your data"
+                  subTitle="Some fields need attention"
+                />
+              </div>
+            </div>
           </Card.Body>
         </Card>
       </div>
