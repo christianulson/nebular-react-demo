@@ -63,6 +63,20 @@ export function PageMenu() {
           to="/components/charts"
         />
         <MenuItem
+          id="advanced-charts"
+          title="Advanced Charts"
+          icon={<Icon icon="bar-chart-outline" />}
+          component={Link}
+          to="/components/charts-advanced"
+        />
+        <MenuItem
+          id="data-views"
+          title="Data Views"
+          icon={<Icon icon="list-outline" />}
+          component={Link}
+          to="/components/data-views"
+        />
+        <MenuItem
           id="components-lab"
           title="Components Lab"
           icon={<Icon icon="flask-outline" />}

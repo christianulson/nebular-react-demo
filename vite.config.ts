@@ -56,6 +56,52 @@ export default defineConfig({
   build: {
     commonjsOptions: {
       transformMixedEsModules: true
+    },
+    // Large vendor libraries (ECharts, CKEditor, maps) are lazy-loaded per route.
+    // Split the eager vendors and allow those isolated library chunks above 500 kB.
+    chunkSizeWarningLimit: 1200,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/,
+              priority: 30
+            },
+            {
+              name: 'nebular-vendor',
+              test: /NebularCore[\\/]src[\\/]/,
+              priority: 25
+            },
+            {
+              name: 'emotion-vendor',
+              test: /node_modules[\\/]@emotion[\\/]/,
+              priority: 20
+            },
+            {
+              name: 'echarts-vendor',
+              test: /node_modules[\\/](echarts|echarts-for-react|zrender)[\\/]/,
+              priority: 22
+            },
+            {
+              name: 'chartjs-vendor',
+              test: /node_modules[\\/](chart\.js|react-chartjs-2)[\\/]/,
+              priority: 21
+            },
+            {
+              name: 'editor-vendor',
+              test: /node_modules[\\/](ckeditor5|@ckeditor|tinymce|@tinymce)[\\/]/,
+              priority: 20
+            },
+            {
+              name: 'maps-vendor',
+              test: /node_modules[\\/](leaflet|react-leaflet|@react-google-maps)[\\/]/,
+              priority: 20
+            }
+          ]
+        }
+      }
     }
   },
   test: {

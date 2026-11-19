@@ -8,6 +8,9 @@ const pages = [
   '/components/data-grid',
   '/components/advanced-forms',
   '/components/display',
+  '/components/charts',
+  '/components/charts-advanced',
+  '/components/data-views',
   '/components/lab'
 ];
 

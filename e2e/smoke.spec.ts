@@ -18,6 +18,8 @@ const routes = [
   { path: '/components/display', text: 'Breadcrumbs & Divider' },
   { path: '/components/overlays', text: 'Drawer' },
   { path: '/components/charts', text: 'Line chart' },
+  { path: '/components/charts-advanced', text: 'Funnel chart' },
+  { path: '/components/data-views', text: 'GanttChart' },
   { path: '/components/lab', text: 'DashboardGrid' }
 ];
 
