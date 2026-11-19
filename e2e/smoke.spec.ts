@@ -20,6 +20,7 @@ const routes = [
   { path: '/components/charts', text: 'Line chart' },
   { path: '/components/charts-advanced', text: 'Funnel chart' },
   { path: '/components/data-views', text: 'GanttChart' },
+  { path: '/components/utilities', text: 'CodeBlock & CopyButton' },
   { path: '/components/lab', text: 'DashboardGrid' }
 ];
 

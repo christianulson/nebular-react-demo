@@ -11,7 +11,13 @@ const pages = [
   '/components/charts',
   '/components/charts-advanced',
   '/components/data-views',
-  '/components/lab'
+  '/components/utilities',
+  '/components/lab',
+  '/components/select',
+  '/components/overlays',
+  '/forms/form-inputs',
+  '/forms/datepicker',
+  '/modal-overlays/dialog'
 ];
 
 for (const path of pages) {
