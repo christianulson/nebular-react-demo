@@ -1,0 +1,256 @@
+import {
+  AppShell,
+  Barcode,
+  Button,
+  Card,
+  Carousel,
+  CodeBlock,
+  CopyButton,
+  CronInput,
+  DocumentInput,
+  ErrorBoundary,
+  FormControl,
+  ImageViewer,
+  Indicator,
+  JsonViewer,
+  Kbd,
+  LoadingBar,
+  Modal,
+  PhoneInput,
+  SplitPane,
+  VisuallyHidden
+} from '@nebular-react/core';
+import React, { useState } from 'react';
+
+// eslint-disable-next-line no-template-curly-in-string
+const sampleCode = 'export function hello(name: string) {\n  return `Hello ${name}`;\n}';
+
+const sampleImage = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#274bdb"/>
+        <stop offset="1" stop-color="#00b887"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="500" fill="url(#g)"/>
+    <text x="40" y="260" fill="#fff" font-family="sans-serif" font-size="42">Nebular ImageViewer</text>
+  </svg>`
+)}`;
+
+const sampleJson = {
+  name: 'nebular-react',
+  version: '0.4.0',
+  features: ['charts', 'data views', 'forms'],
+  stats: { stars: 1200, forks: 180 }
+};
+
+const carouselSlides = [
+  <div
+    key="one"
+    style={{ display: 'grid', placeItems: 'center', height: '100%', background: '#eef2ff' }}
+  >
+    <strong>Slide one</strong>
+  </div>,
+  <div
+    key="two"
+    style={{ display: 'grid', placeItems: 'center', height: '100%', background: '#ecfdf5' }}
+  >
+    <strong>Slide two</strong>
+  </div>,
+  <div
+    key="three"
+    style={{ display: 'grid', placeItems: 'center', height: '100%', background: '#fff7ed' }}
+  >
+    <strong>Slide three</strong>
+  </div>
+];
+
+export function UtilitiesDemo() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [viewerOpen, setViewerOpen] = useState(false);
+
+  return (
+    <div className="row">
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>CodeBlock & CopyButton</Card.Header>
+          <Card.Body>
+            <CodeBlock code={sampleCode} language="ts" title="hello.ts" showLineNumbers copyable />
+            <div style={{ marginTop: '0.75rem' }}>
+              <CopyButton
+                value="npm install @nebular-react/core"
+                label="Copy install command"
+                copiedLabel="Copied!"
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>JsonViewer</Card.Header>
+          <Card.Body>
+            <JsonViewer data={sampleJson} searchable maxHeight={240} ariaLabel="Package metadata" />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Kbd & VisuallyHidden</Card.Header>
+          <Card.Body>
+            <p>
+              Press <Kbd>Ctrl</Kbd> + <Kbd>K</Kbd> to open the command palette.
+            </p>
+            <p>
+              This paragraph has <VisuallyHidden>extra context for screen readers</VisuallyHidden>{' '}
+              hidden text.
+            </p>
+            <LoadingBar loading value={60} position="inline" ariaLabel="Loading progress" />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Indicator & Barcode</Card.Header>
+          <Card.Body>
+            <Indicator label={3}>
+              <Button>Inbox</Button>
+            </Indicator>
+            <div style={{ marginTop: '1rem' }}>
+              <Barcode
+                value="NEBULAR-2026"
+                format="CODE128"
+                showValue
+                ariaLabel="Product barcode"
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4">
+        <Card>
+          <Card.Header>CronInput</Card.Header>
+          <Card.Body>
+            <CronInput label="Schedule" defaultValue="0 9 * * 1-5" presets locale="en-US" />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4">
+        <Card>
+          <Card.Header>DocumentInput</Card.Header>
+          <Card.Body>
+            <FormControl label="CPF" htmlFor="cpf">
+              <DocumentInput id="cpf" documentType="cpf" defaultValue="12345678909" />
+            </FormControl>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4">
+        <Card>
+          <Card.Header>PhoneInput</Card.Header>
+          <Card.Body>
+            <FormControl label="Phone" htmlFor="phone">
+              <PhoneInput id="phone" country="BR" withCountryCode defaultValue="11987654321" />
+            </FormControl>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>AppShell</Card.Header>
+          <Card.Body>
+            <AppShell
+              header={<div style={{ padding: '0.5rem' }}>Header</div>}
+              navbar={<div style={{ padding: '0.5rem' }}>Navbar</div>}
+              aside={<div style={{ padding: '0.5rem' }}>Aside</div>}
+              footer={<div style={{ padding: '0.5rem' }}>Footer</div>}
+              style={{ height: 260 }}
+              ariaLabel="App shell demo"
+            >
+              <div style={{ padding: '0.5rem' }}>Main content</div>
+            </AppShell>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>SplitPane</Card.Header>
+          <Card.Body>
+            <div style={{ height: 180 }}>
+              <SplitPane defaultSize={40} separatorLabel="Resize panels">
+                <div style={{ padding: '0.5rem' }}>Left panel</div>
+                <div style={{ padding: '0.5rem' }}>Right panel</div>
+              </SplitPane>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Carousel</Card.Header>
+          <Card.Body>
+            <Carousel
+              slides={carouselSlides}
+              height={180}
+              withIndicators
+              withControls
+              ariaLabel="Feature carousel"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Modal & ImageViewer</Card.Header>
+          <Card.Body>
+            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <Button onClick={() => setModalOpen(true)}>Open modal</Button>
+              <Button appearance="outline" onClick={() => setViewerOpen(true)}>
+                Open image
+              </Button>
+            </div>
+            <Modal
+              opened={modalOpen}
+              onClose={() => setModalOpen(false)}
+              title="Modal demo"
+              footer={<Button onClick={() => setModalOpen(false)}>Close</Button>}
+            >
+              <p>Modal content rendered through a portal.</p>
+            </Modal>
+            <ImageViewer
+              src={sampleImage}
+              alt="Nebular gradient placeholder"
+              opened={viewerOpen}
+              onOpenChange={setViewerOpen}
+              caption="ImageViewer with download support"
+              withDownload
+              downloadFileName="nebular-placeholder.svg"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>ErrorBoundary</Card.Header>
+          <Card.Body>
+            <ErrorBoundary ariaLabel="Protected content">
+              <p>This content is protected by an error boundary.</p>
+            </ErrorBoundary>
+          </Card.Body>
+        </Card>
+      </div>
+    </div>
+  );
+}

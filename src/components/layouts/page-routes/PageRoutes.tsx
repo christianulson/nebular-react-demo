@@ -207,6 +207,11 @@ const DataViewsDemo = React.lazy(() =>
     default: module.DataViewsDemo
   }))
 );
+const UtilitiesDemo = React.lazy(() =>
+  import('../../../pages/components/utilities/UtilitiesDemo').then((module) => ({
+    default: module.UtilitiesDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -253,6 +258,7 @@ export function PageRoutes() {
         <Route path="/components/charts" element={<NebularChartsDemo />} />
         <Route path="/components/charts-advanced" element={<AdvancedChartsDemo />} />
         <Route path="/components/data-views" element={<DataViewsDemo />} />
+        <Route path="/components/utilities" element={<UtilitiesDemo />} />
         <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>
     </React.Suspense>

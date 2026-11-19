@@ -77,6 +77,13 @@ export function PageMenu() {
           to="/components/data-views"
         />
         <MenuItem
+          id="utilities"
+          title="Utilities & Feedback"
+          icon={<Icon icon="settings-2-outline" />}
+          component={Link}
+          to="/components/utilities"
+        />
+        <MenuItem
           id="components-lab"
           title="Components Lab"
           icon={<Icon icon="flask-outline" />}

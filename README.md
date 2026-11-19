@@ -61,16 +61,17 @@ its own chunk.
 
 The `New Components` section of the sidebar groups the showcases added for the latest library work:
 
-| Route                         | Contents                                                                                                                                                                 |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `/components/select`          | Searchable, clearable, grouped and virtualized Select; Autocomplete                                                                                                      |
-| `/components/data-grid`       | DataGrid with sorting, filters, selection, column tools, CSV export and virtualization                                                                                   |
-| `/components/advanced-forms`  | Form controls, masks, currency, PIN, rating, sliders, color picker, file input and dropzone                                                                              |
-| `/components/display`         | Breadcrumbs, Stat, Timeline, Descriptions, ScrollArea, Spoiler, Tree, Transfer, PageHeader, Pagination, Skeleton, EmptyState, Table, Popconfirm, TreeTable and Scheduler |
-| `/components/overlays`        | Drawer, ConfirmDialog, CommandPalette, HoverCard and RichTextEditor                                                                                                      |
-| `/components/charts`          | Line, Area, Bar, Donut, Pie, Scatter and Sparkline charts                                                                                                                |
-| `/components/charts-advanced` | Funnel, TreeMap, Waterfall, Bullet, Radar, Gauge, Heatmap, Combo and Stacked bar charts, plus an exportable ChartContainer                                               |
-| `/components/data-views`      | GanttChart, PivotTable, DiffViewer, VirtualList and InfiniteScroll                                                                                                       |
-| `/components/lab`             | Anchor, Cascader, TreeSelect, DashboardGrid, FilterBuilder, Kanban, NotificationCenter, Tour, Image and QRCode                                                           |
+| Route                         | Contents                                                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/components/select`          | Searchable, clearable, grouped and virtualized Select; Autocomplete                                                                                                                               |
+| `/components/data-grid`       | DataGrid with sorting, filters, selection, column tools, CSV export and virtualization                                                                                                            |
+| `/components/advanced-forms`  | Form controls, masks, currency, PIN, rating, sliders, color picker, file input and dropzone                                                                                                       |
+| `/components/display`         | Breadcrumbs, Stat, Timeline, Descriptions, ScrollArea, Spoiler, Tree, Transfer, PageHeader, Pagination, Skeleton, EmptyState, Table, Popconfirm, TreeTable and Scheduler                          |
+| `/components/overlays`        | Drawer, ConfirmDialog, CommandPalette, HoverCard and RichTextEditor                                                                                                                               |
+| `/components/charts`          | Line, Area, Bar, Donut, Pie, Scatter and Sparkline charts                                                                                                                                         |
+| `/components/charts-advanced` | Funnel, TreeMap, Waterfall, Bullet, Radar, Gauge, Heatmap, Combo and Stacked bar charts, plus an exportable ChartContainer                                                                        |
+| `/components/data-views`      | GanttChart, PivotTable, DiffViewer, VirtualList and InfiniteScroll                                                                                                                                |
+| `/components/utilities`       | CodeBlock, CopyButton, JsonViewer, Kbd, VisuallyHidden, LoadingBar, Indicator, Barcode, CronInput, DocumentInput, PhoneInput, AppShell, SplitPane, Carousel, Modal, ImageViewer and ErrorBoundary |
+| `/components/lab`             | Anchor, Cascader, TreeSelect, DashboardGrid, FilterBuilder, Kanban, NotificationCenter, Tour, Image and QRCode                                                                                    |
 
 The form demos also cover Datepicker/Rangepicker presets, disabled dates and the native date adapter.
