@@ -117,10 +117,10 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/main.tsx', 'src/test/**', 'src/**/*.d.ts'],
       thresholds: {
-        statements: 7,
-        branches: 3,
-        functions: 6,
-        lines: 7
+        statements: 13,
+        branches: 10,
+        functions: 8,
+        lines: 13
       }
     }
   }

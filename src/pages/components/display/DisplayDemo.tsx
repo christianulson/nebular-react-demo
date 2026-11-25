@@ -3,14 +3,20 @@ import {
   Breadcrumbs,
   Button,
   Card,
+  Chip,
+  ChipGroup,
+  ColorSwatch,
   Descriptions,
   Divider,
   EmptyState,
+  Icon,
+  KpiCard,
   LoadingOverlay,
   PageHeader,
   Pagination,
   Popconfirm,
   Result,
+  RingProgress,
   ScrollArea,
   Scheduler,
   Skeleton,
@@ -18,6 +24,7 @@ import {
   Stat,
   Table,
   Tags,
+  ThemeIcon,
   Timeline,
   Transfer,
   Tree,
@@ -86,6 +93,8 @@ const schedulerEvents = [
 export function DisplayDemo() {
   const [transferValue, setTransferValue] = useState<string[]>(['read']);
   const [tags, setTags] = useState<string[]>(['React', 'TypeScript', 'Nebular']);
+  const [chipValue, setChipValue] = useState<string[]>(['react']);
+  const [swatch, setSwatch] = useState('#3366ff');
 
   return (
     <div className="row">
@@ -267,6 +276,126 @@ export function DisplayDemo() {
               selectable
               caption="Project files"
             />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Chip & ChipGroup</Card.Header>
+          <Card.Body>
+            <ChipGroup
+              label="Technologies"
+              description="Select every technology you use"
+              data={[
+                'React',
+                'TypeScript',
+                'Nebular',
+                { value: 'disabled', label: 'Disabled', disabled: true }
+              ]}
+              multiple
+              value={chipValue}
+              onChange={(next) => setChipValue(next as string[])}
+            />
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.75rem' }}>
+              <Chip defaultChecked>Default</Chip>
+              <Chip variant="outline" status="success">
+                Outline
+              </Chip>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>ColorSwatch & ThemeIcon</Card.Header>
+          <Card.Body>
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              {['#3366ff', '#00d68f', '#ffaa00', '#ff3d71', '#8f9bb3'].map((color) => (
+                <ColorSwatch
+                  key={color}
+                  color={color}
+                  checked={color === swatch}
+                  ariaLabel={`Select ${color}`}
+                  onClick={() => setSwatch(color)}
+                />
+              ))}
+            </div>
+            <p className="mt-2">Selected color: {swatch}</p>
+            <div
+              style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}
+            >
+              <ThemeIcon ariaLabel="Success">
+                <Icon icon="checkmark" />
+              </ThemeIcon>
+              <ThemeIcon status="warning" variant="light" ariaLabel="Warning">
+                <Icon icon="alert-circle-outline" />
+              </ThemeIcon>
+              <ThemeIcon status="danger" variant="outline" ariaLabel="Danger">
+                <Icon icon="close" />
+              </ThemeIcon>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>KpiCard</Card.Header>
+          <Card.Body>
+            <div className="row">
+              <div className="col-md-6">
+                <KpiCard
+                  label="Monthly revenue"
+                  value="$ 128,400"
+                  hint="Compared with last month"
+                  trend={{ value: '+12.4%', direction: 'up' }}
+                  status="success"
+                />
+              </div>
+              <div className="col-md-6">
+                <KpiCard
+                  label="Open tickets"
+                  value="37"
+                  hint="8 waiting for a first response"
+                  trend={{ value: '-4.1%', direction: 'down' }}
+                  status="warning"
+                />
+              </div>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>RingProgress</Card.Header>
+          <Card.Body>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '1.5rem' }}>
+              <RingProgress value={72} label="72%" ariaLabel="Storage used" />
+              <RingProgress
+                value={45}
+                status="success"
+                roundCaps
+                label={
+                  <div>
+                    <strong>45%</strong>
+                    <div style={{ fontSize: '0.7em', fontWeight: 400 }}>completed</div>
+                  </div>
+                }
+                ariaLabel="Tasks completed"
+              />
+              <RingProgress
+                sections={[
+                  { value: 40, color: 'var(--color-primary-500, #3366ff)' },
+                  { value: 25, color: 'var(--color-success-500, #00d68f)' },
+                  { value: 15, color: 'var(--color-warning-500, #ffaa00)' }
+                ]}
+                label="3/5"
+                ariaLabel="Workspace usage by team"
+              />
+            </div>
           </Card.Body>
         </Card>
       </div>

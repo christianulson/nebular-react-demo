@@ -10,16 +10,23 @@ import {
   DocumentInput,
   ErrorBoundary,
   FormControl,
+  Icon,
   ImageViewer,
   Indicator,
   JsonViewer,
   Kbd,
   LoadingBar,
   Modal,
+  Overlay,
   PhoneInput,
+  SortableList,
+  SpeedDial,
+  SplitButton,
   SplitPane,
-  VisuallyHidden
+  VisuallyHidden,
+  Wizard
 } from '@nebular-react/core';
+import type { WizardStep } from '@nebular-react/core';
 import React, { useState } from 'react';
 
 // eslint-disable-next-line no-template-curly-in-string
@@ -69,6 +76,30 @@ const carouselSlides = [
 export function UtilitiesDemo() {
   const [modalOpen, setModalOpen] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
+  const [overlayVisible, setOverlayVisible] = useState(true);
+  const [tracks, setTracks] = useState(['Intro', 'Verse', 'Chorus', 'Bridge', 'Outro']);
+  const [wizardCompleted, setWizardCompleted] = useState(false);
+
+  const wizardSteps: WizardStep[] = [
+    {
+      key: 'account',
+      title: 'Account',
+      description: 'Create the account that will own the workspace.',
+      content: <p>Pick a username and a password to get started.</p>
+    },
+    {
+      key: 'workspace',
+      title: 'Workspace',
+      description: 'Name the workspace your team will use.',
+      content: <p>Choose a name that your colleagues will recognize.</p>
+    },
+    {
+      key: 'review',
+      title: 'Review',
+      description: 'Confirm the details before finishing.',
+      content: <p>Everything is ready to be created.</p>
+    }
+  ];
 
   return (
     <div className="row">
@@ -237,6 +268,113 @@ export function UtilitiesDemo() {
               withDownload
               downloadFileName="nebular-placeholder.svg"
             />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Overlay</Card.Header>
+          <Card.Body>
+            <div
+              style={{
+                position: 'relative',
+                minHeight: 180,
+                overflow: 'hidden',
+                borderRadius: 8,
+                background: 'linear-gradient(135deg, #3366ff, #00d68f)'
+              }}
+            >
+              <div style={{ padding: '1.5rem', color: '#fff' }}>Content behind the overlay</div>
+              {overlayVisible && (
+                <Overlay fixed={false} color="#101426" opacity={0.65} blur={2} center>
+                  <div style={{ padding: '0.75rem 1rem', color: '#fff', textAlign: 'center' }}>
+                    <p style={{ marginBottom: '0.5rem' }}>Overlay content</p>
+                    <Button size="small" onClick={() => setOverlayVisible(false)}>
+                      Dismiss
+                    </Button>
+                  </div>
+                </Overlay>
+              )}
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>SortableList</Card.Header>
+          <Card.Body>
+            <SortableList
+              items={tracks}
+              keyExtractor={(track) => track}
+              onReorder={(next) => setTracks(next)}
+              renderItem={(track, index) => (
+                <span style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <span>{track}</span>
+                  <span style={{ fontSize: '0.7rem', opacity: 0.6 }}>#{index + 1}</span>
+                </span>
+              )}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>SplitButton & SpeedDial</Card.Header>
+          <Card.Body>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <SplitButton
+                label="Save"
+                items={[
+                  { key: 'draft', label: 'Save as draft', onClick: () => undefined },
+                  { key: 'template', label: 'Save as template', onClick: () => undefined },
+                  { key: 'publish', label: 'Publish now', onClick: () => undefined },
+                  { key: 'archive', label: 'Archive', disabled: true }
+                ]}
+                onClick={() => undefined}
+              />
+              <SpeedDial
+                ariaLabel="Quick actions"
+                actions={[
+                  {
+                    key: 'share',
+                    label: 'Share',
+                    icon: <Icon icon="share-outline" pack="nebular-essentials" />,
+                    onClick: () => undefined
+                  },
+                  {
+                    key: 'copy',
+                    label: 'Copy link',
+                    icon: <Icon icon="copy-outline" pack="nebular-essentials" />,
+                    onClick: () => undefined
+                  },
+                  {
+                    key: 'favorite',
+                    label: 'Add to favorites',
+                    icon: <Icon icon="star-outline" pack="nebular-essentials" />,
+                    onClick: () => undefined
+                  }
+                ]}
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Wizard</Card.Header>
+          <Card.Body>
+            <Wizard
+              steps={wizardSteps}
+              onComplete={() => setWizardCompleted(true)}
+              onCancel={() => setWizardCompleted(false)}
+            />
+            <p className="mt-2 mb-0">
+              {wizardCompleted ? 'Wizard completed.' : 'Follow the steps to finish.'}
+            </p>
           </Card.Body>
         </Card>
       </div>

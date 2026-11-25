@@ -16,6 +16,8 @@ describe('ComponentsLabDemo', () => {
     expect(screen.getByText('Kanban')).toBeInTheDocument();
     expect(screen.getByText('Image')).toBeInTheDocument();
     expect(screen.getByText('QRCode')).toBeInTheDocument();
+    expect(screen.getByText('MindMap')).toBeInTheDocument();
+    expect(screen.getByText('WorkflowDesigner')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Start tour' })).toBeInTheDocument();
   });
 });

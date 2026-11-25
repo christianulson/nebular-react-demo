@@ -20,5 +20,9 @@ describe('DisplayDemo', () => {
     expect(screen.getByText('AvatarGroup')).toBeInTheDocument();
     expect(screen.getByText('Tags')).toBeInTheDocument();
     expect(screen.getByText('Result')).toBeInTheDocument();
+    expect(screen.getByText('Chip & ChipGroup')).toBeInTheDocument();
+    expect(screen.getByText('ColorSwatch & ThemeIcon')).toBeInTheDocument();
+    expect(screen.getByText('KpiCard')).toBeInTheDocument();
+    expect(screen.getByText('RingProgress')).toBeInTheDocument();
   });
 });

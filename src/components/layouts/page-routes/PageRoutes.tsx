@@ -222,6 +222,41 @@ const ContentKitDemo = React.lazy(() =>
     default: module.ContentKitDemo
   }))
 );
+const EditorsDemo = React.lazy(() =>
+  import('../../../pages/components/editors/EditorsDemo').then((module) => ({
+    default: module.EditorsDemo
+  }))
+);
+const FormBuildersDemo = React.lazy(() =>
+  import('../../../pages/components/form-builders/FormBuildersDemo').then((module) => ({
+    default: module.FormBuildersDemo
+  }))
+);
+const WorkspaceDemo = React.lazy(() =>
+  import('../../../pages/components/workspace/WorkspaceDemo').then((module) => ({
+    default: module.WorkspaceDemo
+  }))
+);
+const MediaDemo = React.lazy(() =>
+  import('../../../pages/components/media/MediaDemo').then((module) => ({
+    default: module.MediaDemo
+  }))
+);
+const SchedulingDemo = React.lazy(() =>
+  import('../../../pages/components/scheduling/SchedulingDemo').then((module) => ({
+    default: module.SchedulingDemo
+  }))
+);
+const InsightsDemo = React.lazy(() =>
+  import('../../../pages/components/insights/InsightsDemo').then((module) => ({
+    default: module.InsightsDemo
+  }))
+);
+const MoreChartsDemo = React.lazy(() =>
+  import('../../../pages/components/charts/MoreChartsDemo').then((module) => ({
+    default: module.MoreChartsDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -271,6 +306,13 @@ export function PageRoutes() {
         <Route path="/components/utilities" element={<UtilitiesDemo />} />
         <Route path="/components/layout-kit" element={<LayoutKitDemo />} />
         <Route path="/components/content-kit" element={<ContentKitDemo />} />
+        <Route path="/components/editors" element={<EditorsDemo />} />
+        <Route path="/components/form-builders" element={<FormBuildersDemo />} />
+        <Route path="/components/workspace" element={<WorkspaceDemo />} />
+        <Route path="/components/media" element={<MediaDemo />} />
+        <Route path="/components/scheduling" element={<SchedulingDemo />} />
+        <Route path="/components/insights" element={<InsightsDemo />} />
+        <Route path="/components/charts-more" element={<MoreChartsDemo />} />
         <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>
     </React.Suspense>

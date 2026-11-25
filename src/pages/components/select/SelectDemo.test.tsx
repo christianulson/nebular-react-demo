@@ -12,5 +12,8 @@ describe('SelectDemo', () => {
     expect(screen.getByText('Multiple + search')).toBeInTheDocument();
     expect(screen.getByText('Virtualized (1.000 options)')).toBeInTheDocument();
     expect(screen.getByText('Autocomplete')).toBeInTheDocument();
+    expect(screen.getByText('Combobox')).toBeInTheDocument();
+    expect(screen.getByText('NativeSelect')).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect')).toBeInTheDocument();
   });
 });

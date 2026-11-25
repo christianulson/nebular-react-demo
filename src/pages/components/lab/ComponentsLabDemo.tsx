@@ -7,16 +7,21 @@ import {
   FilterBuilder,
   Image,
   Kanban,
+  MindMap,
   NotificationCenter,
   QRCode,
   Tour,
-  TreeSelect
+  TreeSelect,
+  WorkflowDesigner
 } from '@nebular-react/core';
 import type {
   FilterBuilderField,
   FilterBuilderRule,
   KanbanColumn,
-  TourStep
+  MindMapNode,
+  TourStep,
+  WorkflowEdge,
+  WorkflowNode
 } from '@nebular-react/core';
 import React, { useState } from 'react';
 
@@ -69,6 +74,46 @@ const treeSelectData = [
     label: 'public',
     children: [{ value: 'public-images', label: 'images' }]
   }
+];
+
+const mindMapRoot: MindMapNode = {
+  id: 'product',
+  label: 'Product',
+  color: '#3366ff',
+  children: [
+    {
+      id: 'design',
+      label: 'Design',
+      color: '#00b8d9',
+      children: [
+        { id: 'research', label: 'UX Research' },
+        { id: 'ui', label: 'UI Design', children: [{ id: 'system', label: 'Design System' }] }
+      ]
+    },
+    {
+      id: 'engineering',
+      label: 'Engineering',
+      color: '#36b37e',
+      children: [
+        { id: 'frontend', label: 'Frontend' },
+        { id: 'backend', label: 'Backend' },
+        { id: 'infra', label: 'Infrastructure' }
+      ]
+    }
+  ]
+};
+
+const workflowNodes: WorkflowNode[] = [
+  { id: 'draft', label: 'Draft', x: 0, y: 0, color: '#3366ff' },
+  { id: 'review', label: 'Review', x: 220, y: 0 },
+  { id: 'approve', label: 'Approve', x: 440, y: 0, color: '#00d68f' },
+  { id: 'publish', label: 'Publish', x: 660, y: 0 }
+];
+
+const workflowEdges: WorkflowEdge[] = [
+  { id: 'draft-review', from: 'draft', to: 'review', label: 'submit' },
+  { id: 'review-approve', from: 'review', to: 'approve' },
+  { id: 'approve-publish', from: 'approve', to: 'publish', label: 'go live' }
 ];
 
 const filterFields: FilterBuilderField[] = [
@@ -351,6 +396,36 @@ export function ComponentsLabDemo() {
               value="https://github.com/hirol888/nebular-react"
               size={160}
               ariaLabel="Nebular React repository QR code"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>WorkflowDesigner</Card.Header>
+          <Card.Body>
+            <div style={{ height: 420 }}>
+              <WorkflowDesigner
+                nodes={workflowNodes}
+                edges={workflowEdges}
+                defaultSelectedNodeId="review"
+                ariaLabel="Publishing workflow"
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>MindMap</Card.Header>
+          <Card.Body>
+            <MindMap
+              root={mindMapRoot}
+              collapsible
+              defaultExpandedIds={['product', 'design', 'engineering']}
+              ariaLabel="Product mind map"
             />
           </Card.Body>
         </Card>

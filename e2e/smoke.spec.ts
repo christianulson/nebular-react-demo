@@ -23,6 +23,13 @@ const routes = [
   { path: '/components/utilities', text: 'CodeBlock & CopyButton' },
   { path: '/components/layout-kit', text: 'Container' },
   { path: '/components/content-kit', text: 'Markdown' },
+  { path: '/components/editors', text: 'CodeEditor' },
+  { path: '/components/form-builders', text: 'SchemaForm' },
+  { path: '/components/workspace', text: 'DockLayout' },
+  { path: '/components/media', text: 'MediaPlayer' },
+  { path: '/components/scheduling', text: 'RecurrenceEditor' },
+  { path: '/components/insights', text: 'TraceWaterfall' },
+  { path: '/components/charts-more', text: 'BoxPlotChart' },
   { path: '/components/lab', text: 'DashboardGrid' }
 ];
 

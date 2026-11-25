@@ -1,5 +1,12 @@
-import { Autocomplete, Card, Select } from '@nebular-react/core';
-import React, { useMemo } from 'react';
+import {
+  Autocomplete,
+  Card,
+  Combobox,
+  MultiSelect,
+  NativeSelect,
+  Select
+} from '@nebular-react/core';
+import React, { useMemo, useState } from 'react';
 
 const groupedOptions = [
   {
@@ -23,6 +30,9 @@ const groupedOptions = [
 ];
 
 export function SelectDemo() {
+  const [country, setCountry] = useState<string | null>('br');
+  const [fruits, setFruits] = useState<string[]>(['apple']);
+  const [fruit, setFruit] = useState('Banana');
   const virtualizedOptions = useMemo(
     () =>
       Array.from({ length: 1000 }, (_, index) => ({
@@ -108,6 +118,67 @@ export function SelectDemo() {
               placeholder="Start typing..."
               activeFirst
               dropdownWidth={280}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Combobox</Card.Header>
+          <Card.Body>
+            <Combobox
+              aria-label="Shipping country"
+              value={country}
+              onChange={setCountry}
+              options={[
+                { value: 'br', label: 'Brazil' },
+                { value: 'ca', label: 'Canada' },
+                { value: 'de', label: 'Germany' }
+              ]}
+              fullWidth
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>NativeSelect</Card.Header>
+          <Card.Body>
+            <NativeSelect
+              label="Favorite fruit"
+              description="Rendered with the browser native select element."
+              placeholder="Pick one"
+              data={['Apple', 'Banana', 'Orange']}
+              value={fruit}
+              onChange={setFruit}
+              required
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>MultiSelect</Card.Header>
+          <Card.Body>
+            <MultiSelect
+              data={[
+                { label: 'Apple', value: 'apple' },
+                { label: 'Banana', value: 'banana' },
+                { label: 'Cherry', value: 'cherry' },
+                { label: 'Grape', value: 'grape' },
+                { label: 'Mango', value: 'mango', disabled: true }
+              ]}
+              label="Fruits"
+              description="Pick as many fruits as you like"
+              placeholder="Select fruits"
+              searchable
+              clearable
+              maxValues={3}
+              value={fruits}
+              onChange={setFruits}
             />
           </Card.Body>
         </Card>

@@ -98,6 +98,55 @@ export function PageMenu() {
           to="/components/content-kit"
         />
         <MenuItem
+          id="editors"
+          title="Editors & Diff"
+          icon={<Icon icon="text-outline" />}
+          component={Link}
+          to="/components/editors"
+        />
+        <MenuItem
+          id="form-builders"
+          title="Form Builders"
+          icon={<Icon icon="build-outline" />}
+          component={Link}
+          to="/components/form-builders"
+        />
+        <MenuItem
+          id="workspace"
+          title="Workspace & Collaboration"
+          icon={<Icon icon="briefcase-outline" />}
+          component={Link}
+          to="/components/workspace"
+        />
+        <MenuItem
+          id="media"
+          title="Media & Files"
+          icon={<Icon icon="film-outline" />}
+          component={Link}
+          to="/components/media"
+        />
+        <MenuItem
+          id="scheduling"
+          title="Scheduling"
+          icon={<Icon icon="calendar-outline" />}
+          component={Link}
+          to="/components/scheduling"
+        />
+        <MenuItem
+          id="insights"
+          title="Insights & Diagnostics"
+          icon={<Icon icon="activity-outline" />}
+          component={Link}
+          to="/components/insights"
+        />
+        <MenuItem
+          id="charts-more"
+          title="More Charts"
+          icon={<Icon icon="bar-chart-outline" />}
+          component={Link}
+          to="/components/charts-more"
+        />
+        <MenuItem
           id="components-lab"
           title="Components Lab"
           icon={<Icon icon="flask-outline" />}

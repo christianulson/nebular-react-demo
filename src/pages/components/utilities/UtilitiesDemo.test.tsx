@@ -19,6 +19,10 @@ describe('UtilitiesDemo', () => {
     expect(screen.getByText('Carousel')).toBeInTheDocument();
     expect(screen.getByText('Modal & ImageViewer')).toBeInTheDocument();
     expect(screen.getByText('ErrorBoundary')).toBeInTheDocument();
+    expect(screen.getByText('Overlay')).toBeInTheDocument();
+    expect(screen.getByText('SortableList')).toBeInTheDocument();
+    expect(screen.getByText('SplitButton & SpeedDial')).toBeInTheDocument();
+    expect(screen.getByText('Wizard')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open modal' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open image' })).toBeInTheDocument();
   });
