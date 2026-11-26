@@ -19,6 +19,7 @@ import {
   RingProgress,
   ScrollArea,
   Scheduler,
+  SegmentedControl,
   Skeleton,
   Spoiler,
   Stat,
@@ -31,6 +32,7 @@ import {
   TreeTable,
   User
 } from '@nebular-react/core';
+import type { TreeNode } from '@nebular-react/core';
 import React, { useState } from 'react';
 
 const treeData = [
@@ -49,6 +51,21 @@ const treeData = [
     children: [{ value: 'images', label: 'images' }]
   }
 ];
+
+const remoteTreeData: TreeNode[] = [
+  { value: 'remote', label: 'Remote catalog', hasChildren: true }
+];
+
+const loadRemoteTreeChildren = (node: TreeNode) =>
+  Promise.resolve<TreeNode[]>(
+    node.value === 'remote'
+      ? [
+          { value: 'remote-users', label: 'Users' },
+          { value: 'remote-teams', label: 'Teams' },
+          { value: 'remote-files', label: 'Files' }
+        ]
+      : []
+  );
 
 const transferData = [
   { value: 'read', label: 'Read' },
@@ -97,6 +114,7 @@ export function DisplayDemo() {
   const [swatch, setSwatch] = useState('#3366ff');
   const [treeChecked, setTreeChecked] = useState<string[]>(['components']);
   const [treeTableChecked, setTreeTableChecked] = useState<(string | number)[]>(['src-components']);
+  const [treeTableStrict, setTreeTableStrict] = useState<'cascade' | 'strict'>('cascade');
 
   return (
     <div className="row">
@@ -206,6 +224,20 @@ export function DisplayDemo() {
 
       <div className="col-md-12 col-lg-6 col-xxxl-4">
         <Card>
+          <Card.Header>Tree — async loadData</Card.Header>
+          <Card.Body>
+            <Tree
+              data={remoteTreeData}
+              loadData={loadRemoteTreeChildren}
+              loadingLabel="Loading remote nodes"
+              ariaLabel="Remote project files"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
           <Card.Header>Transfer</Card.Header>
           <Card.Body>
             <Transfer
@@ -278,6 +310,17 @@ export function DisplayDemo() {
         <Card>
           <Card.Header>TreeTable</Card.Header>
           <Card.Body>
+            <div style={{ marginBottom: '0.75rem' }}>
+              <SegmentedControl
+                ariaLabel="TreeTable checkbox cascade"
+                value={treeTableStrict}
+                onChange={(value) => setTreeTableStrict(value as 'cascade' | 'strict')}
+                data={[
+                  { label: 'Cascade', value: 'cascade' },
+                  { label: 'Strict', value: 'strict' }
+                ]}
+              />
+            </div>
             <TreeTable
               data={treeTableData}
               columns={[
@@ -286,6 +329,7 @@ export function DisplayDemo() {
               ]}
               defaultExpandedIds={['src']}
               checkable
+              checkStrictly={treeTableStrict === 'strict'}
               checkedIds={treeTableChecked}
               onCheckedChange={setTreeTableChecked}
               defaultSortBy="name"

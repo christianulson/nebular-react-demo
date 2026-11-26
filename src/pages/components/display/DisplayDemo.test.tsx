@@ -12,6 +12,7 @@ describe('DisplayDemo', () => {
     expect(screen.getByText('Scroll area & Spoiler')).toBeInTheDocument();
     expect(screen.getByText('Loading overlay')).toBeInTheDocument();
     expect(screen.getByText('Tree')).toBeInTheDocument();
+    expect(screen.getByText('Tree — async loadData')).toBeInTheDocument();
     expect(screen.getByText('Transfer')).toBeInTheDocument();
     expect(screen.getByText('Page header, pagination and skeleton')).toBeInTheDocument();
     expect(screen.getByText('Empty state, table and popconfirm')).toBeInTheDocument();

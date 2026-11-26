@@ -5,6 +5,7 @@ import {
   Combobox,
   MultiSelect,
   NativeSelect,
+  SegmentedControl,
   Select,
   TreeSelect
 } from '@nebular-react/core';
@@ -119,6 +120,7 @@ export function SelectDemo() {
   const [fruits, setFruits] = useState<string[]>(['apple']);
   const [fruit, setFruit] = useState('Banana');
   const [treeChecked, setTreeChecked] = useState<string[]>(['src-components']);
+  const [treeMode, setTreeMode] = useState<'cascade' | 'strict'>('cascade');
   const [asyncQuery, setAsyncQuery] = useState('');
   const [asyncLoading, setAsyncLoading] = useState(false);
   const [asyncOptions, setAsyncOptions] = useState<MultiSelectData[]>(
@@ -237,6 +239,19 @@ export function SelectDemo() {
               placeholder="Start typing..."
               activeFirst
               dropdownWidth={280}
+              renderOption={(option) => (
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    gap: '1rem',
+                    width: '100%'
+                  }}
+                >
+                  <span>{option.label}</span>
+                  <small style={{ color: 'var(--text-hint-color)' }}>suggestion</small>
+                </div>
+              )}
             />
           </Card.Body>
         </Card>
@@ -375,16 +390,29 @@ export function SelectDemo() {
         <Card>
           <Card.Header>TreeSelect — checkable cascade</Card.Header>
           <Card.Body>
-            <TreeSelect
-              data={treeSelectData}
-              label="Project access"
-              description="Checking a parent selects every child"
-              checkable
-              searchable
-              defaultExpandedValues={['src']}
-              checkedValues={treeChecked}
-              onCheckedChange={setTreeChecked}
+            <SegmentedControl
+              ariaLabel="Checkbox cascade"
+              fullWidth
+              value={treeMode}
+              onChange={(value) => setTreeMode(value as 'cascade' | 'strict')}
+              data={[
+                { label: 'Cascade', value: 'cascade' },
+                { label: 'Strict', value: 'strict' }
+              ]}
             />
+            <div style={{ marginTop: '0.75rem' }}>
+              <TreeSelect
+                data={treeSelectData}
+                label="Project access"
+                description="Checking a parent selects every child"
+                checkable
+                checkStrictly={treeMode === 'strict'}
+                searchable
+                defaultExpandedValues={['src']}
+                checkedValues={treeChecked}
+                onCheckedChange={setTreeChecked}
+              />
+            </div>
             <p style={{ marginTop: '0.75rem', marginBottom: 0 }}>
               Checked: <strong>{treeChecked.length}</strong>
             </p>

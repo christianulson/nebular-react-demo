@@ -10,6 +10,7 @@ import {
   DocumentInput,
   ErrorBoundary,
   FormControl,
+  formatPhoneNumber,
   Icon,
   ImageViewer,
   Indicator,
@@ -19,6 +20,7 @@ import {
   Modal,
   NativeSelect,
   Overlay,
+  parsePhoneNumber,
   PhoneInput,
   SegmentedControl,
   SortableList,
@@ -92,6 +94,19 @@ export function UtilitiesDemo() {
   const [phoneValue, setPhoneValue] = useState('');
   const [phoneMeta, setPhoneMeta] = useState<PhoneNumberMeta | null>(null);
   const [cronLocale, setCronLocale] = useState<CronLocale>('pt-BR');
+  const phoneNational = formatPhoneNumber(phoneValue, {
+    country: phoneCountry,
+    outputFormat: 'national'
+  });
+  const phoneInternational = formatPhoneNumber(phoneValue, {
+    country: phoneCountry,
+    outputFormat: 'international'
+  });
+  const phoneE164 = formatPhoneNumber(phoneValue, {
+    country: phoneCountry,
+    outputFormat: 'e164'
+  });
+  const phoneDigits = parsePhoneNumber(phoneValue);
 
   const wizardSteps: WizardStep[] = [
     {
@@ -254,6 +269,19 @@ export function UtilitiesDemo() {
                 <dd className="col-8">{String(phoneMeta.possible)}</dd>
               </dl>
             )}
+            <hr />
+            <p style={{ marginBottom: '0.5rem' }}>
+              <strong>Helpers:</strong> {phoneNational || '-'} · {phoneInternational || '-'} ·{' '}
+              {phoneE164 || '-'} · digits {phoneDigits || '-'}
+            </p>
+            <FormControl label="Uncontrolled with default country" htmlFor="phone-default">
+              <PhoneInput
+                id="phone-default"
+                defaultCountry="PT"
+                allowInternational
+                defaultValue="+351912345678"
+              />
+            </FormControl>
           </Card.Body>
         </Card>
       </div>

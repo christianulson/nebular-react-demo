@@ -6,7 +6,8 @@ import {
   DataGridColumn,
   NumberFormatter,
   Pagination,
-  SegmentedControl
+  SegmentedControl,
+  Transfer
 } from '@nebular-react/core';
 import { NebularProvider, useNebularLocale } from '@nebular-react/styles';
 import React, { useState } from 'react';
@@ -56,6 +57,19 @@ function LocaleSummary() {
   );
 }
 
+function RtlSummary() {
+  const { locale, t } = useNebularLocale();
+
+  return (
+    <div data-testid="rtl-summary" dir="rtl">
+      <p>
+        {t('common.today', 'Today')} · {locale}
+      </p>
+      <Pagination total={5} defaultPage={2} ariaLabel="RTL pagination" />
+    </div>
+  );
+}
+
 export function I18nDemo() {
   const [locale, setLocale] = useState<DemoLocale>('en-US');
   const [date, setDate] = useState<Date>(new Date(2026, 10, 18));
@@ -84,6 +98,25 @@ export function I18nDemo() {
                 ]}
               />
               <LocaleSummary />
+            </Card.Body>
+          </Card>
+        </div>
+
+        <div className="col-12">
+          <Card>
+            <Card.Header>Message overrides & RTL</Card.Header>
+            <Card.Body>
+              <NebularProvider
+                theme={LightTheme}
+                locale="pt-BR"
+                messages={{ 'common.today': 'Hoje (override)' }}
+                dir="rtl"
+                withNormalizeCSS={false}
+                withGlobalStyles={false}
+                withOverlayStyles={false}
+              >
+                <RtlSummary />
+              </NebularProvider>
             </Card.Body>
           </Card>
         </div>
@@ -117,6 +150,31 @@ export function I18nDemo() {
             <Card.Header>CronInput presets</Card.Header>
             <Card.Body>
               <CronInput label="Schedule" defaultValue="0 9 * * 1-5" presets />
+            </Card.Body>
+          </Card>
+        </div>
+
+        <div className="col-md-12 col-lg-6">
+          <Card>
+            <Card.Header>Transfer labels</Card.Header>
+            <Card.Body>
+              <Transfer
+                data={[
+                  { value: 'read', label: 'Ler' },
+                  { value: 'write', label: 'Escrever' },
+                  { value: 'delete', label: 'Excluir' },
+                  { value: 'admin', label: 'Administrar' }
+                ]}
+                defaultValue={['read']}
+                titles={['Disponível', 'Selecionado']}
+                labels={{
+                  search: 'Buscar permissões',
+                  moveToSelected: 'Mover para selecionadas',
+                  moveToAvailable: 'Mover para disponíveis'
+                }}
+                searchable
+                ariaLabel="Permissões"
+              />
             </Card.Body>
           </Card>
         </div>

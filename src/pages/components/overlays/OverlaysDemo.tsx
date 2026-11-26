@@ -91,17 +91,20 @@ export function OverlaysDemo() {
                   id: 'profile',
                   label: 'Open profile',
                   description: 'Navigate to your profile',
+                  group: 'Navigation',
                   onSelect: () => setPaletteOpen(false)
                 },
                 {
                   id: 'settings',
                   label: 'Open settings',
                   description: 'Manage preferences',
+                  group: 'Navigation',
                   onSelect: () => setPaletteOpen(false)
                 },
                 {
                   id: 'theme',
                   label: 'Toggle theme',
+                  group: 'Appearance',
                   onSelect: () => setPaletteOpen(false)
                 }
               ]}

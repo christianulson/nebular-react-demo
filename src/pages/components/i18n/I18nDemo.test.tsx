@@ -9,10 +9,14 @@ describe('I18nDemo', () => {
     renderWithTheme(<I18nDemo />);
 
     expect(screen.getByText('Global locale & messages')).toBeInTheDocument();
+    expect(screen.getByText('Message overrides & RTL')).toBeInTheDocument();
     expect(screen.getByText('NumberFormatter & Pagination')).toBeInTheDocument();
     expect(screen.getByText('Calendar')).toBeInTheDocument();
     expect(screen.getByText('CronInput presets')).toBeInTheDocument();
+    expect(screen.getByText('Transfer labels')).toBeInTheDocument();
     expect(screen.getByText('DataGrid localized + labels override')).toBeInTheDocument();
+    expect(screen.getByTestId('rtl-summary')).toHaveAttribute('dir', 'rtl');
+    expect(screen.getByTestId('rtl-summary')).toHaveTextContent('Hoje (override)');
 
     expect(screen.getByTestId('locale-today')).toHaveTextContent('Today');
     expect(screen.getByTestId('locale-undo')).toHaveTextContent('Undo');
