@@ -1,5 +1,5 @@
-import { Badge, Card, DataGrid, DataGridColumn } from '@nebular-react/core';
-import React, { useMemo } from 'react';
+import { Badge, Card, DataGrid, DataGridColumn, SegmentedControl } from '@nebular-react/core';
+import React, { useMemo, useState } from 'react';
 
 interface User {
   id: number;
@@ -23,7 +23,10 @@ const data: User[] = Array.from({ length: 500 }, (_, index) => ({
   salary: 3000 + (index % 20) * 450
 }));
 
+type DemoDensity = 'compact' | 'comfortable' | 'spacious';
+
 export function DataGridDemo() {
+  const [density, setDensity] = useState<DemoDensity>('comfortable');
   const columns = useMemo<DataGridColumn<User>[]>(
     () => [
       { key: 'id', title: 'ID', sortable: true, width: 70 },
@@ -55,11 +58,24 @@ export function DataGridDemo() {
         <Card>
           <Card.Header>DataGrid — sorting, filters, selection, resize and export</Card.Header>
           <Card.Body>
+            <div style={{ marginBottom: '0.75rem' }}>
+              <SegmentedControl
+                ariaLabel="Row density"
+                value={density}
+                onChange={(value) => setDensity(value as DemoDensity)}
+                data={[
+                  { label: 'Compact', value: 'compact' },
+                  { label: 'Comfortable', value: 'comfortable' },
+                  { label: 'Spacious', value: 'spacious' }
+                ]}
+              />
+            </div>
             <DataGrid
               data={data.slice(0, 80)}
               columns={columns}
               getRowId={(user) => user.id}
               pageSize={8}
+              density={density}
               withColumnFilters
               withSelection
               withColumnResize

@@ -15,5 +15,13 @@ describe('SelectDemo', () => {
     expect(screen.getByText('Combobox')).toBeInTheDocument();
     expect(screen.getByText('NativeSelect')).toBeInTheDocument();
     expect(screen.getByText('MultiSelect')).toBeInTheDocument();
+    expect(screen.getByText('Select — renderOption')).toBeInTheDocument();
+    expect(
+      screen.getByText('MultiSelect — groups, virtualized and renderOption')
+    ).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect — async search')).toBeInTheDocument();
+    expect(screen.getByText('TreeSelect — checkable cascade')).toBeInTheDocument();
+    expect(screen.getByText('TreeSelect — async loadData')).toBeInTheDocument();
+    expect(screen.getByText('Cascader — searchable + async loadData')).toBeInTheDocument();
   });
 });

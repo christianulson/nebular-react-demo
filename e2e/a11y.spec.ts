@@ -21,6 +21,7 @@ const pages = [
   '/components/scheduling',
   '/components/insights',
   '/components/charts-more',
+  '/components/i18n',
   '/components/lab',
   '/components/select',
   '/components/overlays',

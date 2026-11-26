@@ -8,6 +8,7 @@ describe('NebularChartsDemo', () => {
     renderWithTheme(<NebularChartsDemo />);
 
     expect(screen.getByText('Line chart')).toBeInTheDocument();
+    expect(screen.getByText('Interactive legend & zoom')).toBeInTheDocument();
     expect(screen.getByText('Area chart')).toBeInTheDocument();
     expect(screen.getByText('Bar chart')).toBeInTheDocument();
     expect(screen.getByText('Donut chart')).toBeInTheDocument();

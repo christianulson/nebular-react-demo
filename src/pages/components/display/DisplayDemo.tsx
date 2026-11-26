@@ -95,6 +95,8 @@ export function DisplayDemo() {
   const [tags, setTags] = useState<string[]>(['React', 'TypeScript', 'Nebular']);
   const [chipValue, setChipValue] = useState<string[]>(['react']);
   const [swatch, setSwatch] = useState('#3366ff');
+  const [treeChecked, setTreeChecked] = useState<string[]>(['components']);
+  const [treeTableChecked, setTreeTableChecked] = useState<(string | number)[]>(['src-components']);
 
   return (
     <div className="row">
@@ -187,7 +189,17 @@ export function DisplayDemo() {
         <Card>
           <Card.Header>Tree</Card.Header>
           <Card.Body>
-            <Tree data={treeData} defaultExpandedValues={['src']} ariaLabel="Project files" />
+            <Tree
+              data={treeData}
+              checkable
+              defaultExpandedValues={['src']}
+              checkedValues={treeChecked}
+              onCheckedChange={setTreeChecked}
+              ariaLabel="Project files"
+            />
+            <p style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+              Checked: <strong>{treeChecked.length}</strong>
+            </p>
           </Card.Body>
         </Card>
       </div>
@@ -269,13 +281,20 @@ export function DisplayDemo() {
             <TreeTable
               data={treeTableData}
               columns={[
-                { key: 'name', title: 'Name' },
-                { key: 'type', title: 'Type' }
+                { key: 'name', title: 'Name', sortable: true },
+                { key: 'type', title: 'Type', sortable: true }
               ]}
               defaultExpandedIds={['src']}
+              checkable
+              checkedIds={treeTableChecked}
+              onCheckedChange={setTreeTableChecked}
+              defaultSortBy="name"
               selectable
               caption="Project files"
             />
+            <p style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+              Checked: <strong>{treeTableChecked.length}</strong>
+            </p>
           </Card.Body>
         </Card>
       </div>

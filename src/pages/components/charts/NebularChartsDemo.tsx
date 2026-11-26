@@ -8,7 +8,7 @@ import {
   ScatterChart,
   Sparkline
 } from '@nebular-react/core';
-import React from 'react';
+import React, { useState } from 'react';
 
 const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 const series = [
@@ -17,6 +17,8 @@ const series = [
 ];
 
 export function NebularChartsDemo() {
+  const [zoom, setZoom] = useState('full');
+
   return (
     <div className="row">
       <div className="col-md-12 col-lg-6">
@@ -30,9 +32,35 @@ export function NebularChartsDemo() {
 
       <div className="col-md-12 col-lg-6">
         <Card>
+          <Card.Header>Interactive legend & zoom</Card.Header>
+          <Card.Body>
+            <LineChart
+              labels={labels}
+              series={series}
+              interactiveLegend
+              zoomable
+              onZoomChange={(range) =>
+                setZoom(range ? `${range.startIndex}–${range.endIndex}` : 'full')
+              }
+              ariaLabel="Interactive revenue and costs"
+            />
+            <p style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+              Zoom: <strong>{zoom}</strong>
+            </p>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
           <Card.Header>Area chart</Card.Header>
           <Card.Body>
-            <AreaChart labels={labels} series={series} ariaLabel="Revenue and costs area chart" />
+            <AreaChart
+              labels={labels}
+              series={series}
+              interactiveLegend
+              ariaLabel="Revenue and costs area chart"
+            />
           </Card.Body>
         </Card>
       </div>
@@ -44,6 +72,7 @@ export function NebularChartsDemo() {
             <BarChart
               labels={['Q1', 'Q2', 'Q3', 'Q4']}
               series={[{ name: 'Revenue', data: [32, 48, 41, 60] }]}
+              interactiveLegend
               ariaLabel="Quarterly revenue"
             />
           </Card.Body>

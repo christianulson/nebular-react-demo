@@ -89,6 +89,23 @@ export function ButtonsDemo() {
 
       <div className="col-md-12 col-lg-12 col-xxxl-6">
         <Card>
+          <Card.Header>Loading buttons</Card.Header>
+          <Card.Body>
+            <div className="buttons-row">
+              <Button loading loadingText="Saving...">
+                Save
+              </Button>
+              <Button appearance="outline" loading>
+                Refresh
+              </Button>
+              <Button loading status="success" loadingText="Done">
+                Publish
+              </Button>
+            </div>
+          </Card.Body>
+        </Card>
+
+        <Card>
           <Card.Header>Button shapes</Card.Header>
           <Card.Body>
             <div className="buttons-row">

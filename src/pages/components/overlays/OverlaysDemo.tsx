@@ -7,13 +7,26 @@ import {
   HoverCard,
   RichTextEditor
 } from '@nebular-react/core';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 export function OverlaysDemo() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteQuery, setPaletteQuery] = useState('');
+  const [paletteLoading, setPaletteLoading] = useState(false);
   const [html, setHtml] = useState('<p>Hello from the new rich text editor.</p>');
+
+  useEffect(() => {
+    if (!paletteOpen || !paletteQuery.trim()) {
+      setPaletteLoading(false);
+      return undefined;
+    }
+
+    setPaletteLoading(true);
+    const timer = window.setTimeout(() => setPaletteLoading(false), 300);
+    return () => window.clearTimeout(timer);
+  }, [paletteOpen, paletteQuery]);
 
   return (
     <div className="row">
@@ -63,6 +76,16 @@ export function OverlaysDemo() {
             <CommandPalette
               opened={paletteOpen}
               onClose={() => setPaletteOpen(false)}
+              onSearch={setPaletteQuery}
+              loading={paletteLoading}
+              recentActions={[
+                {
+                  id: 'recent-profile',
+                  label: 'Open profile',
+                  description: 'Recently used',
+                  onSelect: () => setPaletteOpen(false)
+                }
+              ]}
               actions={[
                 {
                   id: 'profile',

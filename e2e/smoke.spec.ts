@@ -6,6 +6,7 @@ const routes = [
   { path: '/charts/chartsjs', text: 'Bar Horizontal' },
   { path: '/charts/echarts', text: 'Area Stack' },
   { path: '/tables-data/react-table', text: 'TanStack Table' },
+  { path: '/layout/tabs', text: 'Closable tabs' },
   { path: '/modal-overlays/dialog', text: 'Open Dialog' },
   { path: '/extra-components/calendar', text: 'Selected date' },
   { path: '/ui-features/typography', text: 'Used Fonts' },
@@ -30,6 +31,7 @@ const routes = [
   { path: '/components/scheduling', text: 'RecurrenceEditor' },
   { path: '/components/insights', text: 'TraceWaterfall' },
   { path: '/components/charts-more', text: 'BoxPlotChart' },
+  { path: '/components/i18n', text: 'Global locale & messages' },
   { path: '/components/lab', text: 'DashboardGrid' }
 ];
 

@@ -147,6 +147,13 @@ export function PageMenu() {
           to="/components/charts-more"
         />
         <MenuItem
+          id="i18n"
+          title="Internationalization"
+          icon={<Icon icon="globe-outline" />}
+          component={Link}
+          to="/components/i18n"
+        />
+        <MenuItem
           id="components-lab"
           title="Components Lab"
           icon={<Icon icon="flask-outline" />}

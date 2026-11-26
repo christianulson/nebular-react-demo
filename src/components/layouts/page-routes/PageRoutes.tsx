@@ -257,6 +257,11 @@ const MoreChartsDemo = React.lazy(() =>
     default: module.MoreChartsDemo
   }))
 );
+const I18nDemo = React.lazy(() =>
+  import('../../../pages/components/i18n/I18nDemo').then((module) => ({
+    default: module.I18nDemo
+  }))
+);
 
 export function PageRoutes() {
   return (
@@ -313,6 +318,7 @@ export function PageRoutes() {
         <Route path="/components/scheduling" element={<SchedulingDemo />} />
         <Route path="/components/insights" element={<InsightsDemo />} />
         <Route path="/components/charts-more" element={<MoreChartsDemo />} />
+        <Route path="/components/i18n" element={<I18nDemo />} />
         <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>
     </React.Suspense>

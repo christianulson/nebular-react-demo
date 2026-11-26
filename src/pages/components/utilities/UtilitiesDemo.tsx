@@ -17,8 +17,10 @@ import {
   Kbd,
   LoadingBar,
   Modal,
+  NativeSelect,
   Overlay,
   PhoneInput,
+  SegmentedControl,
   SortableList,
   SpeedDial,
   SplitButton,
@@ -26,7 +28,13 @@ import {
   VisuallyHidden,
   Wizard
 } from '@nebular-react/core';
-import type { WizardStep } from '@nebular-react/core';
+import type {
+  CronLocale,
+  PhoneCountry,
+  PhoneNumberMeta,
+  PhoneOutputFormat,
+  WizardStep
+} from '@nebular-react/core';
 import React, { useState } from 'react';
 
 // eslint-disable-next-line no-template-curly-in-string
@@ -79,6 +87,11 @@ export function UtilitiesDemo() {
   const [overlayVisible, setOverlayVisible] = useState(true);
   const [tracks, setTracks] = useState(['Intro', 'Verse', 'Chorus', 'Bridge', 'Outro']);
   const [wizardCompleted, setWizardCompleted] = useState(false);
+  const [phoneCountry, setPhoneCountry] = useState<PhoneCountry>('BR');
+  const [phoneFormat, setPhoneFormat] = useState<PhoneOutputFormat>('national');
+  const [phoneValue, setPhoneValue] = useState('');
+  const [phoneMeta, setPhoneMeta] = useState<PhoneNumberMeta | null>(null);
+  const [cronLocale, setCronLocale] = useState<CronLocale>('pt-BR');
 
   const wizardSteps: WizardStep[] = [
     {
@@ -163,11 +176,23 @@ export function UtilitiesDemo() {
         </Card>
       </div>
 
-      <div className="col-md-12 col-lg-4">
+      <div className="col-md-12 col-lg-6">
         <Card>
           <Card.Header>CronInput</Card.Header>
           <Card.Body>
-            <CronInput label="Schedule" defaultValue="0 9 * * 1-5" presets locale="en-US" />
+            <SegmentedControl
+              ariaLabel="Cron locale"
+              fullWidth
+              value={cronLocale}
+              onChange={(value) => setCronLocale(value as CronLocale)}
+              data={[
+                { label: 'Português (pt-BR)', value: 'pt-BR' },
+                { label: 'English (en-US)', value: 'en-US' }
+              ]}
+            />
+            <div style={{ marginTop: '0.75rem' }}>
+              <CronInput label="Schedule" defaultValue="0 9 * * 1-5" presets locale={cronLocale} />
+            </div>
           </Card.Body>
         </Card>
       </div>
@@ -183,13 +208,52 @@ export function UtilitiesDemo() {
         </Card>
       </div>
 
-      <div className="col-md-12 col-lg-4">
+      <div className="col-md-12 col-lg-6">
         <Card>
           <Card.Header>PhoneInput</Card.Header>
           <Card.Body>
+            <NativeSelect
+              label="Country"
+              data={['BR', 'US', 'PT', 'AR', 'DE']}
+              value={phoneCountry}
+              onChange={(value) => setPhoneCountry(value as PhoneCountry)}
+            />
+            <div style={{ margin: '0.75rem 0' }}>
+              <SegmentedControl
+                ariaLabel="Output format"
+                fullWidth
+                value={phoneFormat}
+                onChange={(value) => setPhoneFormat(value as PhoneOutputFormat)}
+                data={[
+                  { label: 'National', value: 'national' },
+                  { label: 'International', value: 'international' },
+                  { label: 'E.164', value: 'e164' }
+                ]}
+              />
+            </div>
             <FormControl label="Phone" htmlFor="phone">
-              <PhoneInput id="phone" country="BR" withCountryCode defaultValue="11987654321" />
+              <PhoneInput
+                id="phone"
+                country={phoneCountry}
+                outputFormat={phoneFormat}
+                withCountryCode={phoneFormat !== 'e164'}
+                value={phoneValue}
+                onChange={setPhoneValue}
+                onChangeMeta={setPhoneMeta}
+              />
             </FormControl>
+            {phoneMeta && (
+              <dl className="row" style={{ marginTop: '0.75rem', marginBottom: 0 }}>
+                <dt className="col-4">E.164</dt>
+                <dd className="col-8" data-testid="phone-e164">
+                  {phoneMeta.e164 || '-'}
+                </dd>
+                <dt className="col-4">Valid</dt>
+                <dd className="col-8">{String(phoneMeta.valid)}</dd>
+                <dt className="col-4">Possible</dt>
+                <dd className="col-8">{String(phoneMeta.possible)}</dd>
+              </dl>
+            )}
           </Card.Body>
         </Card>
       </div>

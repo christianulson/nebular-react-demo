@@ -14,6 +14,9 @@ describe('UtilitiesDemo', () => {
     expect(screen.getByText('CronInput')).toBeInTheDocument();
     expect(screen.getByText('DocumentInput')).toBeInTheDocument();
     expect(screen.getByText('PhoneInput')).toBeInTheDocument();
+    expect(screen.getByText('Country')).toBeInTheDocument();
+    expect(screen.getByText('National')).toBeInTheDocument();
+    expect(screen.getByText('Português (pt-BR)')).toBeInTheDocument();
     expect(screen.getByText('AppShell')).toBeInTheDocument();
     expect(screen.getByText('SplitPane')).toBeInTheDocument();
     expect(screen.getByText('Carousel')).toBeInTheDocument();
