@@ -17,6 +17,7 @@ import {
   createDemoDesktopWindows,
   createDemoDesktopWindowsForApp,
   demoDesktopApps,
+  demoDesktopGroups,
   demoDesktopNotifications,
   demoDesktopWorkspaces,
   findDemoDesktopApp
@@ -93,14 +94,10 @@ function DemoLayoutSettings({
 }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-      <DesktopLayoutSettings
-        scope={scope}
-        onScopeChange={onScopeChange}
-        deviceId={deviceId}
-      />
+      <DesktopLayoutSettings scope={scope} onScopeChange={onScopeChange} deviceId={deviceId} />
       <p style={{ margin: 0, fontSize: '0.78rem', opacity: 0.75 }}>
-        The shared scope reuses this layout on other devices of the same profile. Switching
-        scopes remounts the desktop with the saved layout for that scope.
+        The shared scope reuses this layout on other devices of the same profile. Switching scopes
+        remounts the desktop with the saved layout for that scope.
       </p>
     </div>
   );
@@ -157,9 +154,7 @@ export function DesktopMode() {
         icon: <Icon icon="settings-outline" pack="nebular-essentials" aria-hidden="true" />,
         defaultWidth: 460,
         defaultHeight: 320,
-        content: (
-          <DemoLayoutSettings scope={scope} onScopeChange={setScope} deviceId={deviceId} />
-        )
+        content: <DemoLayoutSettings scope={scope} onScopeChange={setScope} deviceId={deviceId} />
       }
     ],
     [deviceId, scope, setScope]
@@ -266,6 +261,7 @@ export function DesktopMode() {
       fullscreen
       ariaLabel="Nebular React demo desktop"
       apps={apps}
+      groups={demoDesktopGroups}
       defaultWindows={defaultWindows}
       workspaces={demoDesktopWorkspaces}
       defaultWorkspace="main"

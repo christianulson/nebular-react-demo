@@ -1,9 +1,11 @@
 import type { DesktopApp, DesktopWindowState } from '@nebular-react/core';
+import { pageMenuAppGroupIds } from '../../../components/layouts/page-menu/page-menu.items';
 import { createPageApp, demoDesktopEmbeddedApps, lazyPage } from './desktop-embedded-apps';
 
 export {
   createDemoDesktopWindows,
   demoDesktopDisplays,
+  demoDesktopGroups,
   demoDesktopNotifications,
   demoDesktopWorkspaces
 } from './desktop-embedded-apps';
@@ -16,16 +18,19 @@ const DesktopDemo = lazyPage(() => import('./DesktopDemo'), 'DesktopDemo');
  * The desktop demo receives `demoDesktopEmbeddedApps`, so opening it nests one level
  * and never recurses into another desktop page.
  */
-const desktopPageApp: DesktopApp = createPageApp({
-  id: 'desktop',
-  title: 'Desktop Mode',
-  icon: 'monitor-outline',
-  component: DesktopDemo,
-  width: 960,
-  height: 660,
-  minWidth: 600,
-  minHeight: 400
-});
+const desktopPageApp: DesktopApp = {
+  ...createPageApp({
+    id: 'desktop',
+    title: 'Desktop Mode',
+    icon: 'monitor-outline',
+    component: DesktopDemo,
+    width: 960,
+    height: 660,
+    minWidth: 600,
+    minHeight: 400
+  }),
+  groupId: pageMenuAppGroupIds.desktop
+};
 
 /**
  * Full registry: every route in `PageRoutes.tsx` plus the `welcome` and `explorer`

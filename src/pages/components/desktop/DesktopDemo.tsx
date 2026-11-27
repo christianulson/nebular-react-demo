@@ -16,6 +16,7 @@ import {
   createDemoDesktopWindows,
   demoDesktopDisplays,
   demoDesktopEmbeddedApps,
+  demoDesktopGroups,
   demoDesktopWorkspaces
 } from './desktop-embedded-apps';
 
@@ -207,6 +208,7 @@ export function DesktopDemo() {
                 key={`${persistence}-${multiDisplay}-${layoutRevision}`}
                 ariaLabel="Embedded Nebular desktop demo"
                 apps={demoDesktopEmbeddedApps}
+                groups={demoDesktopGroups}
                 defaultWindows={createDemoDesktopWindows(multiDisplay)}
                 layoutAdapter={layoutAdapter}
                 onLayoutStatusChange={({ status }) => setLayoutStatus(status)}

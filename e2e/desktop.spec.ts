@@ -90,6 +90,23 @@ test.describe('desktop mode', () => {
     expect(pageErrors).toEqual([]);
   });
 
+  test('opens a grouped demo page through the start menu flyouts', async ({ page }) => {
+    await page.goto('/desktop');
+
+    await page.getByRole('button', { name: 'Start' }).click();
+
+    const menu = page.getByRole('menu', { name: 'Apps' });
+    await menu.getByRole('menuitem', { name: 'Features' }).hover();
+
+    const features = menu.getByRole('group', { name: 'Features' });
+    await features.getByRole('menuitem', { name: 'Forms' }).hover();
+
+    const forms = menu.getByRole('group', { name: 'Forms' });
+    await forms.getByRole('menuitem', { name: 'Open Form Inputs' }).click();
+
+    await expect(page.getByRole('dialog', { name: 'Form Inputs' })).toBeVisible();
+  });
+
   test('opens a demo page from the app deep link', async ({ page }) => {
     await page.goto('/desktop?app=datagrid');
 
@@ -133,7 +150,11 @@ test.describe('desktop mode', () => {
     await expect(page).toHaveURL(/[?&]app=datagrid/);
 
     await page.waitForFunction(() =>
-      localStorage.getItem('nebular-demo-desktop-layout')?.includes('"appId":"datagrid"')
+      Object.keys(localStorage).some(
+        (key) =>
+          key.startsWith('nebular-demo-desktop-layout') &&
+          localStorage.getItem(key)?.includes('"appId":"datagrid"')
+      )
     );
     await page.reload();
 

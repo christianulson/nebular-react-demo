@@ -7,6 +7,7 @@ import {
   useDesktopWindow,
   useNebularDir,
   type DesktopApp,
+  type DesktopAppGroup,
   type DesktopWindowState,
   type DesktopWorkspace,
   type NotificationItem
@@ -14,6 +15,10 @@ import {
 import React, { lazy, Suspense, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { AllThemes } from '../../../themes/AllThemes';
+import {
+  pageMenuAppGroupIds,
+  pageMenuGroups
+} from '../../../components/layouts/page-menu/page-menu.items';
 
 type PageComponent = React.ComponentType;
 
@@ -830,7 +835,7 @@ const pageApps: DesktopApp[] = [
     minWidth: 600,
     minHeight: 400
   })
-];
+].map((app) => ({ ...app, groupId: pageMenuAppGroupIds[app.id] }));
 
 export const demoDesktopEmbeddedApps: DesktopApp[] = [
   {
@@ -859,6 +864,12 @@ export const demoDesktopEmbeddedApps: DesktopApp[] = [
   },
   ...pageApps
 ];
+
+/**
+ * Same tree rendered by `PageMenu` in the classic layout. The start menu turns
+ * each level into a hover/focus flyout column.
+ */
+export const demoDesktopGroups: DesktopAppGroup[] = pageMenuGroups;
 
 export const demoDesktopWorkspaces: DesktopWorkspace[] = [
   {
