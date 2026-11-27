@@ -1,13 +1,17 @@
 import {
   Button,
   Desktop,
+  DesktopLayoutSettings,
   Icon,
   createLocalStorageLayoutAdapter,
+  getDesktopDeviceId,
+  useDesktopLayoutScope,
   type CommandPaletteAction,
+  type DesktopLayoutScope,
   type DesktopLayoutSnapshot,
   type DesktopWindowState
 } from '@nebular-react/core';
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   createDemoDesktopWindows,
@@ -19,6 +23,7 @@ import {
 } from './desktop-apps';
 
 const DESKTOP_LAYOUT_STORAGE_KEY = 'nebular-demo-desktop-layout';
+const DESKTOP_LAYOUT_SCOPE_KEY = 'nebular-demo-desktop-layout-scope';
 
 interface DesktopUrlState {
   nebularDesktopSynced?: boolean;
@@ -29,8 +34,8 @@ interface DesktopUrlState {
  * from flushing its old layout during unmount. Without this, clearing the key
  * and remounting would immediately restore the layout the user asked to reset.
  */
-function createFullscreenLayoutAdapter() {
-  const storage = createLocalStorageLayoutAdapter(DESKTOP_LAYOUT_STORAGE_KEY);
+function createFullscreenLayoutAdapter(storageKey: string = DESKTOP_LAYOUT_STORAGE_KEY) {
+  const storage = createLocalStorageLayoutAdapter(storageKey);
   let enabled = true;
 
   return {
@@ -77,6 +82,30 @@ function DesktopTaskbarActions({ onReset, onExit }: { onReset: () => void; onExi
   );
 }
 
+function DemoLayoutSettings({
+  scope,
+  onScopeChange,
+  deviceId
+}: {
+  scope: DesktopLayoutScope;
+  onScopeChange(scope: DesktopLayoutScope): void;
+  deviceId: string;
+}) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+      <DesktopLayoutSettings
+        scope={scope}
+        onScopeChange={onScopeChange}
+        deviceId={deviceId}
+      />
+      <p style={{ margin: 0, fontSize: '0.78rem', opacity: 0.75 }}>
+        The shared scope reuses this layout on other devices of the same profile. Switching
+        scopes remounts the desktop with the saved layout for that scope.
+      </p>
+    </div>
+  );
+}
+
 export function DesktopMode() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -97,7 +126,44 @@ export function DesktopMode() {
     [requestedApp]
   );
 
-  const [layoutAdapter, setLayoutAdapter] = useState(createFullscreenLayoutAdapter);
+  const [scope, setScope] = useDesktopLayoutScope(DESKTOP_LAYOUT_SCOPE_KEY);
+  const deviceId = useMemo(() => getDesktopDeviceId(), []);
+  const layoutStorageKey =
+    scope === 'shared'
+      ? `${DESKTOP_LAYOUT_STORAGE_KEY}:shared`
+      : `${DESKTOP_LAYOUT_STORAGE_KEY}:${deviceId}`;
+
+  const [layoutAdapter, setLayoutAdapter] = useState(() =>
+    createFullscreenLayoutAdapter(layoutStorageKey)
+  );
+  const adapterStorageKeyRef = useRef(layoutStorageKey);
+
+  useEffect(() => {
+    if (adapterStorageKeyRef.current === layoutStorageKey) {
+      return;
+    }
+
+    adapterStorageKeyRef.current = layoutStorageKey;
+    setLayoutAdapter(createFullscreenLayoutAdapter(layoutStorageKey));
+    setLayoutRevision((revision) => revision + 1);
+  }, [layoutStorageKey]);
+
+  const apps = useMemo(
+    () => [
+      ...demoDesktopApps,
+      {
+        id: 'layout-settings',
+        title: 'Layout settings',
+        icon: <Icon icon="settings-outline" pack="nebular-essentials" aria-hidden="true" />,
+        defaultWidth: 460,
+        defaultHeight: 320,
+        content: (
+          <DemoLayoutSettings scope={scope} onScopeChange={setScope} deviceId={deviceId} />
+        )
+      }
+    ],
+    [deviceId, scope, setScope]
+  );
 
   // Keep the last URL we wrote in a ref so two callbacks fired in the same tick
   // (for example workspace change followed by window open) compose instead of
@@ -171,9 +237,9 @@ export function DesktopMode() {
     next.delete('workspace');
     searchParamsRef.current = next;
     setSearchParams(next, { replace: true, state: locationStateRef.current });
-    setLayoutAdapter(createFullscreenLayoutAdapter());
+    setLayoutAdapter(createFullscreenLayoutAdapter(layoutStorageKey));
     setLayoutRevision((revision) => revision + 1);
-  }, [deepLinkedAppId, layoutAdapter, setSearchParams]);
+  }, [deepLinkedAppId, layoutAdapter, layoutStorageKey, setSearchParams]);
 
   const commands: CommandPaletteAction[] = [
     {
@@ -199,7 +265,7 @@ export function DesktopMode() {
       key={`${deepLinkedAppId ?? 'default'}-${layoutRevision}`}
       fullscreen
       ariaLabel="Nebular React demo desktop"
-      apps={demoDesktopApps}
+      apps={apps}
       defaultWindows={defaultWindows}
       workspaces={demoDesktopWorkspaces}
       defaultWorkspace="main"
@@ -207,6 +273,8 @@ export function DesktopMode() {
       commandPalette
       commands={commands}
       showOverview
+      calendar
+      connectionStatus
       notifications={demoDesktopNotifications}
       onWindowOpen={handleWindowOpen}
       onWindowFocus={handleWindowFocus}
