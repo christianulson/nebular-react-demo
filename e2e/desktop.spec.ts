@@ -96,9 +96,16 @@ test.describe('desktop mode', () => {
     await page.getByRole('button', { name: 'Start' }).click();
 
     const menu = page.getByRole('menu', { name: 'Apps' });
+    const menuBox = await menu.boundingBox();
     await menu.getByRole('menuitem', { name: 'Features' }).hover();
 
     const features = menu.getByRole('group', { name: 'Features' });
+    await expect(features).toBeVisible();
+    expect(await menu.boundingBox()).toMatchObject({
+      width: menuBox?.width,
+      height: menuBox?.height
+    });
+
     await features.getByRole('menuitem', { name: 'Forms' }).hover();
 
     const forms = menu.getByRole('group', { name: 'Forms' });
