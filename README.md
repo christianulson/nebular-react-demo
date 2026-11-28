@@ -1,4 +1,29 @@
-# Nebular React Demo
+# Nebular — Aplicação de demonstração da biblioteca de UI
+
+Demonstra o uso de Nebular React em páginas reais de exemplo, com temas, navegação, formulários, tabelas e layouts.
+
+## Estado atual
+
+É um app Vite independente, com páginas e temas em src e scripts de desenvolvimento, build e teste no próprio package.json.
+
+## Funcionalidades previstas
+
+- Demonstrar componentes interativos, estados de dados e composição de páginas em vários temas.
+- Disponibilizar exemplos navegáveis para avaliar layout, responsividade, acessibilidade e experiência de uso.
+- Exercitar em conjunto APIs da biblioteca e cenários com navegação e tema ativo.
+
+## Integrações
+
+A situação indica a evidência disponível no checkout. Dependências de projeto e entradas declaradas precisam ser validadas no fluxo completo.
+
+| Fluxo | Dados ou responsabilidade | Situação |
+| --- | --- | --- |
+| NebularCore → Nebular | O Vite resolve os pacotes de UI para o código local do submódulo NebularCore. | Fluxo no código |
+| NebularCore e equipes AllApp ↔ Nebular | Usar os exemplos para reproduzir comportamentos de componente e validar padrões aplicáveis a consumidores. | Proposta |
+
+## Desenvolvimento e planejamento
+
+Scripts e dependências em [package.json](package.json). Consulte as [orientações de desenvolvimento](AGENTS.md) e o [roadmap](docs/roadmap/README.md).
 
 Demo application for the [Nebular React](https://github.com/hirol888/nebular-react) UI library.
 

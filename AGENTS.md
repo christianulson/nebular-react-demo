@@ -1,5 +1,17 @@
 # Nebular
 
+Antes de alterar o módulo, consulte o [README do módulo](README.md) e o [roadmap](docs/roadmap/README.md). Aplique também o AGENTS.md da raiz do AllApp quando trabalhar no monorepo.
+
+## Regras do módulo
+
+- Execute os scripts Yarn a partir do app. Mantenha exemplos e fixtures locais e use as APIs públicas da biblioteca.
+- Valide rotas do exemplo, teclado e troca de tema ao alterar uma demonstração.
+
+## Pontos de entrada
+
+- [`src/App.tsx`](src/App.tsx)
+- [`vite.config.ts`](vite.config.ts)
+
 Nebular React demo application. Standalone Vite/React 19 app showcasing the Nebular React UI library.
 
 Not part of the AllApp Nx workspace. Excluded from Nx scanning (listed in `.nxignore`).
