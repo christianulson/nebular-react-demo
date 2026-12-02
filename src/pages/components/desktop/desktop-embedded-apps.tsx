@@ -69,6 +69,17 @@ const SchedulingDemo = lazyPage(() => import('../scheduling/SchedulingDemo'), 'S
 const InsightsDemo = lazyPage(() => import('../insights/InsightsDemo'), 'InsightsDemo');
 const MoreChartsDemo = lazyPage(() => import('../charts/MoreChartsDemo'), 'MoreChartsDemo');
 const I18nDemo = lazyPage(() => import('../i18n/I18nDemo'), 'I18nDemo');
+const CatalogDemo = lazyPage(() => import('../catalog/CatalogDemo'), 'CatalogDemo');
+const FileExplorerDemo = lazyPage(
+  () => import('../file-explorer/FileExplorerDemo'),
+  'FileExplorerDemo'
+);
+const DesktopAdvancedDemo = lazyPage(
+  () => import('../desktop-advanced/DesktopAdvancedDemo'),
+  'DesktopAdvancedDemo'
+);
+const HooksDemo = lazyPage(() => import('../hooks/HooksDemo'), 'HooksDemo');
+const StatesDemo = lazyPage(() => import('../states/StatesDemo'), 'StatesDemo');
 const ComponentsLabDemo = lazyPage(() => import('../lab/ComponentsLabDemo'), 'ComponentsLabDemo');
 
 const StepperDemo = lazyPage(() => import('../../layout/stepper/Stepper'), 'StepperDemo');
@@ -514,6 +525,57 @@ const pageApps: DesktopApp[] = [
     minWidth: 560,
     minHeight: 380,
     pinned: true
+  }),
+  createPageApp({
+    id: 'catalog',
+    title: 'Component Catalog',
+    icon: 'search-outline',
+    component: CatalogDemo,
+    width: 1000,
+    height: 680,
+    minWidth: 620,
+    minHeight: 420,
+    pinned: true
+  }),
+  createPageApp({
+    id: 'file-explorer',
+    title: 'File Explorer',
+    icon: 'folder-outline',
+    component: FileExplorerDemo,
+    width: 1000,
+    height: 680,
+    minWidth: 620,
+    minHeight: 420
+  }),
+  createPageApp({
+    id: 'desktop-advanced',
+    title: 'Desktop Advanced',
+    icon: 'layers-outline',
+    component: DesktopAdvancedDemo,
+    width: 1040,
+    height: 720,
+    minWidth: 640,
+    minHeight: 460
+  }),
+  createPageApp({
+    id: 'hooks',
+    title: 'Hooks & Utilities',
+    icon: 'code-outline',
+    component: HooksDemo,
+    width: 960,
+    height: 660,
+    minWidth: 600,
+    minHeight: 400
+  }),
+  createPageApp({
+    id: 'states',
+    title: 'States & Feedback',
+    icon: 'alert-circle-outline',
+    component: StatesDemo,
+    width: 960,
+    height: 660,
+    minWidth: 600,
+    minHeight: 400
   }),
   createPageApp({
     id: 'lab',

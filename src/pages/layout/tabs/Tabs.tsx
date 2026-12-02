@@ -95,7 +95,7 @@ export function TabsDemo() {
                 List of <strong>orders</strong>
               </p>
             </Tabset.Tab>
-            <Tabset.Tab icon={<Icon icon="email-outline" />}>
+            <Tabset.Tab title="Transactions" icon={<Icon icon="email-outline" />}>
               <p>
                 List of <strong>transactions</strong>
               </p>

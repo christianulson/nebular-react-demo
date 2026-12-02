@@ -146,6 +146,36 @@ export const pageMenuItems: PageMenuItem[] = [
         to: '/components/i18n'
       },
       {
+        id: 'catalog',
+        title: 'Component Catalog',
+        icon: 'search-outline',
+        to: '/components/catalog'
+      },
+      {
+        id: 'file-explorer',
+        title: 'File Explorer',
+        icon: 'folder-outline',
+        to: '/components/file-explorer'
+      },
+      {
+        id: 'desktop-advanced',
+        title: 'Desktop Advanced',
+        icon: 'layers-outline',
+        to: '/components/desktop-advanced'
+      },
+      {
+        id: 'hooks',
+        title: 'Hooks & Utilities',
+        icon: 'code-outline',
+        to: '/components/hooks'
+      },
+      {
+        id: 'states',
+        title: 'States & Feedback',
+        icon: 'alert-circle-outline',
+        to: '/components/states'
+      },
+      {
         id: 'desktop-mode',
         title: 'Desktop Mode',
         icon: 'monitor-outline',

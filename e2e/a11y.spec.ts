@@ -1,36 +1,8 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { demoCatalog } from '../src/components/catalog/demo-catalog';
 
-const pages = [
-  '/extra-components/alert',
-  '/ui-features/typography',
-  '/forms/buttons',
-  '/components/data-grid',
-  '/components/advanced-forms',
-  '/components/display',
-  '/components/charts',
-  '/components/charts-advanced',
-  '/components/data-views',
-  '/components/utilities',
-  '/components/layout-kit',
-  '/components/content-kit',
-  '/components/editors',
-  '/components/form-builders',
-  '/components/workspace',
-  '/components/media',
-  '/components/scheduling',
-  '/components/insights',
-  '/components/charts-more',
-  '/components/i18n',
-  '/components/desktop',
-  '/desktop',
-  '/components/lab',
-  '/components/select',
-  '/components/overlays',
-  '/forms/form-inputs',
-  '/forms/datepicker',
-  '/modal-overlays/dialog'
-];
+const pages = demoCatalog.filter((item) => item.a11y !== false).map((item) => item.path);
 
 for (const path of pages) {
   test(`has no critical accessibility violations on ${path}`, async ({ page }) => {

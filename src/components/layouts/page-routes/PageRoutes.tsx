@@ -262,6 +262,31 @@ const I18nDemo = React.lazy(() =>
     default: module.I18nDemo
   }))
 );
+const CatalogDemo = React.lazy(() =>
+  import('../../../pages/components/catalog/CatalogDemo').then((module) => ({
+    default: module.CatalogDemo
+  }))
+);
+const FileExplorerDemo = React.lazy(() =>
+  import('../../../pages/components/file-explorer/FileExplorerDemo').then((module) => ({
+    default: module.FileExplorerDemo
+  }))
+);
+const DesktopAdvancedDemo = React.lazy(() =>
+  import('../../../pages/components/desktop-advanced/DesktopAdvancedDemo').then((module) => ({
+    default: module.DesktopAdvancedDemo
+  }))
+);
+const HooksDemo = React.lazy(() =>
+  import('../../../pages/components/hooks/HooksDemo').then((module) => ({
+    default: module.HooksDemo
+  }))
+);
+const StatesDemo = React.lazy(() =>
+  import('../../../pages/components/states/StatesDemo').then((module) => ({
+    default: module.StatesDemo
+  }))
+);
 const DesktopDemo = React.lazy(() =>
   import('../../../pages/components/desktop/DesktopDemo').then((module) => ({
     default: module.DesktopDemo
@@ -324,6 +349,11 @@ export function PageRoutes() {
         <Route path="/components/insights" element={<InsightsDemo />} />
         <Route path="/components/charts-more" element={<MoreChartsDemo />} />
         <Route path="/components/i18n" element={<I18nDemo />} />
+        <Route path="/components/catalog" element={<CatalogDemo />} />
+        <Route path="/components/file-explorer" element={<FileExplorerDemo />} />
+        <Route path="/components/desktop-advanced" element={<DesktopAdvancedDemo />} />
+        <Route path="/components/hooks" element={<HooksDemo />} />
+        <Route path="/components/states" element={<StatesDemo />} />
         <Route path="/components/desktop" element={<DesktopDemo />} />
         <Route path="/components/lab" element={<ComponentsLabDemo />} />
       </Routes>

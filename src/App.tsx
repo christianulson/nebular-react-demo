@@ -4,12 +4,17 @@ import React, { useEffect } from 'react';
 import * as ionicons from 'ionicons/icons';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { OneColumnLayout } from './components/layouts/one-column/OneColumnLayout';
-import { DesktopMode } from './pages/components/desktop/DesktopMode';
 import { LightTheme } from './themes/light.theme';
 import 'bootstrap/dist/css/bootstrap.css';
 import 'nebular-icons/css/nebular-icons.css';
 import '@fortawesome/fontawesome-free/css/all.css';
 import './App.css';
+
+const DesktopMode = React.lazy(() =>
+  import('./pages/components/desktop/DesktopMode').then((module) => ({
+    default: module.DesktopMode
+  }))
+);
 
 export default function App() {
   const _ionicons = Object.entries<string>(ionicons).map(
@@ -36,7 +41,14 @@ export default function App() {
           <ToastrProvider limit={50}>
             <BrowserRouter>
               <Routes>
-                <Route path="/desktop" element={<DesktopMode />} />
+                <Route
+                  path="/desktop"
+                  element={
+                    <React.Suspense fallback={<div className="page-loading">Loading...</div>}>
+                      <DesktopMode />
+                    </React.Suspense>
+                  }
+                />
                 <Route path="*" element={<OneColumnLayout />} />
               </Routes>
             </BrowserRouter>

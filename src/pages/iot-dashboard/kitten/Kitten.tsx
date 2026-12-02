@@ -24,28 +24,36 @@ export function Kitten() {
 
       <Card.Footer>
         <a
+          aria-label="UI Kitten website"
           href="https://akveo.github.io/react-native-ui-kitten?utm_campaign=ui_kitten%20-%20home%20-%20ngx_admin%20code%20embed&utm_source=ngx_admin&utm_medium=embedded&utm_content=iot_dashboard_kitten_card"
           target="_blank"
           rel="noreferrer"
         >
-          <Icon icon="globe" pack="eva" />
+          <Icon icon="globe" pack="eva" aria-hidden="true" />
         </a>
         <a
+          aria-label="UI Kitten on the App Store"
           href="https://itunes.apple.com/us/app/kitten-tricks/id1246143230"
           target="_blank"
           rel="noreferrer"
         >
-          <Icon icon="logo-apple" pack="ion" />
+          <Icon icon="logo-apple" pack="ion" aria-hidden="true" />
         </a>
         <a
+          aria-label="UI Kitten on Google Play"
           href="https://play.google.com/store/apps/details?id=com.akveo.kittenTricks"
           target="_blank"
           rel="noreferrer"
         >
-          <Icon icon="logo-android" pack="ion" />
+          <Icon icon="logo-android" pack="ion" aria-hidden="true" />
         </a>
-        <a href="https://github.com/akveo/react-native-ui-kitten" target="_blank" rel="noreferrer">
-          <Icon icon="github" pack="eva" />
+        <a
+          aria-label="UI Kitten on GitHub"
+          href="https://github.com/akveo/react-native-ui-kitten"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Icon icon="github" pack="eva" aria-hidden="true" />
         </a>
       </Card.Footer>
     </Card>

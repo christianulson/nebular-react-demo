@@ -129,6 +129,7 @@ export function ReactTableDemo() {
             <span>|</span>
             <span>Go to page: </span>
             <Input
+              aria-label="Go to page"
               type="number"
               defaultValue={pageIndex + 1}
               onChange={(event) => {

@@ -422,6 +422,7 @@ export function TemperatureDragger(props: TemperatureDraggerProps) {
       <div className="temperature-bg">{children}</div>
 
       <Button
+        aria-label="Toggle power"
         appearance="ghost"
         wrapperClassName={cx('power-bg', {
           on: !off.current

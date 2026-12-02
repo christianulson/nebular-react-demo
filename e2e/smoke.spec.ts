@@ -32,6 +32,11 @@ const routes = [
   { path: '/components/insights', text: 'TraceWaterfall' },
   { path: '/components/charts-more', text: 'BoxPlotChart' },
   { path: '/components/i18n', text: 'Global locale & messages' },
+  { path: '/components/catalog', text: 'Component catalog' },
+  { path: '/components/file-explorer', text: 'File explorer' },
+  { path: '/components/desktop-advanced', text: 'Desktop advanced' },
+  { path: '/components/hooks', text: 'Hooks & utilities' },
+  { path: '/components/states', text: 'States & feedback' },
   { path: '/components/desktop', text: 'Desktop embedded in the classic layout' },
   { path: '/components/lab', text: 'DashboardGrid' }
 ];

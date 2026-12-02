@@ -23,7 +23,7 @@ export function CalendarKitDemo() {
           calendar-kit and build your own calendar!
         </p>
       </Card.Header>
-      <Card.Body>
+      <Card.Body tabIndex={0} aria-label="Calendar month picker">
         <CalendarPickerContext.Provider
           value={{
             locale: DEFAULT_LOCALE,

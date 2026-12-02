@@ -13,6 +13,7 @@ import {
 } from '@nebular-react/core';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useDemoDocumentTitle } from '../../../components/catalog/use-demo-document-title';
 import {
   createDemoDesktopWindows,
   createDemoDesktopWindowsForApp,
@@ -107,6 +108,8 @@ export function DesktopMode() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  useDemoDocumentTitle();
   // A URL written by the sync below is marked in history state. On reload the app
   // param is then only presentation, not a deep link, so the persisted layout wins.
   const [deepLinkedAppId] = useState(() =>

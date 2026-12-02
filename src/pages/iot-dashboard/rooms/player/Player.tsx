@@ -163,6 +163,7 @@ export function Player({ collapsed }: PlayerProps) {
               dir="ltr"
               type="range"
               className="progress"
+              aria-label="Track progress"
               value={getProgress()}
               min={0}
               max={100}
@@ -179,6 +180,7 @@ export function Player({ collapsed }: PlayerProps) {
 
           <div className="controls">
             <Button
+              aria-label="Shuffle"
               className={cx('control-button', { on: shuffle.current })}
               appearance="ghost"
               size="tiny"
@@ -186,6 +188,7 @@ export function Player({ collapsed }: PlayerProps) {
               prefixIcon={<Icon icon="shuffle-2-outline" pack="eva" />}
             />
             <Button
+              aria-label="Previous track"
               className="control-button"
               appearance="ghost"
               size="medium"
@@ -193,6 +196,7 @@ export function Player({ collapsed }: PlayerProps) {
               prefixIcon={<Icon className="skip" icon="skip-back-outline" pack="eva" />}
             />
             <Button
+              aria-label={player.current.paused ? 'Play' : 'Pause'}
               wrapperClassName="play-button"
               className="control-button"
               appearance="ghost"
@@ -207,6 +211,7 @@ export function Player({ collapsed }: PlayerProps) {
               }
             />
             <Button
+              aria-label="Next track"
               wrapperClassName="skip-forward-button"
               className="control-button"
               appearance="ghost"
@@ -215,6 +220,7 @@ export function Player({ collapsed }: PlayerProps) {
               prefixIcon={<Icon className="skip" icon="skip-forward-outline" pack="eva" />}
             />
             <Button
+              aria-label="Repeat"
               className={cx('control-button', { on: player.current.loop })}
               appearance="ghost"
               size="tiny"
@@ -227,6 +233,7 @@ export function Player({ collapsed }: PlayerProps) {
         <Card.Footer className="footer">
           <div className="volume">
             <Button
+              aria-label="Mute"
               appearance="ghost"
               size="small"
               onClick={() => setVolume('0')}
@@ -236,6 +243,7 @@ export function Player({ collapsed }: PlayerProps) {
               <input
                 type="range"
                 className="progress"
+                aria-label="Volume"
                 value={getVolume()}
                 min={0}
                 max={100}
@@ -244,6 +252,7 @@ export function Player({ collapsed }: PlayerProps) {
               <div className="progress-foreground" style={{ width: `${getVolume()}%` }} />
             </div>
             <Button
+              aria-label="Maximum volume"
               appearance="ghost"
               size="small"
               onClick={() => setVolume('100')}

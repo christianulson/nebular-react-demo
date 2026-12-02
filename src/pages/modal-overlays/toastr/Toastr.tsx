@@ -92,8 +92,11 @@ export function ToastrDemo() {
             </div>
 
             <div className="form-group">
-              <label className="label">Title:</label>
+              <label className="label" htmlFor="toastr-title">
+                Title:
+              </label>
               <Input
+                id="toastr-title"
                 name="title"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -102,8 +105,11 @@ export function ToastrDemo() {
 
             <form>
               <div className="form-group">
-                <label className="label">Content:</label>
+                <label className="label" htmlFor="toastr-content">
+                  Content:
+                </label>
                 <Input
+                  id="toastr-content"
                   name="content"
                   value={content}
                   onChange={(event) => setContent(event.target.value)}
@@ -112,8 +118,11 @@ export function ToastrDemo() {
             </form>
 
             <div className="form-group">
-              <label className="label">Time to hide toast, ms. 0 to persistent toast:</label>
+              <label className="label" htmlFor="toastr-timeout">
+                Time to hide toast, ms. 0 to persistent toast:
+              </label>
               <Input
+                id="toastr-timeout"
                 type="number"
                 name="timeout"
                 value={autoClose}

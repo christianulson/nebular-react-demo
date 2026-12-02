@@ -45,6 +45,7 @@ export function SecurityCamera() {
       <Card.Header>
         Security Cameras
         <Button
+          aria-label="Single camera view"
           size="small"
           className="single-view-button"
           wrapperClassName="single-view-button-wrapper"
@@ -53,6 +54,7 @@ export function SecurityCamera() {
           prefixIcon={<i className="nb-square" />}
         />
         <Button
+          aria-label="Grid camera view"
           size="small"
           className="grid-view-button"
           appearance={isSingleView ? 'outline' : 'filled'}

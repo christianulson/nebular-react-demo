@@ -47,6 +47,7 @@ export function ProgressBarDemo() {
         <Card.Body>
           <div className="progress-bar-container">
             <Button
+              aria-label="Decrease progress"
               appearance="ghost"
               disabled={!(value > 0)}
               prefixIcon={<Icon icon="minus" pack="eva" />}
@@ -59,6 +60,7 @@ export function ProgressBarDemo() {
               className="interactive-progress-bar"
             />
             <Button
+              aria-label="Increase progress"
               appearance="ghost"
               disabled={!(value < 100)}
               prefixIcon={<Icon icon="plus" pack="eva" />}

@@ -104,21 +104,26 @@ export const demoCatalog: DemoCatalogItem[] = [
     'button-group',
     'split-button'
   ]),
-  entry('/forms/datepicker', 'Datepicker', 'Forms', 'Date, range, month, quarter and time pickers.', [
-    'datepicker',
-    'calendar',
-    'time'
-  ]),
+  entry(
+    '/forms/datepicker',
+    'Datepicker',
+    'Forms',
+    'Date, range, month, quarter and time pickers.',
+    ['datepicker', 'calendar', 'time']
+  ),
   entry('/ui-features/grid', 'Grid', 'UI Features', 'Responsive layout grid.', ['grid', 'layout']),
   entry('/ui-features/icons', 'Icons', 'UI Features', 'Icon packs, sizes and colors.', [
     'icon',
     'fonts',
     'svg'
   ]),
-  entry('/ui-features/typography', 'Typography', 'UI Features', 'Headings, text and inline styles.', [
-    'typography',
-    'text'
-  ]),
+  entry(
+    '/ui-features/typography',
+    'Typography',
+    'UI Features',
+    'Headings, text and inline styles.',
+    ['typography', 'text']
+  ),
   entry(
     '/ui-features/animated-searches',
     'Animated searches',
@@ -126,11 +131,13 @@ export const demoCatalog: DemoCatalogItem[] = [
     'Search fields with animated states.',
     ['search', 'input', 'animation']
   ),
-  entry('/modal-overlays/dialog', 'Dialog', 'Modals & overlays', 'Dialogs, backdrops and focus handling.', [
-    'dialog',
-    'modal',
-    'focus-trap'
-  ]),
+  entry(
+    '/modal-overlays/dialog',
+    'Dialog',
+    'Modals & overlays',
+    'Dialogs, backdrops and focus handling.',
+    ['dialog', 'modal', 'focus-trap']
+  ),
   entry('/modal-overlays/window', 'Window', 'Modals & overlays', 'Floating window overlays.', [
     'window',
     'overlay'
@@ -139,22 +146,31 @@ export const demoCatalog: DemoCatalogItem[] = [
     'popover',
     'overlay'
   ]),
-  entry('/modal-overlays/toastr', 'Toastr', 'Modals & overlays', 'Toast notifications and limits.', [
-    'toastr',
-    'notification'
-  ]),
-  entry('/modal-overlays/tooltip', 'Tooltip', 'Modals & overlays', 'Tooltips for mouse and keyboard.', [
-    'tooltip',
-    'overlay'
-  ]),
+  entry(
+    '/modal-overlays/toastr',
+    'Toastr',
+    'Modals & overlays',
+    'Toast notifications and limits.',
+    ['toastr', 'notification']
+  ),
+  entry(
+    '/modal-overlays/tooltip',
+    'Tooltip',
+    'Modals & overlays',
+    'Tooltips for mouse and keyboard.',
+    ['tooltip', 'overlay']
+  ),
   entry('/extra-components/calendar', 'Calendar', 'Components', 'Date selection and navigation.', [
     'calendar',
     'date'
   ]),
-  entry('/extra-components/progress-bar', 'Progress bar', 'Components', 'Determinate and indeterminate progress.', [
-    'progress',
-    'loading'
-  ]),
+  entry(
+    '/extra-components/progress-bar',
+    'Progress bar',
+    'Components',
+    'Determinate and indeterminate progress.',
+    ['progress', 'loading']
+  ),
   entry('/extra-components/loader', 'Loader', 'Components', 'Loading indicators and sizes.', [
     'loader',
     'loading'
@@ -163,26 +179,46 @@ export const demoCatalog: DemoCatalogItem[] = [
     'alert',
     'feedback'
   ]),
-  entry('/extra-components/calendar-kit', 'Calendar kit', 'Components', 'Composable calendar building blocks.', [
-    'calendar',
-    'calendar-kit'
-  ]),
-  entry('/extra-components/chat', 'Chat', 'Components', 'Chat messages, composer and typing state.', [
-    'chat',
-    'messages'
-  ]),
+  entry(
+    '/extra-components/calendar-kit',
+    'Calendar kit',
+    'Components',
+    'Composable calendar building blocks.',
+    ['calendar', 'calendar-kit']
+  ),
+  entry(
+    '/extra-components/chat',
+    'Chat',
+    'Components',
+    'Chat messages, composer and typing state.',
+    ['chat', 'messages']
+  ),
   entry('/maps/google-maps', 'Google Maps', 'Maps', 'Google Maps integration.', ['map', 'google'], {
     a11y: false,
     console: false
   }),
-  entry('/maps/leaflet-maps', 'Leaflet maps', 'Maps', 'Leaflet map integration.', ['map', 'leaflet'], {
-    a11y: false,
-    console: false
-  }),
-  entry('/maps/bubble-maps', 'Bubble maps', 'Maps', 'Bubble map visualization.', ['map', 'bubble'], {
-    a11y: false,
-    console: false
-  }),
+  entry(
+    '/maps/leaflet-maps',
+    'Leaflet maps',
+    'Maps',
+    'Leaflet map integration.',
+    ['map', 'leaflet'],
+    {
+      a11y: false,
+      console: false
+    }
+  ),
+  entry(
+    '/maps/bubble-maps',
+    'Bubble maps',
+    'Maps',
+    'Bubble map visualization.',
+    ['map', 'bubble'],
+    {
+      a11y: false,
+      console: false
+    }
+  ),
   entry('/charts/echarts', 'ECharts', 'Charts', 'ECharts integration.', ['chart', 'echarts'], {
     a11y: false,
     console: false
@@ -191,10 +227,17 @@ export const demoCatalog: DemoCatalogItem[] = [
     a11y: false,
     console: false
   }),
-  entry('/editors/ckeditor', 'CKEditor', 'Editors', 'CKEditor integration.', ['editor', 'ckeditor'], {
-    a11y: false,
-    console: false
-  }),
+  entry(
+    '/editors/ckeditor',
+    'CKEditor',
+    'Editors',
+    'CKEditor integration.',
+    ['editor', 'ckeditor'],
+    {
+      a11y: false,
+      console: false
+    }
+  ),
   entry('/editors/tinymce', 'TinyMCE', 'Editors', 'TinyMCE integration.', ['editor', 'tinymce'], {
     a11y: false,
     console: false
@@ -203,155 +246,201 @@ export const demoCatalog: DemoCatalogItem[] = [
     'table',
     'data'
   ]),
-  entry('/components/catalog', 'Component catalog', 'Tools', 'Searchable index of every demo route.', [
-    'catalog',
-    'search',
-    'docs'
-  ], { status: 'new' }),
-  entry('/components/select', 'Select & autocomplete', 'Components', 'Select, autocomplete, combobox and multi-select.', [
-    'select',
-    'autocomplete',
-    'combobox'
-  ]),
-  entry('/components/data-grid', 'DataGrid', 'Data & tables', 'Sorting, filters, selection, column tools and export.', [
-    'data-grid',
-    'table',
-    'virtualization'
-  ]),
-  entry('/components/advanced-forms', 'Advanced forms', 'Forms', 'Masks, currency, rating, color, files and password strength.', [
-    'form',
-    'mask',
-    'currency',
-    'rating'
-  ]),
-  entry('/components/display', 'Display & feedback', 'Components', 'Breadcrumbs, timeline, tree, table, scheduler and status cards.', [
-    'display',
-    'feedback',
-    'timeline',
-    'tree'
-  ]),
-  entry('/components/overlays', 'Overlays & editors', 'Modals & overlays', 'Drawer, confirm dialog, command palette and rich text editor.', [
-    'drawer',
-    'command-palette',
-    'rich-text'
-  ]),
-  entry('/components/charts', 'Nebular charts', 'Charts', 'Line, area, bar, donut, pie, scatter and sparkline charts.', [
-    'chart',
-    'line',
-    'bar',
-    'pie'
-  ]),
-  entry('/components/charts-advanced', 'Advanced charts', 'Charts', 'Funnel, treemap, waterfall, radar, gauge and heatmap.', [
-    'chart',
-    'funnel',
-    'radar',
-    'gauge'
-  ]),
-  entry('/components/charts-more', 'More charts', 'Charts', 'BoxPlot, sankey, sunburst, word cloud and more.', [
-    'chart',
-    'sankey',
-    'sunburst',
-    'wordcloud'
-  ]),
-  entry('/components/data-views', 'Data views', 'Data & tables', 'Gantt, pivot table, diff viewer, virtual list and infinite scroll.', [
-    'gantt',
-    'pivot',
-    'diff',
-    'virtual-list'
-  ]),
-  entry('/components/utilities', 'Utilities', 'Components', 'Code blocks, JSON, barcode, phone, split pane, wizard and more.', [
-    'utilities',
-    'code',
-    'wizard'
-  ]),
-  entry('/components/layout-kit', 'Layout kit', 'Layout', 'Container, flex, stack, grid, aspect ratio, affix and watermark.', [
-    'layout',
-    'grid',
-    'watermark'
-  ]),
-  entry('/components/content-kit', 'Content kit', 'Components', 'Markdown, mentions, signature, cropper, file manager and org chart.', [
-    'markdown',
-    'signature',
-    'file-manager'
-  ]),
-  entry('/components/editors', 'Editors', 'Editors', 'Code, JSON, Markdown, template, emoji and icon pickers.', [
-    'editor',
-    'code',
-    'markdown'
-  ]),
-  entry('/components/form-builders', 'Form builders', 'Forms', 'Schema form, designer, property grid, decision table and import preview.', [
-    'schema',
-    'form-designer',
-    'decision-table'
-  ]),
-  entry('/components/workspace', 'Workspace', 'Components', 'Dock layout, toolbar, table of contents, inline edit and audit trail.', [
-    'workspace',
-    'dock',
-    'audit'
-  ]),
-  entry('/components/media', 'Media & files', 'Components', 'Media player, file preview, annotations, upload queue and masonry.', [
-    'media',
-    'file-preview',
-    'upload'
-  ]),
-  entry('/components/scheduling', 'Scheduling', 'Components', 'Recurrence editor, time slots and availability.', [
-    'scheduling',
-    'recurrence',
-    'availability'
-  ]),
-  entry('/components/insights', 'Insights & diagnostics', 'Components', 'KPI cards, log viewer, trace waterfall and chat sources.', [
-    'insights',
-    'logs',
-    'trace'
-  ]),
-  entry('/components/i18n', 'Internationalization', 'Components', 'Locales, message overrides, RTL and localized formatters.', [
-    'i18n',
-    'locale',
-    'rtl'
-  ]),
-  entry('/components/file-explorer', 'File explorer', 'Data & tables', 'File system provider, views, tabs, dual pane, trash, permissions and simulated failures.', [
-    'file-explorer',
-    'files',
-    'upload',
-    'permissions'
-  ], { status: 'new' }),
-  entry('/components/desktop-advanced', 'Desktop advanced', 'Desktop', 'Widgets, layout preferences, templates, surfaces, iframe apps and window chrome.', [
-    'desktop',
-    'widgets',
-    'layout',
-    'surface',
-    'iframe'
-  ], { status: 'new' }),
-  entry('/components/desktop', 'Desktop embedded', 'Desktop', 'Window manager embedded in the classic layout.', [
-    'desktop',
-    'windows',
-    'taskbar'
-  ]),
-  entry('/desktop', 'Desktop fullscreen', 'Desktop', 'Fullscreen desktop with workspaces, command palette and flyout start menu.', [
-    'desktop',
-    'windows',
-    'taskbar',
-    'fullscreen'
-  ]),
-  entry('/components/hooks', 'Hooks & utilities', 'Tools', 'Public hooks for breakpoints, measuring, key navigation and focus.', [
-    'hooks',
-    'breakpoint',
-    'measure',
-    'focus'
-  ], { status: 'new' }),
-  entry('/components/states', 'States & feedback', 'Tools', 'Empty, loading, error, disabled, permission and long-text states.', [
-    'states',
-    'empty',
-    'loading',
-    'error',
-    'i18n'
-  ], { status: 'new' }),
-  entry('/components/lab', 'Components lab', 'Tools', 'Anchor, cascader, dashboard grid, kanban, tour, mind map and workflow designer.', [
-    'lab',
-    'kanban',
-    'mindmap',
-    'workflow'
-  ], { status: 'lab' })
+  entry(
+    '/components/catalog',
+    'Component catalog',
+    'Tools',
+    'Searchable index of every demo route.',
+    ['catalog', 'search', 'docs'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/select',
+    'Select & autocomplete',
+    'Components',
+    'Select, autocomplete, combobox and multi-select.',
+    ['select', 'autocomplete', 'combobox']
+  ),
+  entry(
+    '/components/data-grid',
+    'DataGrid',
+    'Data & tables',
+    'Sorting, filters, selection, column tools and export.',
+    ['data-grid', 'table', 'virtualization']
+  ),
+  entry(
+    '/components/advanced-forms',
+    'Advanced forms',
+    'Forms',
+    'Masks, currency, rating, color, files and password strength.',
+    ['form', 'mask', 'currency', 'rating']
+  ),
+  entry(
+    '/components/display',
+    'Display & feedback',
+    'Components',
+    'Breadcrumbs, timeline, tree, table, scheduler and status cards.',
+    ['display', 'feedback', 'timeline', 'tree']
+  ),
+  entry(
+    '/components/overlays',
+    'Overlays & editors',
+    'Modals & overlays',
+    'Drawer, confirm dialog, command palette and rich text editor.',
+    ['drawer', 'command-palette', 'rich-text']
+  ),
+  entry(
+    '/components/charts',
+    'Nebular charts',
+    'Charts',
+    'Line, area, bar, donut, pie, scatter and sparkline charts.',
+    ['chart', 'line', 'bar', 'pie']
+  ),
+  entry(
+    '/components/charts-advanced',
+    'Advanced charts',
+    'Charts',
+    'Funnel, treemap, waterfall, radar, gauge and heatmap.',
+    ['chart', 'funnel', 'radar', 'gauge']
+  ),
+  entry(
+    '/components/charts-more',
+    'More charts',
+    'Charts',
+    'BoxPlot, sankey, sunburst, word cloud and more.',
+    ['chart', 'sankey', 'sunburst', 'wordcloud']
+  ),
+  entry(
+    '/components/data-views',
+    'Data views',
+    'Data & tables',
+    'Gantt, pivot table, diff viewer, virtual list and infinite scroll.',
+    ['gantt', 'pivot', 'diff', 'virtual-list']
+  ),
+  entry(
+    '/components/utilities',
+    'Utilities',
+    'Components',
+    'Code blocks, JSON, barcode, phone, split pane, wizard and more.',
+    ['utilities', 'code', 'wizard']
+  ),
+  entry(
+    '/components/layout-kit',
+    'Layout kit',
+    'Layout',
+    'Container, flex, stack, grid, aspect ratio, affix and watermark.',
+    ['layout', 'grid', 'watermark']
+  ),
+  entry(
+    '/components/content-kit',
+    'Content kit',
+    'Components',
+    'Markdown, mentions, signature, cropper, file manager and org chart.',
+    ['markdown', 'signature', 'file-manager']
+  ),
+  entry(
+    '/components/editors',
+    'Editors',
+    'Editors',
+    'Code, JSON, Markdown, template, emoji and icon pickers.',
+    ['editor', 'code', 'markdown']
+  ),
+  entry(
+    '/components/form-builders',
+    'Form builders',
+    'Forms',
+    'Schema form, designer, property grid, decision table and import preview.',
+    ['schema', 'form-designer', 'decision-table']
+  ),
+  entry(
+    '/components/workspace',
+    'Workspace',
+    'Components',
+    'Dock layout, toolbar, table of contents, inline edit and audit trail.',
+    ['workspace', 'dock', 'audit']
+  ),
+  entry(
+    '/components/media',
+    'Media & files',
+    'Components',
+    'Media player, file preview, annotations, upload queue and masonry.',
+    ['media', 'file-preview', 'upload']
+  ),
+  entry(
+    '/components/scheduling',
+    'Scheduling',
+    'Components',
+    'Recurrence editor, time slots and availability.',
+    ['scheduling', 'recurrence', 'availability']
+  ),
+  entry(
+    '/components/insights',
+    'Insights & diagnostics',
+    'Components',
+    'KPI cards, log viewer, trace waterfall and chat sources.',
+    ['insights', 'logs', 'trace']
+  ),
+  entry(
+    '/components/i18n',
+    'Internationalization',
+    'Components',
+    'Locales, message overrides, RTL and localized formatters.',
+    ['i18n', 'locale', 'rtl']
+  ),
+  entry(
+    '/components/file-explorer',
+    'File explorer',
+    'Data & tables',
+    'File system provider, views, tabs, dual pane, trash, permissions and simulated failures.',
+    ['file-explorer', 'files', 'upload', 'permissions'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/desktop-advanced',
+    'Desktop advanced',
+    'Desktop',
+    'Widgets, layout preferences, templates, surfaces, iframe apps and window chrome.',
+    ['desktop', 'widgets', 'layout', 'surface', 'iframe'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/desktop',
+    'Desktop embedded',
+    'Desktop',
+    'Window manager embedded in the classic layout.',
+    ['desktop', 'windows', 'taskbar']
+  ),
+  entry(
+    '/desktop',
+    'Desktop fullscreen',
+    'Desktop',
+    'Fullscreen desktop with workspaces, command palette and flyout start menu.',
+    ['desktop', 'windows', 'taskbar', 'fullscreen']
+  ),
+  entry(
+    '/components/hooks',
+    'Hooks & utilities',
+    'Tools',
+    'Public hooks for breakpoints, measuring, key navigation and focus.',
+    ['hooks', 'breakpoint', 'measure', 'focus'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/states',
+    'States & feedback',
+    'Tools',
+    'Empty, loading, error, disabled, permission and long-text states.',
+    ['states', 'empty', 'loading', 'error', 'i18n'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/lab',
+    'Components lab',
+    'Tools',
+    'Anchor, cascader, dashboard grid, kanban, tour, mind map and workflow designer.',
+    ['lab', 'kanban', 'mindmap', 'workflow'],
+    { status: 'lab' }
+  )
 ];
 
 export const demoCatalogByPath = new Map(demoCatalog.map((item) => [item.path, item]));

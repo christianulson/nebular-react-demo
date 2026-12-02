@@ -51,18 +51,26 @@ export function Temperature() {
               label={<i className="nb-snowy-circled" />}
               value="cool"
               name="temperature-mode"
+              aria-label="Cool"
             />
             <Radio
               label={<i className="nb-sunny-circled" />}
               value="warm"
               name="temperature-mode"
+              aria-label="Warm"
             />
             <Radio
               label={<i className="nb-flame-circled" />}
               value="heat"
               name="temperature-mode"
+              aria-label="Heat"
             />
-            <Radio label={<i className="nb-loop-circled" />} value="fan" name="temperature-mode" />
+            <Radio
+              label={<i className="nb-loop-circled" />}
+              value="fan"
+              name="temperature-mode"
+              aria-label="Fan"
+            />
           </Radio.Group>
         </Tabset.Tab>
 
@@ -92,10 +100,30 @@ export function Temperature() {
           </div>
 
           <Radio.Group defaultValue="heat">
-            <Radio label={<i className="nb-snowy-circled" />} value="cool" name="humidity-mode" />
-            <Radio label={<i className="nb-sunny-circled" />} value="warm" name="humidity-mode" />
-            <Radio label={<i className="nb-flame-circled" />} value="heat" name="humidity-mode" />
-            <Radio label={<i className="nb-loop-circled" />} value="fan" name="humidity-mode" />
+            <Radio
+              label={<i className="nb-snowy-circled" />}
+              value="cool"
+              name="humidity-mode"
+              aria-label="Cool"
+            />
+            <Radio
+              label={<i className="nb-sunny-circled" />}
+              value="warm"
+              name="humidity-mode"
+              aria-label="Warm"
+            />
+            <Radio
+              label={<i className="nb-flame-circled" />}
+              value="heat"
+              name="humidity-mode"
+              aria-label="Heat"
+            />
+            <Radio
+              label={<i className="nb-loop-circled" />}
+              value="fan"
+              name="humidity-mode"
+              aria-label="Fan"
+            />
           </Radio.Group>
         </Tabset.Tab>
       </Tabset>
