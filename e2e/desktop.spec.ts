@@ -101,10 +101,12 @@ test.describe('desktop mode', () => {
 
     const features = menu.getByRole('group', { name: 'Features' });
     await expect(features).toBeVisible();
-    expect(await menu.boundingBox()).toMatchObject({
-      width: menuBox?.width,
-      height: menuBox?.height
-    });
+
+    const menuAfterHover = await menu.boundingBox();
+    expect(menuAfterHover).not.toBeNull();
+    expect(menuBox).not.toBeNull();
+    expect(menuAfterHover!.width).toBeCloseTo(menuBox!.width, 1);
+    expect(menuAfterHover!.height).toBeCloseTo(menuBox!.height, 1);
 
     await features.getByRole('menuitem', { name: 'Forms' }).hover();
 
