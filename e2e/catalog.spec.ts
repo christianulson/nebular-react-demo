@@ -7,14 +7,16 @@ test.describe('component catalog', () => {
 
     const search = page.getByRole('searchbox', { name: 'Search demo routes' });
     await expect(search).toBeVisible();
-    await expect(page.getByRole('link', { name: 'E-commerce dashboard', exact: true })).toBeVisible();
+    await expect(
+      page.getByRole('link', { name: 'E-commerce dashboard', exact: true })
+    ).toBeVisible();
 
     await search.fill('gantt');
 
     await expect(page.getByRole('link', { name: 'Data views', exact: true })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: 'E-commerce dashboard', exact: true })
-    ).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'E-commerce dashboard', exact: true })).toHaveCount(
+      0
+    );
     await expect(page.getByRole('status').filter({ hasText: /route/ })).toContainText(
       '1 route match'
     );
@@ -23,9 +25,9 @@ test.describe('component catalog', () => {
     await page.getByRole('button', { name: /^Charts \(/ }).click();
 
     await expect(page.getByRole('link', { name: 'Nebular charts', exact: true })).toBeVisible();
-    await expect(
-      page.getByRole('link', { name: 'E-commerce dashboard', exact: true })
-    ).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'E-commerce dashboard', exact: true })).toHaveCount(
+      0
+    );
 
     await search.fill('does-not-exist');
 

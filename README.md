@@ -16,10 +16,10 @@ Demonstra o uso de Nebular React em páginas reais de exemplo, com temas, navega
 
 A situação indica a evidência disponível no checkout. Dependências de projeto e entradas declaradas precisam ser validadas no fluxo completo.
 
-| Fluxo | Dados ou responsabilidade | Situação |
-| --- | --- | --- |
-| NebularCore → Nebular | O Vite resolve os pacotes de UI para o código local do submódulo NebularCore. | Fluxo no código |
-| NebularCore e equipes AllApp ↔ Nebular | Usar os exemplos para reproduzir comportamentos de componente e validar padrões aplicáveis a consumidores. | Proposta |
+| Fluxo                                  | Dados ou responsabilidade                                                                                  | Situação        |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------- |
+| NebularCore → Nebular                  | O Vite resolve os pacotes de UI para o código local do submódulo NebularCore.                              | Fluxo no código |
+| NebularCore e equipes AllApp ↔ Nebular | Usar os exemplos para reproduzir comportamentos de componente e validar padrões aplicáveis a consumidores. | Proposta        |
 
 ## Desenvolvimento e planejamento
 
