@@ -10,7 +10,7 @@ import {
   TreeSelect
 } from '@nebular-react/core';
 import type { CascaderOption, MultiSelectData, TreeSelectNode } from '@nebular-react/core';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 
 const groupedOptions = [
   {
@@ -121,10 +121,47 @@ export function SelectDemo() {
   const [fruit, setFruit] = useState('Banana');
   const [treeChecked, setTreeChecked] = useState<string[]>(['src-components']);
   const [treeMode, setTreeMode] = useState<'cascade' | 'strict'>('cascade');
-  const [asyncQuery, setAsyncQuery] = useState('');
   const [asyncLoading, setAsyncLoading] = useState(false);
   const [asyncOptions, setAsyncOptions] = useState<MultiSelectData[]>(
     remoteAsyncCatalog.slice(0, 6)
+  );
+  const [customTechnologies, setCustomTechnologies] = useState<string[]>([]);
+  const [customSuggestions, setCustomSuggestions] = useState<string[]>([]);
+  const [customMembers, setCustomMembers] = useState<string[]>([]);
+  const [stackSelection, setStackSelection] = useState<string[]>([]);
+  const asyncAbortRef = useRef<AbortController | null>(null);
+
+  const technologyOptions = useMemo(
+    () => [
+      ...groupedOptions,
+      ...customTechnologies.map((value) => ({ type: 'option' as const, label: value, value }))
+    ],
+    [customTechnologies]
+  );
+
+  const autocompleteData = useMemo(
+    () => Array.from({ length: 200 }, (_, index) => `Suggestion ${index + 1}`),
+    []
+  );
+
+  const suggestionData = useMemo(
+    () => [...autocompleteData, ...customSuggestions],
+    [autocompleteData, customSuggestions]
+  );
+
+  const memberOptions = useMemo(
+    () =>
+      customMembers.length === 0
+        ? stackGroups
+        : [
+            ...stackGroups,
+            {
+              type: 'group' as const,
+              label: 'Created',
+              options: customMembers.map((value) => ({ label: value, value }))
+            }
+          ],
+    [customMembers]
   );
   const virtualizedOptions = useMemo(
     () =>
@@ -136,38 +173,48 @@ export function SelectDemo() {
     []
   );
 
-  const autocompleteData = useMemo(
-    () => Array.from({ length: 200 }, (_, index) => `Suggestion ${index + 1}`),
-    []
-  );
+  const handleAsyncSearch = (query: string, context?: { signal: AbortSignal }) => {
+    asyncAbortRef.current?.abort();
+    const controller = new AbortController();
+    asyncAbortRef.current = controller;
+    const signal = context?.signal ?? controller.signal;
+    const normalized = query.trim().toLowerCase();
 
-  useEffect(() => {
-    const query = asyncQuery.trim().toLowerCase();
-
-    if (!query) {
+    if (!normalized) {
       setAsyncOptions(remoteAsyncCatalog.slice(0, 6));
       setAsyncLoading(false);
-      return undefined;
+      return;
     }
 
     setAsyncLoading(true);
     const timer = window.setTimeout(() => {
+      if (signal.aborted) {
+        return;
+      }
+
       setAsyncOptions(
         remoteAsyncCatalog.filter((option) => {
           if (typeof option === 'string') {
-            return option.toLowerCase().includes(query);
+            return option.toLowerCase().includes(normalized);
           }
           if ('type' in option && option.type === 'group') {
             return false;
           }
-          return 'label' in option && option.label.toLowerCase().includes(query);
+          return 'label' in option && option.label.toLowerCase().includes(normalized);
         })
       );
       setAsyncLoading(false);
     }, 250);
 
-    return () => window.clearTimeout(timer);
-  }, [asyncQuery]);
+    signal.addEventListener(
+      'abort',
+      () => {
+        window.clearTimeout(timer);
+        setAsyncLoading(false);
+      },
+      { once: true }
+    );
+  };
 
   return (
     <div className="row">
@@ -235,10 +282,17 @@ export function SelectDemo() {
           <Card.Header>Autocomplete</Card.Header>
           <Card.Body>
             <Autocomplete
-              data={autocompleteData}
+              data={suggestionData}
               placeholder="Start typing..."
               activeFirst
               dropdownWidth={280}
+              creatable
+              onCreate={(query) => {
+                setCustomSuggestions((current) =>
+                  current.includes(query) ? current : [...current, query]
+                );
+                return query;
+              }}
               renderOption={(option) => (
                 <div
                   style={{
@@ -310,7 +364,7 @@ export function SelectDemo() {
               placeholder="Select fruits"
               searchable
               clearable
-              maxValues={3}
+              maxSelectedValues={3}
               value={fruits}
               onChange={setFruits}
             />
@@ -379,7 +433,7 @@ export function SelectDemo() {
               placeholder="Type to search"
               searchable
               loading={asyncLoading}
-              onSearchChange={setAsyncQuery}
+              onSearchChange={handleAsyncSearch}
               nothingFoundMessage="No members found"
             />
           </Card.Body>
@@ -450,6 +504,57 @@ export function SelectDemo() {
               loadData={loadRemoteCascaderChildren}
               loadingLabel="Loading regions"
             />
+          </Card.Body>
+        </Card>
+      </div>
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Select - create option</Card.Header>
+          <Card.Body>
+            <Select
+              options={technologyOptions}
+              placeholder="Pick or create a technology"
+              searchable
+              creatable
+              onCreate={(query) => {
+                setCustomTechnologies((current) =>
+                  current.includes(query) ? current : [...current, query]
+                );
+                return query;
+              }}
+            />
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem', opacity: 0.75 }}>
+              Type a technology that is not listed to create it.
+            </p>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>MultiSelect - select all and limit</Card.Header>
+          <Card.Body>
+            <MultiSelect
+              data={memberOptions}
+              label="Technologies"
+              placeholder="Create, select all or limit"
+              searchable
+              clearable
+              creatable
+              withSelectAll
+              maxSelectedValues={4}
+              value={stackSelection}
+              onChange={setStackSelection}
+              onCreate={(query) => {
+                setCustomMembers((current) =>
+                  current.includes(query) ? current : [...current, query]
+                );
+                return query;
+              }}
+            />
+            <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem' }}>
+              Selected: <strong>{stackSelection.length}</strong> / 4
+            </p>
           </Card.Body>
         </Card>
       </div>

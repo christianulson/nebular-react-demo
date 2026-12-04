@@ -1,4 +1,12 @@
-import { Card, Chat, ChatForm, ChatMessageType, FileExt } from '@nebular-react/core';
+import {
+  Card,
+  Chat,
+  ChatAttachment,
+  ChatForm,
+  ChatFormSendPayload,
+  ChatMessageType,
+  FileExt
+} from '@nebular-react/core';
 import React, { useState } from 'react';
 import useStyles from './Chat.styles';
 
@@ -206,6 +214,44 @@ const reply = (message: string) => {
   return { ...botReply.reply };
 };
 
+const simulateAttachmentUpload = (
+  file: File,
+  onProgress: (percent: number) => void,
+  signal: AbortSignal
+): Promise<ChatAttachment> =>
+  new Promise<ChatAttachment>((resolve, reject) => {
+    const url =
+      typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+        ? URL.createObjectURL(file)
+        : undefined;
+    let percent = 0;
+
+    const timer = window.setInterval(() => {
+      percent = Math.min(100, percent + 20);
+      onProgress(percent);
+
+      if (percent >= 100) {
+        window.clearInterval(timer);
+        resolve({
+          id: `${file.name}-${file.lastModified}`,
+          name: file.name,
+          size: file.size,
+          mimeType: file.type,
+          url
+        });
+      }
+    }, 250);
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        window.clearInterval(timer);
+        reject(new DOMException('Upload cancelled', 'AbortError'));
+      },
+      { once: true }
+    );
+  });
+
 export function ChatDemo() {
   const messages: ChatMessageType[] = [
     {
@@ -283,6 +329,39 @@ export function ChatDemo() {
 
   const { classes, cx } = useStyles();
   const [_messages, setMessages] = useState<ChatMessageType[]>(messages);
+  const [attachmentMessages, setAttachmentMessages] = useState<ChatMessageType[]>([
+    {
+      id: 'attachment-contract',
+      message: 'Here is the contract for review.',
+      sender: 'Jane Roe',
+      date: new Date(),
+      type: 'file',
+      attachments: [
+        {
+          id: 'contract',
+          name: 'contract.pdf',
+          size: 248_000,
+          mimeType: 'application/pdf',
+          url: 'https://example.com/contract.pdf'
+        }
+      ]
+    }
+  ]);
+
+  const sendAttachments = ({ message, attachments }: ChatFormSendPayload) => {
+    setAttachmentMessages((current) => [
+      ...current,
+      {
+        id: `attachment-${current.length + 1}`,
+        message,
+        sender: 'John Doe',
+        reply: true,
+        date: new Date(),
+        type: attachments.length ? 'file' : 'text',
+        attachments
+      }
+    ]);
+  };
 
   const sendMessage = ({ message, files }: { message: string; files: FileExt[] }) => {
     const _files = !files
@@ -312,38 +391,74 @@ export function ChatDemo() {
   };
 
   return (
-    <Card className={cx(classes.root)}>
-      <Card.Header>
-        <p className="chat-description">
-          Here&quot;s a complete example build in a bot-like app. Type <code>help</code> to be able
-          to receive different message types. Enjoy the conversation and the beautiful UI.
-        </p>
-      </Card.Header>
-      <Card.Body>
-        <div className="row">
-          <div className="chat-container col-md-12 col-lg-6 col-xxxl-6">
-            <Chat
-              title="Nebular Conversational UI"
-              size="large"
-              status="primary"
-              messages={_messages}
-              mapKey="AIzaSyCl-1aJqqYtkxMpZm5uPSerGNyy3QEglHQ"
-              chatFrom={<ChatForm onSend={(body) => sendMessage(body)} dropFiles />}
-            />
-          </div>
-          <div className="chat-container col-md-12 col-lg-6 col-xxxl-6">
-            <div className="chart-features">
-              <p>Main features:</p>
-              <ul>
-                <li>different message types support (text, image, file, file group, map, etc)</li>
-                <li>drag &amp; drop for images and files with preview</li>
-                <li>different UI styles</li>
-                <li>custom action buttons (coming soon)</li>
-              </ul>
+    <div className="row">
+      <div className="col-12">
+        <Card className={cx(classes.root)}>
+          <Card.Header>
+            <p className="chat-description">
+              Here&quot;s a complete example build in a bot-like app. Type <code>help</code> to be
+              able to receive different message types. Enjoy the conversation and the beautiful UI.
+            </p>
+          </Card.Header>
+          <Card.Body>
+            <div className="row">
+              <div className="chat-container col-md-12 col-lg-6 col-xxxl-6">
+                <Chat
+                  title="Nebular Conversational UI"
+                  size="large"
+                  status="primary"
+                  messages={_messages}
+                  mapKey="AIzaSyCl-1aJqqYtkxMpZm5uPSerGNyy3QEglHQ"
+                  chatFrom={<ChatForm onSend={(body) => sendMessage(body)} dropFiles />}
+                />
+              </div>
+              <div className="chat-container col-md-12 col-lg-6 col-xxxl-6">
+                <div className="chart-features">
+                  <p>Main features:</p>
+                  <ul>
+                    <li>
+                      different message types support (text, image, file, file group, map, etc)
+                    </li>
+                    <li>drag &amp; drop for images and files with preview</li>
+                    <li>different UI styles</li>
+                    <li>custom action buttons (coming soon)</li>
+                  </ul>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </Card.Body>
-    </Card>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>Attachments with progress and cancel</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0, maxWidth: 820 }}>
+              The composer accepts images, PDFs and text files. Uploads report progress, can be
+              cancelled while pending and render as attachment cards after sending.
+            </p>
+            <div className="chat-container" style={{ maxWidth: 620 }}>
+              <Chat
+                title="Attachments"
+                size="large"
+                status="info"
+                messages={attachmentMessages}
+                chatFrom={
+                  <ChatForm
+                    attachments
+                    attachmentAccept="image/*,.pdf,.txt"
+                    attachmentMultiple
+                    maxAttachments={5}
+                    uploadAttachment={simulateAttachmentUpload}
+                    onSend={sendAttachments}
+                  />
+                }
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+    </div>
   );
 }

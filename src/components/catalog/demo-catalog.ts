@@ -108,8 +108,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/forms/datepicker',
     'Datepicker',
     'Forms',
-    'Date, range, month, quarter and time pickers.',
-    ['datepicker', 'calendar', 'time']
+    'Date, range, month, quarter, time zone and preset pickers.',
+    ['datepicker', 'calendar', 'time', 'time-zone', 'presets']
   ),
   entry('/ui-features/grid', 'Grid', 'UI Features', 'Responsive layout grid.', ['grid', 'layout']),
   entry('/ui-features/icons', 'Icons', 'UI Features', 'Icon packs, sizes and colors.', [
@@ -150,8 +150,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/modal-overlays/toastr',
     'Toastr',
     'Modals & overlays',
-    'Toast notifications and limits.',
-    ['toastr', 'notification']
+    'Toast notifications with promises, actions, pause and limits.',
+    ['toastr', 'notification', 'promise']
   ),
   entry(
     '/modal-overlays/tooltip',
@@ -160,10 +160,13 @@ export const demoCatalog: DemoCatalogItem[] = [
     'Tooltips for mouse and keyboard.',
     ['tooltip', 'overlay']
   ),
-  entry('/extra-components/calendar', 'Calendar', 'Components', 'Date selection and navigation.', [
-    'calendar',
-    'date'
-  ]),
+  entry(
+    '/extra-components/calendar',
+    'Calendar',
+    'Components',
+    'Date selection, business days and holidays.',
+    ['calendar', 'date', 'holidays']
+  ),
   entry(
     '/extra-components/progress-bar',
     'Progress bar',
@@ -190,8 +193,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/extra-components/chat',
     'Chat',
     'Components',
-    'Chat messages, composer and typing state.',
-    ['chat', 'messages']
+    'Chat messages, attachments, upload progress and typing state.',
+    ['chat', 'messages', 'attachments']
   ),
   entry('/maps/google-maps', 'Google Maps', 'Maps', 'Google Maps integration.', ['map', 'google'], {
     a11y: false,
@@ -258,15 +261,15 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/select',
     'Select & autocomplete',
     'Components',
-    'Select, autocomplete, combobox and multi-select.',
-    ['select', 'autocomplete', 'combobox']
+    'Select, autocomplete, combobox, multi-select, creatable options and async search.',
+    ['select', 'autocomplete', 'combobox', 'creatable']
   ),
   entry(
     '/components/data-grid',
     'DataGrid',
     'Data & tables',
-    'Sorting, filters, selection, column tools and export.',
-    ['data-grid', 'table', 'virtualization']
+    'Sorting, filters, server-side editing, saved views and export.',
+    ['data-grid', 'table', 'virtualization', 'server-editing']
   ),
   entry(
     '/components/advanced-forms',
@@ -393,6 +396,14 @@ export const demoCatalog: DemoCatalogItem[] = [
     'Data & tables',
     'File system provider, views, tabs, dual pane, trash, permissions and simulated failures.',
     ['file-explorer', 'files', 'upload', 'permissions'],
+    { status: 'new' }
+  ),
+  entry(
+    '/components/navigation',
+    'Menu & status bars',
+    'Layout',
+    'MenuBar with nested menus and shortcuts plus StatusBar tones, progress and live regions.',
+    ['menu-bar', 'status-bar', 'navigation', 'shortcuts'],
     { status: 'new' }
   ),
   entry(

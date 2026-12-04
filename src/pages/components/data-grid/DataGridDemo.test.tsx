@@ -11,5 +11,7 @@ describe('DataGridDemo', () => {
       screen.getByText('DataGrid — sorting, filters, selection, resize and export')
     ).toBeInTheDocument();
     expect(screen.getByText('DataGrid — virtualized (500 rows)')).toBeInTheDocument();
+    expect(screen.getByText('DataGrid - server-side editing')).toBeInTheDocument();
+    expect(screen.getByText('DataGrid - views persisted through an adapter')).toBeInTheDocument();
   });
 });

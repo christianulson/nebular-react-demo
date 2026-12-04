@@ -23,5 +23,7 @@ describe('SelectDemo', () => {
     expect(screen.getByText('TreeSelect — checkable cascade')).toBeInTheDocument();
     expect(screen.getByText('TreeSelect — async loadData')).toBeInTheDocument();
     expect(screen.getByText('Cascader — searchable + async loadData')).toBeInTheDocument();
+    expect(screen.getByText('Select - create option')).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect - select all and limit')).toBeInTheDocument();
   });
 });

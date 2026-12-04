@@ -74,6 +74,7 @@ const FileExplorerDemo = lazyPage(
   () => import('../file-explorer/FileExplorerDemo'),
   'FileExplorerDemo'
 );
+const NavigationDemo = lazyPage(() => import('../navigation/NavigationDemo'), 'NavigationDemo');
 const DesktopAdvancedDemo = lazyPage(
   () => import('../desktop-advanced/DesktopAdvancedDemo'),
   'DesktopAdvancedDemo'
@@ -546,6 +547,16 @@ const pageApps: DesktopApp[] = [
     height: 680,
     minWidth: 620,
     minHeight: 420
+  }),
+  createPageApp({
+    id: 'navigation',
+    title: 'Menu & Status Bars',
+    icon: 'menu-outline',
+    component: NavigationDemo,
+    width: 960,
+    height: 660,
+    minWidth: 600,
+    minHeight: 400
   }),
   createPageApp({
     id: 'desktop-advanced',

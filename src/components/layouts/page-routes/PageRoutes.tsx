@@ -272,6 +272,11 @@ const FileExplorerDemo = React.lazy(() =>
     default: module.FileExplorerDemo
   }))
 );
+const NavigationDemo = React.lazy(() =>
+  import('../../../pages/components/navigation/NavigationDemo').then((module) => ({
+    default: module.NavigationDemo
+  }))
+);
 const DesktopAdvancedDemo = React.lazy(() =>
   import('../../../pages/components/desktop-advanced/DesktopAdvancedDemo').then((module) => ({
     default: module.DesktopAdvancedDemo
@@ -351,6 +356,7 @@ export function PageRoutes() {
         <Route path="/components/i18n" element={<I18nDemo />} />
         <Route path="/components/catalog" element={<CatalogDemo />} />
         <Route path="/components/file-explorer" element={<FileExplorerDemo />} />
+        <Route path="/components/navigation" element={<NavigationDemo />} />
         <Route path="/components/desktop-advanced" element={<DesktopAdvancedDemo />} />
         <Route path="/components/hooks" element={<HooksDemo />} />
         <Route path="/components/states" element={<StatesDemo />} />

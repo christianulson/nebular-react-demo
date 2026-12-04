@@ -16,7 +16,7 @@ import {
   YearRangePicker
 } from '@nebular-react/core';
 import { useDateFns } from '@nebular-react/hooks';
-import React from 'react';
+import React, { useState } from 'react';
 import useStyles from './Datepicker.styles';
 
 export function DatepickerDemo() {
@@ -25,6 +25,9 @@ export function DatepickerDemo() {
   const min = addDays(today('native'), -5);
   const max = addDays(today('native'), 5);
   const filterFn = (_date: Date) => _date.getDay() === 0;
+  const [presetDate, setPresetDate] = useState<Date>(new Date(2024, 0, 15));
+  const [timeZoneDate, setTimeZoneDate] = useState<Date>(new Date('2024-01-15T02:00:00Z'));
+  const [timeZone, setTimeZone] = useState('America/New_York');
 
   return (
     <div className={cx(classes.root, 'row')}>
@@ -252,6 +255,43 @@ export function DatepickerDemo() {
               defaultValue="Europe/Lisbon"
               searchable
               clearable
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Datepicker with time zone slot</Card.Header>
+          <Card.Body>
+            <Datepicker<Date>
+              date={timeZoneDate}
+              onDateChange={setTimeZoneDate}
+              timeZone={timeZone}
+              timeZonePicker
+              onTimeZoneChange={setTimeZone}
+              format="YYYY-MM-DD"
+              inputProps={{ 'aria-label': 'Date with time zone picker' }}
+            />
+            <p style={{ margin: '0.75rem 0 0', fontSize: '0.8rem' }}>
+              {timeZone} - absolute value: {timeZoneDate.toISOString()}
+            </p>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-4 col-xxxl-4">
+        <Card>
+          <Card.Header>Static and dynamic presets</Card.Header>
+          <Card.Body>
+            <Datepicker<Date>
+              placeholder="Pick a preset"
+              date={presetDate}
+              onDateChange={setPresetDate}
+              presets={[
+                { label: 'New year', value: new Date(2024, 0, 1) },
+                { label: 'Mid year', getValue: () => new Date(2024, 6, 1) }
+              ]}
             />
           </Card.Body>
         </Card>

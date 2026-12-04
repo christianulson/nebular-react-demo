@@ -158,6 +158,12 @@ export const pageMenuItems: PageMenuItem[] = [
         to: '/components/file-explorer'
       },
       {
+        id: 'navigation',
+        title: 'Menu & Status Bars',
+        icon: 'menu-outline',
+        to: '/components/navigation'
+      },
+      {
         id: 'desktop-advanced',
         title: 'Desktop Advanced',
         icon: 'layers-outline',
