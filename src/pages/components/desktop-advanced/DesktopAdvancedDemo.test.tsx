@@ -13,6 +13,7 @@ describe('DesktopAdvancedDemo', () => {
     expect(screen.getByText('Desktop widgets')).toBeInTheDocument();
     expect(screen.getAllByText(/Layout templates/).length).toBeGreaterThan(0);
     expect(screen.getByText('Desktop surfaces')).toBeInTheDocument();
+    expect(screen.getByText('Attention, snap assist and icon selection')).toBeInTheDocument();
     expect(screen.getByText('Sandboxed iframe apps')).toBeInTheDocument();
 
     expect(screen.getByTitle('Sandboxed demo app')).toBeInTheDocument();

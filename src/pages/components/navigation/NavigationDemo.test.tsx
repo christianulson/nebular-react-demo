@@ -8,9 +8,13 @@ describe('NavigationDemo', () => {
   it('renders the application menu and status bars', () => {
     renderWithTheme(<NavigationDemo />);
 
-    expect(screen.getByText('MenuBar & StatusBar')).toBeInTheDocument();
+    expect(screen.getByText('Menu, command & status bars')).toBeInTheDocument();
     expect(screen.getAllByRole('menubar').length).toBeGreaterThan(0);
+    expect(screen.getByText('Command bar')).toBeInTheDocument();
+    expect(screen.getByText('Compact command bar')).toBeInTheDocument();
+    expect(screen.getByRole('toolbar', { name: 'Document actions' })).toBeInTheDocument();
     expect(screen.getByText('Last action: No command selected')).toBeInTheDocument();
+    expect(screen.getAllByText('Last command: No command selected').length).toBeGreaterThan(0);
     expect(screen.getByRole('group', { name: 'Document status' })).toBeInTheDocument();
     expect(screen.getByLabelText('Connected status')).toBeInTheDocument();
   });

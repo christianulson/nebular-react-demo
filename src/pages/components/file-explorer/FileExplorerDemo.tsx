@@ -84,8 +84,9 @@ export function FileExplorerDemo() {
             <p style={{ marginTop: 0, maxWidth: 820 }}>
               <code>FileExplorer</code> talks to a <code>FileSystemProvider</code> instead of a
               folder on disk. This demo uses the in-memory provider with search, views, selection,
-              rename, move, trash, upload and download. Switch the view or open a folder to explore
-              the interaction model.
+              rename, move, trash, upload and download. The details panel exposes properties and a
+              custom text preview. Switch the view or open a folder to explore the interaction
+              model.
             </p>
 
             <div
@@ -117,6 +118,12 @@ export function FileExplorerDemo() {
                 onViewChange={(next) => setView(next)}
                 searchable
                 multiple
+                defaultDetailsPanel
+                renderPreview={(entry) =>
+                  entry.mimeType?.startsWith('text/') ? (
+                    <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{entry.name}</pre>
+                  ) : undefined
+                }
                 ariaLabel="Demo file explorer"
               />
             </div>

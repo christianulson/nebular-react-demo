@@ -12,6 +12,7 @@ describe('HooksDemo', () => {
     expect(screen.getByText('useBreakpoint')).toBeInTheDocument();
     expect(screen.getByText('useMeasure')).toBeInTheDocument();
     expect(screen.getByText('useListKeyManager')).toBeInTheDocument();
+    expect(screen.getByText('useOverlayLayer')).toBeInTheDocument();
     expect(screen.getByTestId('active-hook-item')).toHaveTextContent('Dashboard');
 
     const listbox = screen.getByRole('listbox', { name: 'Hook key manager demo' });
@@ -26,5 +27,11 @@ describe('HooksDemo', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Close and restore focus' }));
     expect(screen.queryByRole('dialog', { name: 'Focus trap demo' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Open custom overlay' }));
+    expect(screen.getByRole('dialog', { name: 'Custom overlay layer' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close custom overlay' }));
+    expect(screen.queryByRole('dialog', { name: 'Custom overlay layer' })).not.toBeInTheDocument();
   });
 });

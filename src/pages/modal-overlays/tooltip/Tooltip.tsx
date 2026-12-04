@@ -102,6 +102,26 @@ export function TooltipDemo() {
           </Card.Body>
         </Card>
       </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Children trigger &amp; ARIA</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Pass the trigger as children. The tooltip merges refs, wires
+              <code>aria-describedby</code> and flips when it would leave the viewport.
+            </p>
+            <Tooltip label="Saves the current document" position="bottom">
+              <Button appearance="outline">Save document</Button>
+            </Tooltip>
+            <div style={{ marginTop: '0.75rem' }}>
+              <Tooltip label="Placed near the viewport edge" position="left">
+                <Button appearance="outline">Edge trigger</Button>
+              </Tooltip>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
     </div>
   );
 }

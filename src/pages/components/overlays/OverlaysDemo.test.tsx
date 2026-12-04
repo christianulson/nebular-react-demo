@@ -10,6 +10,8 @@ describe('OverlaysDemo', () => {
     expect(screen.getByText('Drawer')).toBeInTheDocument();
     expect(screen.getByText('Confirm dialog')).toBeInTheDocument();
     expect(screen.getByText('Command palette')).toBeInTheDocument();
+    expect(screen.getByText('Nested overlays')).toBeInTheDocument();
+    expect(screen.getByText('Command palette with recents')).toBeInTheDocument();
     expect(screen.getByText('Hover card')).toBeInTheDocument();
     expect(screen.getByText('Rich text editor')).toBeInTheDocument();
   });

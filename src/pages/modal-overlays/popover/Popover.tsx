@@ -235,6 +235,31 @@ export function PopoverDemo() {
           </Card>
         </div>
       </div>
+
+      <div className="row">
+        <div className="col-lg-6">
+          <Card size="small">
+            <Card.Header>Children trigger &amp; flip</Card.Header>
+            <Card.Body>
+              <p style={{ marginTop: 0 }}>
+                Pass the trigger as children and the panel as <code>content</code>. The trigger
+                receives <code>aria-expanded</code>/<code>aria-controls</code> and the panel flips
+                when there is no room.
+              </p>
+              <Popover
+                position="bottom"
+                content={
+                  <div style={{ padding: '0.75rem', maxWidth: 260 }}>
+                    Anchored to the button, with focus and positioning handled by the component.
+                  </div>
+                }
+              >
+                <Button appearance="outline">Open anchored popover</Button>
+              </Popover>
+            </Card.Body>
+          </Card>
+        </div>
+      </div>
     </div>
   );
 }

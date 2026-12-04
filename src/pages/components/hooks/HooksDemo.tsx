@@ -4,7 +4,8 @@ import {
   useBreakpoint,
   useFocusTrap,
   useListKeyManager,
-  useMeasure
+  useMeasure,
+  useOverlayLayer
 } from '@nebular-react/hooks';
 import { useNebularDir, useNebularLocale } from '@nebular-react/styles';
 import React, { useState } from 'react';
@@ -16,6 +17,62 @@ const listOptions = [
   { label: 'Settings', disabled: true },
   { label: 'Billing' }
 ];
+
+function OverlayLayerPanel({ onClose }: { onClose(): void }) {
+  const { elementRef, restoreFocus } = useFocusTrap();
+  const { zIndex } = useOverlayLayer({
+    onEscape: () => {
+      restoreFocus();
+      onClose();
+    },
+    lockScroll: true,
+    restoreFocus
+  });
+
+  const close = () => {
+    restoreFocus();
+    onClose();
+  };
+
+  return (
+    <div
+      ref={elementRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Custom overlay layer"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: Math.max(zIndex, 1),
+        display: 'grid',
+        placeItems: 'center',
+        padding: '1rem',
+        background: 'rgba(0, 0, 0, 0.4)'
+      }}
+    >
+      <div
+        style={{
+          width: 'min(28rem, 100%)',
+          padding: '1rem',
+          borderRadius: '0.5rem',
+          background: 'var(--background-basic-color-1, #ffffff)'
+        }}
+      >
+        <p style={{ marginTop: 0 }}>
+          This layer is registered by <code>useOverlayLayer</code>. Managed z-index:{' '}
+          <strong>{zIndex}</strong>.
+        </p>
+        <p style={{ fontSize: '0.82rem', opacity: 0.75 }}>
+          Escape closes only the topmost registered layer, scroll is locked by reference count and{' '}
+          <code>useFocusTrap</code> keeps Tab inside the dialog.
+        </p>
+        <Button size="small" onClick={close}>
+          Close custom overlay
+        </Button>
+      </div>
+    </div>
+  );
+}
 
 function FocusTrapPanel({ onClose }: { onClose(): void }) {
   const { elementRef, restoreFocus } = useFocusTrap();
@@ -61,6 +118,7 @@ export function HooksDemo() {
   const { breakpointState } = useBreakpoint();
   const [measureRef, rect] = useMeasure<HTMLDivElement>();
   const [focusTrapOpen, setFocusTrapOpen] = useState(false);
+  const [overlayLayerOpen, setOverlayLayerOpen] = useState(false);
   const keyManager = useListKeyManager(listOptions, undefined, 0, null);
   const platform = getPlatform();
   const { locale } = useNebularLocale();
@@ -204,6 +262,22 @@ export function HooksDemo() {
               <dt>Direction</dt>
               <dd style={{ margin: 0 }}>{dir}</dd>
             </dl>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>useOverlayLayer</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Registers a custom overlay with the shared stack manager: managed z-index, Escape on
+              the top layer, reference-counted scroll lock and focus restoration.
+            </p>
+            <Button size="small" onClick={() => setOverlayLayerOpen(true)}>
+              Open custom overlay
+            </Button>
+            {overlayLayerOpen && <OverlayLayerPanel onClose={() => setOverlayLayerOpen(false)} />}
           </Card.Body>
         </Card>
       </div>

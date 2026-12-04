@@ -1,4 +1,4 @@
-import { Button, Card, Icon, MenuBar, StatusBar } from '@nebular-react/core';
+import { Button, Card, CommandBar, Icon, MenuBar, StatusBar } from '@nebular-react/core';
 import React, { useState } from 'react';
 
 const frameStyle: React.CSSProperties = {
@@ -16,22 +16,25 @@ const documentStyle: React.CSSProperties = {
 
 export function NavigationDemo() {
   const [lastAction, setLastAction] = useState('No command selected');
+  const [commandAction, setCommandAction] = useState('No command selected');
   const [syncing, setSyncing] = useState(true);
   const progress = syncing ? 60 : 100;
 
   const select = (action: string) => () => setLastAction(action);
+  const selectCommand = (action: string) => () => setCommandAction(action);
 
   return (
     <div className="row">
       <div className="col-12">
         <Card>
-          <Card.Header>MenuBar &amp; StatusBar</Card.Header>
+          <Card.Header>Menu, command &amp; status bars</Card.Header>
           <Card.Body>
             <p style={{ marginTop: 0, maxWidth: 820 }}>
               Application chrome for desktop-style products. <code>MenuBar</code> provides nested
               menus with roving focus, shortcuts and full keyboard navigation.{' '}
-              <code>StatusBar</code> renders aligned sections with tone, progress and live
-              announcements.
+              <code>CommandBar</code> keeps the most used actions visible and moves the rest into an
+              overflow menu. <code>StatusBar</code> renders aligned sections with tone, progress and
+              live announcements.
             </p>
           </Card.Body>
         </Card>
@@ -118,6 +121,132 @@ export function NavigationDemo() {
                 <StatusBar.Section>UTF-8</StatusBar.Section>
               </StatusBar>
             </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>Command bar</Card.Header>
+          <Card.Body>
+            <div style={frameStyle}>
+              <CommandBar ariaLabel="Document actions" maxVisibleItems={5}>
+                <CommandBar.Group label="File">
+                  <CommandBar.Item
+                    icon={<Icon icon="save-outline" />}
+                    onSelect={selectCommand('Save')}
+                  >
+                    Save
+                  </CommandBar.Item>
+                  <CommandBar.Item
+                    icon={<Icon icon="folder-outline" />}
+                    onSelect={selectCommand('Open')}
+                  >
+                    Open
+                  </CommandBar.Item>
+                  <CommandBar.Item icon={<Icon icon="printer-outline" />} disabled>
+                    Print
+                  </CommandBar.Item>
+                  <CommandBar.Item
+                    icon={<Icon icon="share-outline" />}
+                    onSelect={selectCommand('Share')}
+                  >
+                    Share
+                  </CommandBar.Item>
+                </CommandBar.Group>
+                <CommandBar.Separator />
+                <CommandBar.Group label="Edit">
+                  <CommandBar.Item
+                    icon={<Icon icon="edit-outline" />}
+                    onSelect={selectCommand('Undo')}
+                  >
+                    Undo
+                  </CommandBar.Item>
+                  <CommandBar.Item
+                    icon={<Icon icon="repeat-outline" />}
+                    onSelect={selectCommand('Redo')}
+                  >
+                    Redo
+                  </CommandBar.Item>
+                  <CommandBar.Item
+                    icon={<Icon icon="copy-outline" />}
+                    onSelect={selectCommand('Copy')}
+                  >
+                    Copy
+                  </CommandBar.Item>
+                </CommandBar.Group>
+                <CommandBar.Separator />
+                <CommandBar.Group label="View" align="end">
+                  <CommandBar.Item
+                    icon={<Icon icon="search-outline" />}
+                    onSelect={selectCommand('Find')}
+                  >
+                    Find
+                  </CommandBar.Item>
+                  <CommandBar.Item
+                    icon={<Icon icon="expand-outline" />}
+                    onSelect={selectCommand('Full screen')}
+                  >
+                    Full screen
+                  </CommandBar.Item>
+                </CommandBar.Group>
+              </CommandBar>
+              <div style={documentStyle}>
+                <p style={{ margin: 0, fontWeight: 600 }}>Quarterly report.md</p>
+                <p style={{ margin: '0.5rem 0 0', color: 'var(--text-hint-color, #8f9bb3)' }}>
+                  Save, Open, Print, Share and Undo stay visible; the remaining commands move into
+                  the overflow menu.
+                </p>
+                <p style={{ margin: '1rem 0 0' }} role="status">
+                  Last command: {commandAction}
+                </p>
+              </div>
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6">
+        <Card>
+          <Card.Header>Compact command bar</Card.Header>
+          <Card.Body>
+            <CommandBar ariaLabel="Formatting" size="sm" appearance="subtle" compact>
+              <CommandBar.Group label="Format">
+                <CommandBar.Item
+                  ariaLabel="Bold"
+                  icon={<Icon icon="edit-outline" />}
+                  onSelect={selectCommand('Bold')}
+                >
+                  Bold
+                </CommandBar.Item>
+                <CommandBar.Item
+                  ariaLabel="Copy"
+                  icon={<Icon icon="copy-outline" />}
+                  onSelect={selectCommand('Copy')}
+                >
+                  Copy
+                </CommandBar.Item>
+              </CommandBar.Group>
+              <CommandBar.Group label="View" align="end">
+                <CommandBar.Item
+                  ariaLabel="Find"
+                  icon={<Icon icon="search-outline" />}
+                  onSelect={selectCommand('Find')}
+                >
+                  Find
+                </CommandBar.Item>
+                <CommandBar.Item
+                  ariaLabel="Full screen"
+                  icon={<Icon icon="expand-outline" />}
+                  onSelect={selectCommand('Full screen')}
+                >
+                  Full screen
+                </CommandBar.Item>
+              </CommandBar.Group>
+            </CommandBar>
+            <p style={{ margin: '1rem 0 0' }} role="status">
+              Last command: {commandAction}
+            </p>
           </Card.Body>
         </Card>
       </div>

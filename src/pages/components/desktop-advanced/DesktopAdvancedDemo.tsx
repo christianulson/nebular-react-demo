@@ -1,5 +1,7 @@
 import {
+  Button,
   Card,
+  Desktop,
   DesktopAppFrame,
   DesktopLayoutPreferences,
   DesktopLayoutTemplates,
@@ -8,7 +10,9 @@ import {
   Icon,
   WindowBreadcrumb,
   WindowStatusBar,
+  useDesktopWindow,
   type DesktopApp,
+  type DesktopIcon,
   type DesktopLayoutSnapshot,
   type DesktopLayoutTemplate,
   type DesktopWidget,
@@ -129,6 +133,76 @@ const surfaceApps: DesktopApp[] = [
     )
   }
 ];
+
+function AttentionDemoApp() {
+  const { requestAttention } = useDesktopWindow();
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+      <p style={{ margin: 0 }}>
+        Click the button to flag this window as needing attention. The taskbar entry gets a badge
+        and screen readers receive a status announcement. Focusing the window clears the flag.
+      </p>
+      <Button size="small" onClick={() => requestAttention()}>
+        Request attention
+      </Button>
+    </div>
+  );
+}
+
+const attentionApps: DesktopApp[] = [
+  ...surfaceApps,
+  {
+    id: 'attention-demo',
+    title: 'Attention demo',
+    icon: <Icon icon="bell-outline" aria-hidden="true" />,
+    content: <AttentionDemoApp />
+  }
+];
+
+const attentionIcons: DesktopIcon[] = [
+  {
+    id: 'attention-notes',
+    label: 'Notes',
+    appId: 'notes',
+    icon: <Icon icon="file-text-outline" aria-hidden="true" />
+  },
+  {
+    id: 'attention-tasks',
+    label: 'Tasks',
+    appId: 'tasks',
+    icon: <Icon icon="checkmark-square-outline" aria-hidden="true" />
+  }
+];
+
+function createAttentionWindows(): DesktopWindowState[] {
+  return [
+    {
+      id: 'attention-notes',
+      appId: 'notes',
+      title: 'Notes',
+      x: 32,
+      y: 32,
+      width: 360,
+      height: 240,
+      minimized: false,
+      maximized: false,
+      zIndex: 1
+    },
+    {
+      id: 'attention-demo',
+      appId: 'attention-demo',
+      title: 'Attention demo',
+      x: 180,
+      y: 120,
+      width: 380,
+      height: 260,
+      minimized: false,
+      maximized: false,
+      zIndex: 2
+    }
+  ];
+}
 
 function createSurfaceWindows(): DesktopWindowState[] {
   return [
@@ -338,6 +412,29 @@ export function DesktopAdvancedDemo() {
                   />
                 </div>
               ))}
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>Attention, snap assist and icon selection</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0, maxWidth: 820 }}>
+              Request attention from a window to badge its taskbar entry and announce the change.
+              Snap a window with <kbd>Alt</kbd>+arrow or by dragging it to an edge; the free area
+              becomes a snap assist chooser. Wallpaper icons support Ctrl/Cmd/Shift selection and
+              marquee selection.
+            </p>
+            <div style={{ height: 380 }}>
+              <Desktop
+                ariaLabel="Attention and snap assist demo"
+                apps={attentionApps}
+                defaultWindows={createAttentionWindows()}
+                icons={attentionIcons}
+                iconSelection
+              />
             </div>
           </Card.Body>
         </Card>

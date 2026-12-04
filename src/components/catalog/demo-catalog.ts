@@ -289,8 +289,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/overlays',
     'Overlays & editors',
     'Modals & overlays',
-    'Drawer, confirm dialog, command palette and rich text editor.',
-    ['drawer', 'command-palette', 'rich-text']
+    'Drawer, confirm dialog, nested overlays, command palette recents and rich text editor.',
+    ['drawer', 'command-palette', 'overlay-stack', 'rich-text']
   ),
   entry(
     '/components/charts',
@@ -394,24 +394,24 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/file-explorer',
     'File explorer',
     'Data & tables',
-    'File system provider, views, tabs, dual pane, trash, permissions and simulated failures.',
-    ['file-explorer', 'files', 'upload', 'permissions'],
+    'File system provider, views, details panel, tabs, dual pane, trash, permissions and simulated failures.',
+    ['file-explorer', 'files', 'upload', 'permissions', 'details'],
     { status: 'new' }
   ),
   entry(
     '/components/navigation',
     'Menu & status bars',
     'Layout',
-    'MenuBar with nested menus and shortcuts plus StatusBar tones, progress and live regions.',
-    ['menu-bar', 'status-bar', 'navigation', 'shortcuts'],
+    'MenuBar, CommandBar and StatusBar with nested menus, overflow and live status.',
+    ['menu-bar', 'command-bar', 'status-bar', 'navigation', 'shortcuts'],
     { status: 'new' }
   ),
   entry(
     '/components/desktop-advanced',
     'Desktop advanced',
     'Desktop',
-    'Widgets, layout preferences, templates, surfaces, iframe apps and window chrome.',
-    ['desktop', 'widgets', 'layout', 'surface', 'iframe'],
+    'Widgets, layout preferences, templates, surfaces, attention, snap assist, icons, iframe apps and window chrome.',
+    ['desktop', 'widgets', 'layout', 'surface', 'attention', 'snap-assist', 'iframe'],
     { status: 'new' }
   ),
   entry(
@@ -432,8 +432,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/hooks',
     'Hooks & utilities',
     'Tools',
-    'Public hooks for breakpoints, measuring, key navigation and focus.',
-    ['hooks', 'breakpoint', 'measure', 'focus'],
+    'Public hooks for breakpoints, measuring, key navigation, focus and overlay layers.',
+    ['hooks', 'breakpoint', 'measure', 'focus', 'overlay'],
     { status: 'new' }
   ),
   entry(

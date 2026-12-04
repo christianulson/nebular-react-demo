@@ -5,9 +5,10 @@ import {
   ConfirmDialog,
   Drawer,
   HoverCard,
+  Modal,
   RichTextEditor
 } from '@nebular-react/core';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 export function OverlaysDemo() {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -15,6 +16,21 @@ export function OverlaysDemo() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState('');
   const [paletteLoading, setPaletteLoading] = useState(false);
+  const [layeredOpen, setLayeredOpen] = useState(false);
+  const [nestedOpen, setNestedOpen] = useState(false);
+  const [recentPaletteOpen, setRecentPaletteOpen] = useState(false);
+  const [recentStatus, setRecentStatus] = useState('No recents recorded');
+  const recentIdsRef = useRef<string[]>([]);
+  const recentStorage = useMemo(
+    () => ({
+      load: () => recentIdsRef.current,
+      save: (ids: string[]) => {
+        recentIdsRef.current = ids;
+        setRecentStatus(ids.length ? `${ids.length} recent action(s)` : 'No recents recorded');
+      }
+    }),
+    []
+  );
   const [html, setHtml] = useState('<p>Hello from the new rich text editor.</p>');
 
   useEffect(() => {
@@ -106,6 +122,104 @@ export function OverlaysDemo() {
                   label: 'Toggle theme',
                   group: 'Appearance',
                   onSelect: () => setPaletteOpen(false)
+                }
+              ]}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Nested overlays</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Escape reaches only the topmost layer. Scroll stays locked until the last layer
+              closes, and focus returns to the trigger.
+            </p>
+            <Button onClick={() => setLayeredOpen(true)}>Open layered dialog</Button>
+            <Modal
+              opened={layeredOpen}
+              onClose={() => {
+                setNestedOpen(false);
+                setLayeredOpen(false);
+              }}
+              title="Outer layer"
+            >
+              <p>This is the first layer. Opening a nested layer stacks it above this one.</p>
+              <Button onClick={() => setNestedOpen(true)}>Open nested dialog</Button>
+              <Modal
+                opened={nestedOpen}
+                onClose={() => setNestedOpen(false)}
+                title="Nested layer"
+                size={360}
+              >
+                <p>Only this layer handles Escape and owns the focus trap.</p>
+                <Button onClick={() => setNestedOpen(false)}>Close nested dialog</Button>
+              </Modal>
+            </Modal>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>Command palette with recents</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Recent actions are persisted by an adapter, disabled actions are skipped and the
+              palette supports nested pages.
+            </p>
+            <Button onClick={() => setRecentPaletteOpen(true)}>Open palette with recents</Button>
+            <p role="status" style={{ margin: '0.5rem 0 0', fontSize: '0.8rem' }}>
+              {recentStatus}
+            </p>
+            <CommandPalette
+              opened={recentPaletteOpen}
+              onClose={() => setRecentPaletteOpen(false)}
+              recentStorage={recentStorage}
+              maxRecent={3}
+              onRecentActionsChange={(ids) =>
+                setRecentStatus(
+                  ids.length ? `${ids.length} recent action(s)` : 'No recents recorded'
+                )
+              }
+              labels={{ clearRecent: 'Clear recent commands' }}
+              actions={[
+                {
+                  id: 'profile',
+                  label: 'Open profile',
+                  group: 'Navigation',
+                  onSelect: () => setRecentPaletteOpen(false)
+                },
+                {
+                  id: 'settings',
+                  label: 'Open settings',
+                  group: 'Navigation',
+                  onSelect: () => setRecentPaletteOpen(false)
+                },
+                {
+                  id: 'layout',
+                  label: 'Change layout',
+                  group: 'Workspace',
+                  children: [
+                    {
+                      id: 'layout-compact',
+                      label: 'Compact layout',
+                      onSelect: () => setRecentPaletteOpen(false)
+                    },
+                    {
+                      id: 'layout-comfortable',
+                      label: 'Comfortable layout',
+                      onSelect: () => setRecentPaletteOpen(false)
+                    }
+                  ]
+                },
+                {
+                  id: 'delete',
+                  label: 'Delete workspace',
+                  group: 'Danger zone',
+                  disabled: true
                 }
               ]}
             />
