@@ -54,6 +54,34 @@ test.describe('component evolution interactions', () => {
     await expect(page.getByRole('dialog', { name: 'Outer layer' })).toHaveCount(0);
   });
 
+  test('switches between the bundled locales', async ({ page }) => {
+    await page.goto('/components/i18n');
+
+    await expect(page.getByTestId('locale-today')).toHaveText('Today');
+
+    await page.getByText('Español (es-ES)').click();
+    await expect(page.getByTestId('locale-today')).toHaveText('Hoy');
+    await expect(page.getByTestId('locale-undo')).toHaveText('Deshacer');
+
+    await page.getByText('Français (fr-FR)').click();
+    await expect(page.getByTestId('locale-today')).toHaveText("Aujourd'hui");
+    await expect(page.getByTestId('locale-undo')).toHaveText('Annuler');
+  });
+
+  test('opens the chat presence and message actions', async ({ page }) => {
+    await page.goto('/extra-components/chat');
+
+    await expect(page.getByLabel('Jane Roe, online')).toBeVisible();
+    await expect(page.getByLabel('Mike Ross, offline')).toBeVisible();
+
+    const actions = page.getByRole('button', { name: 'Message actions' }).first();
+    await actions.click();
+
+    const menu = page.getByRole('menu', { name: 'Message actions' });
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole('menuitem', { name: 'Copy message' })).toBeVisible();
+  });
+
   test('records, reopens and clears command palette recents', async ({ page }) => {
     await page.goto('/components/overlays');
 

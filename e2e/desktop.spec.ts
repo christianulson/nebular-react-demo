@@ -81,7 +81,7 @@ test.describe('desktop mode', () => {
 
     const window = page.getByRole('dialog', { name: 'DataGrid' });
     await expect(window).toBeVisible();
-    await expect(window.getByRole('table', { name: 'Users' })).toBeVisible({
+    await expect(window.getByRole('grid', { name: 'Users', exact: true })).toBeVisible({
       timeout: 20000
     });
 
@@ -121,7 +121,7 @@ test.describe('desktop mode', () => {
 
     const window = page.getByRole('dialog', { name: 'DataGrid' });
     await expect(window).toBeVisible();
-    await expect(window.getByRole('table', { name: 'Users' })).toBeVisible({
+    await expect(window.getByRole('grid', { name: 'Users', exact: true })).toBeVisible({
       timeout: 20000
     });
   });
