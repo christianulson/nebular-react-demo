@@ -13,5 +13,6 @@ describe('DataGridDemo', () => {
     expect(screen.getByText('DataGrid — virtualized (500 rows)')).toBeInTheDocument();
     expect(screen.getByText('DataGrid - server-side editing')).toBeInTheDocument();
     expect(screen.getByText('DataGrid - views persisted through an adapter')).toBeInTheDocument();
+    expect(screen.getByText('DataGrid - column state adapter')).toBeInTheDocument();
   });
 });

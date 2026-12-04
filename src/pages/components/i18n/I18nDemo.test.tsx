@@ -26,5 +26,16 @@ describe('I18nDemo', () => {
     expect(screen.getByTestId('locale-today')).toHaveTextContent('Hoje');
     expect(screen.getByTestId('locale-page')).toHaveTextContent('Página 3');
     expect(screen.getByTestId('locale-undo')).toHaveTextContent('Desfazer');
+
+    fireEvent.click(screen.getByText('Español (es-ES)'));
+
+    expect(screen.getByTestId('locale-today')).toHaveTextContent('Hoy');
+    expect(screen.getByTestId('locale-page')).toHaveTextContent('Página 3');
+    expect(screen.getByTestId('locale-undo')).toHaveTextContent('Deshacer');
+
+    fireEvent.click(screen.getByText('Français (fr-FR)'));
+
+    expect(screen.getByTestId('locale-today')).toHaveTextContent("Aujourd'hui");
+    expect(screen.getByTestId('locale-undo')).toHaveTextContent('Annuler');
   });
 });

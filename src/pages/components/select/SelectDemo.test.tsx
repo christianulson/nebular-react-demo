@@ -25,5 +25,8 @@ describe('SelectDemo', () => {
     expect(screen.getByText('Cascader — searchable + async loadData')).toBeInTheDocument();
     expect(screen.getByText('Select - create option')).toBeInTheDocument();
     expect(screen.getByText('MultiSelect - select all and limit')).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect - async pagination')).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect - cached async search')).toBeInTheDocument();
+    expect(screen.getByText('MultiSelect - async create')).toBeInTheDocument();
   });
 });

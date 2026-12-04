@@ -1,5 +1,16 @@
-import { AvailabilityEditor, Card, RecurrenceEditor, TimeSlotPicker } from '@nebular-react/core';
-import type { AvailabilitySchedule, SchedulerRecurrence, TimeSlot } from '@nebular-react/core';
+import {
+  AvailabilityEditor,
+  Card,
+  RecurrenceEditor,
+  Scheduler,
+  TimeSlotPicker
+} from '@nebular-react/core';
+import type {
+  AvailabilitySchedule,
+  SchedulerEvent,
+  SchedulerRecurrence,
+  TimeSlot
+} from '@nebular-react/core';
 import React, { useState } from 'react';
 
 const slots: readonly TimeSlot[] = [
@@ -20,6 +31,30 @@ const availability: AvailabilitySchedule = {
   overrides: [{ date: '2026-12-25', intervals: [] }]
 };
 
+const schedulerBase = new Date();
+schedulerBase.setHours(10, 0, 0, 0);
+
+const schedulerEvents: SchedulerEvent<Date>[] = [
+  {
+    id: 'design',
+    title: 'Design review',
+    start: new Date(schedulerBase),
+    end: new Date(schedulerBase.getTime() + 60 * 60 * 1000)
+  },
+  {
+    id: 'api',
+    title: 'API review',
+    start: new Date(schedulerBase.getTime() + 30 * 60 * 1000),
+    end: new Date(schedulerBase.getTime() + 90 * 60 * 1000)
+  },
+  {
+    id: 'standup',
+    title: 'Daily standup',
+    start: new Date(schedulerBase.getTime() + 4 * 60 * 60 * 1000),
+    end: new Date(schedulerBase.getTime() + 4.5 * 60 * 60 * 1000)
+  }
+];
+
 export function SchedulingDemo() {
   const [recurrence, setRecurrence] = useState<SchedulerRecurrence | null>({
     frequency: 'weekly',
@@ -28,6 +63,7 @@ export function SchedulingDemo() {
   const [slot, setSlot] = useState<TimeSlot>();
   const [schedule, setSchedule] = useState(availability);
   const [issues, setIssues] = useState(0);
+  const [conflicts, setConflicts] = useState(0);
 
   return (
     <div className="row">
@@ -78,6 +114,31 @@ export function SchedulingDemo() {
               locale="pt-BR"
             />
             <p className="mt-2 mb-0">Validation issues: {issues}</p>
+          </Card.Body>
+        </Card>
+      </div>
+      <div className="col-12">
+        <Card>
+          <Card.Header>Scheduler — conflict detection</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Overlapping events are outlined and badged without blocking edits. The status below
+              reports the conflicting pairs.
+            </p>
+            <Scheduler
+              events={schedulerEvents}
+              defaultView="week"
+              conflictDetection
+              editable
+              onConflictsChange={(next) => setConflicts(next.length)}
+              ariaLabel="Schedule with conflict detection"
+            />
+            <p role="status" style={{ margin: '0.75rem 0 0', fontSize: '0.82rem' }}>
+              {conflicts === 0
+                ? 'No overlapping events.'
+                : `${conflicts} conflicting pair(s) highlighted.`}{' '}
+              Edits still emit <code>onEventChange</code>.
+            </p>
           </Card.Body>
         </Card>
       </div>

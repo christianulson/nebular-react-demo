@@ -32,7 +32,7 @@ const localeColumns: DataGridColumn<LocaleRow>[] = [
   { key: 'role', title: 'Role', sortable: true }
 ];
 
-type DemoLocale = 'en-US' | 'pt-BR';
+type DemoLocale = 'en-US' | 'pt-BR' | 'es-ES' | 'fr-FR';
 
 function LocaleSummary() {
   const { locale, hasLocale, t } = useNebularLocale();
@@ -94,7 +94,9 @@ export function I18nDemo() {
                 onChange={(value) => setLocale(value as DemoLocale)}
                 data={[
                   { label: 'English (en-US)', value: 'en-US' },
-                  { label: 'Português (pt-BR)', value: 'pt-BR' }
+                  { label: 'Português (pt-BR)', value: 'pt-BR' },
+                  { label: 'Español (es-ES)', value: 'es-ES' },
+                  { label: 'Français (fr-FR)', value: 'fr-FR' }
                 ]}
               />
               <LocaleSummary />

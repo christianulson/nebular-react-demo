@@ -25,7 +25,13 @@ export function NebularChartsDemo() {
         <Card>
           <Card.Header>Line chart</Card.Header>
           <Card.Body>
-            <LineChart labels={labels} series={series} ariaLabel="Revenue and costs by month" />
+            <LineChart
+              labels={labels}
+              series={series}
+              ariaLabel="Revenue and costs by month"
+              ariaDescription="Monthly revenue and costs in millions of dollars."
+              showDataTable="hidden"
+            />
           </Card.Body>
         </Card>
       </div>

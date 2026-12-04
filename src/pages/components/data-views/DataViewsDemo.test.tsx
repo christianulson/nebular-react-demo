@@ -8,6 +8,7 @@ describe('DataViewsDemo', () => {
     renderWithTheme(<DataViewsDemo />);
 
     expect(screen.getByText('GanttChart')).toBeInTheDocument();
+    expect(screen.getByText('GanttChart — mixed time zones')).toBeInTheDocument();
     expect(screen.getByText('PivotTable')).toBeInTheDocument();
     expect(screen.getByText('DiffViewer')).toBeInTheDocument();
     expect(screen.getByText('VirtualList (1.000 rows)')).toBeInTheDocument();

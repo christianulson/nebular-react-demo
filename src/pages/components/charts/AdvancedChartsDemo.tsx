@@ -75,7 +75,11 @@ export function AdvancedChartsDemo() {
         <Card>
           <Card.Header>Funnel chart</Card.Header>
           <Card.Body>
-            <FunnelChart data={funnelData} ariaLabel="Conversion funnel" />
+            <FunnelChart
+              data={funnelData}
+              ariaLabel="Conversion funnel"
+              ariaDescription="Visitors, sign-ups, activated users and paying customers."
+            />
           </Card.Body>
         </Card>
       </div>

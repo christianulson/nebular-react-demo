@@ -193,8 +193,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/extra-components/chat',
     'Chat',
     'Components',
-    'Chat messages, attachments, upload progress and typing state.',
-    ['chat', 'messages', 'attachments']
+    'Chat messages, presence, reactions, message actions, attachments and upload progress.',
+    ['chat', 'messages', 'attachments', 'presence', 'reactions']
   ),
   entry('/maps/google-maps', 'Google Maps', 'Maps', 'Google Maps integration.', ['map', 'google'], {
     a11y: false,
@@ -261,15 +261,15 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/select',
     'Select & autocomplete',
     'Components',
-    'Select, autocomplete, combobox, multi-select, creatable options and async search.',
-    ['select', 'autocomplete', 'combobox', 'creatable']
+    'Select, autocomplete, combobox, multi-select, async create, pagination and cached search.',
+    ['select', 'autocomplete', 'combobox', 'creatable', 'pagination', 'search-cache']
   ),
   entry(
     '/components/data-grid',
     'DataGrid',
     'Data & tables',
-    'Sorting, filters, server-side editing, saved views and export.',
-    ['data-grid', 'table', 'virtualization', 'server-editing']
+    'Sorting, filters, server-side editing, saved views, column state and configurable export.',
+    ['data-grid', 'table', 'virtualization', 'server-editing', 'column-state']
   ),
   entry(
     '/components/advanced-forms',
@@ -296,8 +296,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/charts',
     'Nebular charts',
     'Charts',
-    'Line, area, bar, donut, pie, scatter and sparkline charts.',
-    ['chart', 'line', 'bar', 'pie']
+    'Line, area, bar, donut, pie, scatter and sparkline charts with accessible descriptions.',
+    ['chart', 'line', 'bar', 'pie', 'a11y']
   ),
   entry(
     '/components/charts-advanced',
@@ -317,8 +317,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/data-views',
     'Data views',
     'Data & tables',
-    'Gantt, pivot table, diff viewer, virtual list and infinite scroll.',
-    ['gantt', 'pivot', 'diff', 'virtual-list']
+    'Gantt with mixed time zones, pivot table, diff viewer, virtual list and infinite scroll.',
+    ['gantt', 'time-zone', 'pivot', 'diff', 'virtual-list']
   ),
   entry(
     '/components/utilities',
@@ -373,8 +373,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/scheduling',
     'Scheduling',
     'Components',
-    'Recurrence editor, time slots and availability.',
-    ['scheduling', 'recurrence', 'availability']
+    'Recurrence editor, time slots, availability and scheduler conflict detection.',
+    ['scheduling', 'recurrence', 'availability', 'conflicts']
   ),
   entry(
     '/components/insights',
@@ -387,8 +387,8 @@ export const demoCatalog: DemoCatalogItem[] = [
     '/components/i18n',
     'Internationalization',
     'Components',
-    'Locales, message overrides, RTL and localized formatters.',
-    ['i18n', 'locale', 'rtl']
+    'Locales en-US, pt-BR, es-ES and fr-FR, message overrides, RTL and localized formatters.',
+    ['i18n', 'locale', 'rtl', 'es-ES', 'fr-FR']
   ),
   entry(
     '/components/file-explorer',

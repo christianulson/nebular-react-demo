@@ -5,6 +5,7 @@ import {
   ChatForm,
   ChatFormSendPayload,
   ChatMessageType,
+  ChatPresence,
   FileExt
 } from '@nebular-react/core';
 import React, { useState } from 'react';
@@ -252,6 +253,30 @@ const simulateAttachmentUpload = (
     );
   });
 
+const presenceMembers: ChatPresence[] = [
+  { id: 'jane', name: 'Jane Roe', status: 'online' },
+  { id: 'john', name: 'John Doe', status: 'away' },
+  { id: 'mike', name: 'Mike Ross', status: 'offline' }
+];
+
+const initialModeratedMessages: ChatMessageType[] = [
+  {
+    id: 'moderated-1',
+    message: 'Can you review the design brief before Thursday?',
+    sender: 'Jane Roe',
+    date: new Date(),
+    status: 'read',
+    readBy: ['John Doe']
+  },
+  {
+    id: 'moderated-2',
+    message: 'I will add my comments today.',
+    sender: 'John Doe',
+    date: new Date(),
+    reply: true
+  }
+];
+
 export function ChatDemo() {
   const messages: ChatMessageType[] = [
     {
@@ -347,6 +372,62 @@ export function ChatDemo() {
       ]
     }
   ]);
+  const [reviewMessages, setReviewMessages] = useState<ChatMessageType[]>(initialModeratedMessages);
+
+  const sendReviewMessage = ({ message }: ChatFormSendPayload) => {
+    setReviewMessages((current) => [
+      ...current,
+      {
+        id: `review-${current.length + 1}`,
+        message,
+        sender: 'John Doe',
+        reply: true,
+        date: new Date()
+      }
+    ]);
+  };
+
+  const editReviewMessage = (message: ChatMessageType, text: string) => {
+    setReviewMessages((current) =>
+      current.map((item) =>
+        item.id === message.id ? { ...item, message: text, edited: true } : item
+      )
+    );
+  };
+
+  const deleteReviewMessage = (message: ChatMessageType) => {
+    setReviewMessages((current) => current.filter((item) => item.id !== message.id));
+  };
+
+  const toggleReviewReaction = (message: ChatMessageType, emoji: string) => {
+    setReviewMessages((current) =>
+      current.map((item) => {
+        if (item.id !== message.id) {
+          return item;
+        }
+
+        const reactions = item.reactions ?? [];
+        const existing = reactions.find((reaction) => reaction.emoji === emoji);
+
+        if (!existing) {
+          return { ...item, reactions: [...reactions, { emoji, users: ['John Doe'] }] };
+        }
+
+        const users = existing.users.includes('John Doe')
+          ? existing.users.filter((user) => user !== 'John Doe')
+          : [...existing.users, 'John Doe'];
+
+        return {
+          ...item,
+          reactions: users.length
+            ? reactions.map((reaction) =>
+                reaction.emoji === emoji ? { ...reaction, users } : reaction
+              )
+            : reactions.filter((reaction) => reaction.emoji !== emoji)
+        };
+      })
+    );
+  };
 
   const sendAttachments = ({ message, attachments }: ChatFormSendPayload) => {
     setAttachmentMessages((current) => [
@@ -454,6 +535,39 @@ export function ChatDemo() {
                     onSend={sendAttachments}
                   />
                 }
+              />
+            </div>
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>Presence and message actions</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0, maxWidth: 820 }}>
+              Presence shows who is online, away or offline without relying on color alone. Each
+              message exposes an accessible actions menu for copy, edit, delete and reactions.
+            </p>
+            <div className="chat-container" style={{ maxWidth: 620 }}>
+              <Chat
+                title="Design review"
+                size="large"
+                status="primary"
+                presence={presenceMembers}
+                messages={reviewMessages}
+                editable
+                deletable
+                currentUser="John Doe"
+                onCopyMessage={(message) => {
+                  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                    navigator.clipboard.writeText(message.message ?? '').catch(() => undefined);
+                  }
+                }}
+                onEditMessage={editReviewMessage}
+                onDeleteMessage={deleteReviewMessage}
+                onReactionToggle={toggleReviewReaction}
+                chatFrom={<ChatForm onSend={sendReviewMessage} />}
               />
             </div>
           </Card.Body>

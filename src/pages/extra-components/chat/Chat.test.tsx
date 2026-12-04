@@ -9,6 +9,7 @@ describe('ChatDemo', () => {
     renderWithTheme(<ChatDemo />);
 
     expect(screen.getByText('Attachments with progress and cancel')).toBeInTheDocument();
+    expect(screen.getByText('Presence and message actions')).toBeInTheDocument();
     expect(screen.getByText('Here is the contract for review.')).toBeInTheDocument();
     expect(await screen.findByText('contract.pdf')).toBeInTheDocument();
   });

@@ -12,7 +12,7 @@ Gerado em 2026-12-04.
 | Demo + Storybook            |   214 |
 | Sem demo e sem story        |     0 |
 | Rotas no catalogo do demo   |    62 |
-| Simbolos importados do Core |   332 |
+| Simbolos importados do Core |   336 |
 
 ## Matriz
 

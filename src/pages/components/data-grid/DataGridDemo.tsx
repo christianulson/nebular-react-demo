@@ -4,6 +4,8 @@ import {
   Card,
   DataGrid,
   DataGridColumn,
+  DataGridColumnState,
+  DataGridColumnStateStorage,
   DataGridServerCellEdit,
   DataGridView,
   DataGridViewStorage,
@@ -70,6 +72,18 @@ export function DataGridDemo() {
   );
   const [viewsRevision, setViewsRevision] = useState(0);
   const storedViews = useRef<DataGridView[] | null>(null);
+  const [savedColumnState, setSavedColumnState] = useState<DataGridColumnState | null>(null);
+  const savedColumnStateRef = useRef<DataGridColumnState | null>(null);
+  const columnStateStorage = useMemo<DataGridColumnStateStorage>(
+    () => ({
+      load: () => savedColumnStateRef.current,
+      save: (state) => {
+        savedColumnStateRef.current = state;
+        setSavedColumnState(state);
+      }
+    }),
+    []
+  );
   const viewStorage = useMemo<DataGridViewStorage>(
     () => ({
       load: () => storedViews.current,
@@ -135,6 +149,8 @@ export function DataGridDemo() {
               withColumnReorder
               withExport
               exportFileName="users.csv"
+              exportDelimiter=";"
+              exportBom={false}
               caption="Users"
               ariaLabel="Users data grid"
             />
@@ -258,6 +274,37 @@ export function DataGridDemo() {
               caption="Views persisted through a custom adapter"
               ariaLabel="Views data grid"
             />
+          </Card.Body>
+        </Card>
+      </div>
+      <div className="col-12">
+        <Card>
+          <Card.Header>DataGrid - column state adapter</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              Resize, reorder, hide or pin a column. Saves are debounced and persisted through a
+              custom adapter, independent of saved views.
+            </p>
+            <DataGrid
+              data={data.slice(0, 20)}
+              columns={columns}
+              getRowId={(user) => user.id}
+              pageSize={5}
+              withColumnResize
+              withColumnReorder
+              withColumnVisibility
+              withColumnMenu
+              columnStateStorage={columnStateStorage}
+              onColumnStateChange={setSavedColumnState}
+              caption="Column state through an adapter"
+              ariaLabel="Column state data grid"
+            />
+            <pre
+              aria-label="Saved column state"
+              style={{ maxHeight: 140, overflow: 'auto', fontSize: 12, marginBottom: 0 }}
+            >
+              {JSON.stringify(savedColumnState, null, 2)}
+            </pre>
           </Card.Body>
         </Card>
       </div>

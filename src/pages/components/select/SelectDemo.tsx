@@ -129,7 +129,50 @@ export function SelectDemo() {
   const [customSuggestions, setCustomSuggestions] = useState<string[]>([]);
   const [customMembers, setCustomMembers] = useState<string[]>([]);
   const [stackSelection, setStackSelection] = useState<string[]>([]);
+  const [pagedMembers, setPagedMembers] = useState<MultiSelectData[]>(() =>
+    remoteAsyncCatalog.slice(0, 6)
+  );
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [cachedCalls, setCachedCalls] = useState(0);
   const asyncAbortRef = useRef<AbortController | null>(null);
+
+  const loadMoreMembers = () => {
+    setLoadingMore(true);
+    return new Promise<void>((resolve) => {
+      window.setTimeout(() => {
+        setPagedMembers((current) => [
+          ...current,
+          ...remoteAsyncCatalog.slice(current.length, current.length + 6)
+        ]);
+        setLoadingMore(false);
+        resolve();
+      }, 400);
+    });
+  };
+
+  const searchCachedMembers = (query: string, context?: { signal: AbortSignal }) =>
+    new Promise<MultiSelectData[]>((resolve, reject) => {
+      setCachedCalls((current) => current + 1);
+      const normalized = query.trim().toLowerCase();
+      const timer = window.setTimeout(() => {
+        resolve(
+          remoteAsyncCatalog.filter((option) =>
+            typeof option === 'object' && option !== null && 'label' in option
+              ? option.label.toLowerCase().includes(normalized)
+              : false
+          )
+        );
+      }, 350);
+
+      context?.signal.addEventListener(
+        'abort',
+        () => {
+          window.clearTimeout(timer);
+          reject(new DOMException('Search aborted', 'AbortError'));
+        },
+        { once: true }
+      );
+    });
 
   const technologyOptions = useMemo(
     () => [
@@ -555,6 +598,73 @@ export function SelectDemo() {
             <p style={{ margin: '0.5rem 0 0', fontSize: '0.8rem' }}>
               Selected: <strong>{stackSelection.length}</strong> / 4
             </p>
+          </Card.Body>
+        </Card>
+      </div>
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>MultiSelect - async pagination</Card.Header>
+          <Card.Body>
+            <MultiSelect
+              data={pagedMembers}
+              label="Remote members"
+              description="Scroll near the end or activate Load more"
+              placeholder="Select members"
+              searchable
+              clearable
+              hasMore={pagedMembers.length < remoteAsyncCatalog.length}
+              loadingMore={loadingMore}
+              onLoadMore={loadMoreMembers}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>MultiSelect - cached async search</Card.Header>
+          <Card.Body>
+            <MultiSelect
+              data={[]}
+              label="Cached directory"
+              description={`Network calls: ${cachedCalls} (repeat a query to hit the cache)`}
+              placeholder="Type to search"
+              searchable
+              searchCache={{ ttlMs: 5_000, maxEntries: 10 }}
+              onSearchChange={searchCachedMembers}
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-md-12 col-lg-6 col-xxxl-4">
+        <Card>
+          <Card.Header>MultiSelect - async create</Card.Header>
+          <Card.Body>
+            <MultiSelect
+              data={memberOptions}
+              label="Projects"
+              description='Type "error" to simulate a rejected creation'
+              placeholder="Search or create"
+              searchable
+              creatable
+              onCreate={(query) =>
+                new Promise<string>((resolve, reject) => {
+                  window.setTimeout(() => {
+                    if (query.toLowerCase() === 'error') {
+                      reject(new Error('The remote API rejected the new project.'));
+                      return;
+                    }
+
+                    setCustomMembers((current) =>
+                      current.includes(query) ? current : [...current, query]
+                    );
+                    resolve(query);
+                  }, 450);
+                })
+              }
+              onCreateError={() => undefined}
+            />
           </Card.Body>
         </Card>
       </div>

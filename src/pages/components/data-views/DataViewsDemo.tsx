@@ -2,6 +2,7 @@ import {
   Card,
   DiffViewer,
   GanttChart,
+  GanttTask,
   InfiniteScroll,
   PivotTable,
   VirtualList
@@ -60,6 +61,35 @@ const ganttTasks = [
   }
 ];
 
+const mixedTimeZoneTasks: GanttTask[] = [
+  {
+    id: 'new-york',
+    name: 'New York review',
+    start: '2024-03-11T13:00:00.000Z',
+    end: '2024-03-12T21:00:00.000Z',
+    timeZone: 'America/New_York',
+    progress: 60,
+    color: '#3366ff'
+  },
+  {
+    id: 'tokyo',
+    name: 'Tokyo handoff',
+    start: '2024-03-12T00:00:00.000Z',
+    end: '2024-03-13T08:00:00.000Z',
+    timeZone: 'Asia/Tokyo',
+    progress: 25,
+    color: '#ff3d71'
+  },
+  {
+    id: 'london',
+    name: 'London sync (chart zone)',
+    start: '2024-03-11T09:00:00.000Z',
+    end: '2024-03-11T17:00:00.000Z',
+    progress: 45,
+    color: '#00d68f'
+  }
+];
+
 const virtualItems = Array.from({ length: 1000 }, (_, index) => `Row ${index + 1}`);
 
 const before = ['function greet(name) {', "  return 'Hello ' + name;", '}'].join('\n');
@@ -71,6 +101,8 @@ const initialItems = Array.from({ length: 10 }, (_, index) => `Item ${index + 1}
 
 export function DataViewsDemo() {
   const [items, setItems] = useState(initialItems);
+  const [timeZoneTasks, setTimeZoneTasks] = useState<GanttTask[]>(mixedTimeZoneTasks);
+  const [lastTimeZoneChange, setLastTimeZoneChange] = useState<string | null>(null);
 
   const loadMore = () => {
     setItems((current) => [
@@ -86,6 +118,38 @@ export function DataViewsDemo() {
           <Card.Header>GanttChart</Card.Header>
           <Card.Body>
             <GanttChart tasks={ganttTasks} view="week" maxHeight={320} ariaLabel="Release plan" />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <div className="col-12">
+        <Card>
+          <Card.Header>GanttChart — mixed time zones</Card.Header>
+          <Card.Body>
+            <p style={{ marginTop: 0 }}>
+              The chart renders on the London wall clock while New York and Tokyo override the zone
+              per task. Editing a zone keeps the absolute instants intact.
+            </p>
+            <GanttChart
+              tasks={timeZoneTasks}
+              timeZone="Europe/London"
+              editable
+              onTaskTimeZoneChange={(task, timeZone) => {
+                setTimeZoneTasks((current) =>
+                  current.map((item) => (item.id === task.id ? { ...item, timeZone } : item))
+                );
+                setLastTimeZoneChange(`${task.id}: ${timeZone}`);
+              }}
+              labelWidth={260}
+              showToday={false}
+              maxHeight={320}
+              ariaLabel="Project plan across time zones"
+            />
+            <p role="status" style={{ margin: '0.75rem 0 0', fontSize: '0.82rem' }}>
+              {lastTimeZoneChange === null
+                ? 'Pick a zone in a task row; absolute instants do not change.'
+                : `Last time zone change: ${lastTimeZoneChange}`}
+            </p>
           </Card.Body>
         </Card>
       </div>
