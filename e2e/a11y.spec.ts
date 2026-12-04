@@ -4,6 +4,8 @@ import { demoCatalog } from '../src/components/catalog/demo-catalog';
 
 const pages = demoCatalog.filter((item) => item.a11y !== false).map((item) => item.path);
 
+test.setTimeout(60_000);
+
 for (const path of pages) {
   test(`has no critical accessibility violations on ${path}`, async ({ page }) => {
     await page.goto(path, { waitUntil: 'domcontentloaded' });

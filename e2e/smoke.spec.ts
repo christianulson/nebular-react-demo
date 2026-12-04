@@ -34,6 +34,7 @@ const routes = [
   { path: '/components/i18n', text: 'Global locale & messages' },
   { path: '/components/catalog', text: 'Component catalog' },
   { path: '/components/file-explorer', text: 'File explorer' },
+  { path: '/components/navigation', text: 'MenuBar & StatusBar' },
   { path: '/components/desktop-advanced', text: 'Desktop advanced' },
   { path: '/components/hooks', text: 'Hooks & utilities' },
   { path: '/components/states', text: 'States & feedback' },
